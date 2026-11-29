@@ -87,6 +87,7 @@ Cada página vive dentro de un contenedor de tema (`.theme-studio`, `.theme-anim
 | Documentos legales | `src/content/legal/` — al tener el texto real, pasa la app a `legal: { mode: "live", … }` |
 | Novedades del inicio | `news` en `src/content/apps.ts` |
 | Logo de Nekodojo (provisional) | `src/components/shared/CatMark.tsx` y `src/app/icon.svg` |
+| Imagen al compartir el estudio | `npm run og:studio` (diseño en `scripts/og-studio.mjs`, salida en `public/og/`) |
 | Correo, Instagram, URL | `src/content/site.ts` |
 | Textos del estudio y de la interfaz | `src/i18n/dictionaries/es.ts` y `en.ts` |
 
