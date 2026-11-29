@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "sync:mtc": "node scripts/sync-mtc.mjs",
-    "og:studio": "node scripts/og-studio.mjs"
+    "og:images": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "firebase": "^12.19.0",

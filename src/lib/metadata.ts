@@ -13,8 +13,14 @@ export function externalOriginal(path: string): string | undefined {
   return m && app?.legal.mode === "live" ? app.legal.publishedAt?.[m[2] as "privacy" | "terms"] : undefined;
 }
 
-/** Studio pages share a static file (scripts/og-studio.mjs); apps keep the opengraph-image file next to each page. */
-const studioImage = (locale: Locale) => ({ url: `/og/nekodojo-${locale}-v1.jpg`, width: 1200, height: 630, alt: `Nekodojo — ${tagline[locale]}`, type: "image/jpeg" });
+/** Static share image (scripts/og-images.mjs) of the app the page belongs to, or the studio's. */
+function shareImage(locale: Locale, path: string) {
+  // These have an opengraph-image file, which an image set here would override. The exam has none.
+  if (path.startsWith("/apps/mtcquiz/simulador") && !path.endsWith("/examen")) return undefined;
+  const app = apps.find((a) => path === `/apps/${a.slug}` || path.startsWith(`/apps/${a.slug}/`));
+  const { slug, name, tagline: line } = app ?? { slug: "nekodojo", name: "Nekodojo", tagline };
+  return { url: `/og/${slug}-${locale}-v1.jpg`, width: 1200, height: 630, alt: `${name} — ${line[locale]}`, type: "image/jpeg" };
+}
 
 type Options = {
   locale: Locale;
@@ -24,12 +30,12 @@ type Options = {
   description: string;
   siteName?: string;
   noindex?: boolean;
-  /** Share image (path or URL). Without it: the studio image, or the opengraph-image file next to the page in apps. */
+  /** Share image (path or URL). Without it: shareImage(). */
   image?: { url: string; alt: string };
 };
 
 export function pageMetadata({ locale, path, title, description, siteName, noindex, image }: Options): Metadata {
-  const share = image ?? (path.startsWith("/apps/") ? undefined : studioImage(locale));
+  const share = image ?? shareImage(locale, path);
   const original = externalOriginal(path);
   // No hreflang when the Spanish version is not canonical here: it would point at a non-canonical page.
   const languages: Record<string, string> | undefined = original
