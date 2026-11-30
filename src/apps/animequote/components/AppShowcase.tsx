@@ -19,10 +19,10 @@ function ShareCards({ alt1, alt2 }: { alt1: string; alt2: string }) {
     <div className="relative flex items-start justify-center gap-4 py-4">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent2/10 sm:h-[380px] sm:w-[380px]" aria-hidden="true" />
       <div className={`relative ${card}`}>
-        <Image src={`${IMG}/quote_01.png`} alt={alt1} width={210} height={263} sizes="(min-width: 640px) 190px, 150px" className="h-auto w-[150px] sm:w-[190px]" />
+        <Image src={`${IMG}/quote_01.webp`} alt={alt1} width={210} height={263} sizes="(min-width: 640px) 190px, 150px" className="h-auto w-[150px] sm:w-[190px]" />
       </div>
       <div className={`relative mt-12 ${card}`}>
-        <Image src={`${IMG}/quote_02.png`} alt={alt2} width={210} height={263} sizes="(min-width: 640px) 190px, 150px" className="h-auto w-[150px] sm:w-[190px]" />
+        <Image src={`${IMG}/quote_02.webp`} alt={alt2} width={210} height={263} sizes="(min-width: 640px) 190px, 150px" className="h-auto w-[150px] sm:w-[190px]" />
       </div>
     </div>
   );
@@ -49,10 +49,10 @@ export default function AppShowcase({ c }: { c: AqContent["showcase"] }) {
           <Row title={c.share.title} mediaFirst media={<ShareCards alt1={c.share.alt1} alt2={c.share.alt2} />}>
             {c.share.body}
           </Row>
-          <Row title={c.notifications.title} media={<Phone src={`${IMG}/setting_app.png`} alt={c.notifications.alt} />}>
+          <Row title={c.notifications.title} media={<Phone src={`${IMG}/setting_app.webp`} alt={c.notifications.alt} />}>
             {c.notifications.body}
           </Row>
-          <Row title={c.widget.title} mediaFirst media={<Phone src={`${IMG}/widget_app.png`} alt={c.widget.alt} />}>
+          <Row title={c.widget.title} mediaFirst media={<Phone src={`${IMG}/widget_app.webp`} alt={c.widget.alt} />}>
             {c.widget.body}
           </Row>
         </div>

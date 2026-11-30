@@ -83,7 +83,7 @@ export const apps: AppEntry[] = [
     ],
     rating: 4.5,
     screenshot: {
-      src: "/apps/animequote/home_app.png",
+      src: "/apps/animequote/home_app.webp",
       width: 900,
       height: 1901,
       framed: true,

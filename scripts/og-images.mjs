@@ -33,7 +33,7 @@ h1 span{display:block;color:#4a4852}
 </style><body><div class="panel"></div>
 <div class="brand"><svg viewBox="4 5 24 23"><path d="M5 27V6l7 6h8l7-6v21z" fill="currentColor"/><path d="M11 18h3v2h-3zM18 18h3v2h-3z" fill="#eeede9"/></svg>Nekodojo</div>
 <h1>${a}<span>${b}</span></h1>
-${shot("animequote/quotes_app.png", "image/png", "left:690px;top:140px;transform:rotate(-7deg);border:0;background:none;box-shadow:none;object-fit:contain;filter:drop-shadow(0 14px 24px #0007);width:224px")}
+${shot("animequote/quotes_app.webp", "image/webp", "left:690px;top:140px;transform:rotate(-7deg);border:0;background:none;box-shadow:none;object-fit:contain;filter:drop-shadow(0 14px 24px #0007);width:224px")}
 ${shot("apruebasucamec/home.webp", "image/webp", "left:956px;top:140px;transform:rotate(7deg)")}
 ${shot("mtcquiz/home.webp", "image/webp", "left:822px;top:72px;width:226px;height:490px")}
 </body>`;
@@ -43,7 +43,7 @@ const inter = file("inter-latin-wght-normal.woff2");
 // Each app's display font, the color of its right panel and two real screenshots (none yet for unreleased apps).
 // Cazadores Perú: never use screens with faces.
 const looks = {
-  animequote: { font: "playfair-display-latin-wght-normal.woff2", shots: ["quotes_app.png", "category_app.png"], framed: true },
+  animequote: { font: "playfair-display-latin-wght-normal.woff2", shots: ["quotes_app.webp", "category_app.webp"], framed: true },
   mtcquiz: { font: "outfit-latin-700-normal.woff2", panel: "#f59e0b", shots: ["home.webp", "exam-image.webp"] },
   apruebasucamec: { font: "poppins-latin-700-normal.woff2", shots: ["home.webp", "exam.webp"] },
   peruxhunter: { font: "archivo-latin-wght-wdth-normal.woff2", shots: ["filters.webp", "regime.webp"] },

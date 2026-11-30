@@ -27,9 +27,9 @@ const es = {
     body: "Desliza, guarda tus favoritas y recíbelas en notificaciones o en tu widget. Gratis y sin registro.",
     screensLabel: "Pantallas de la app",
     screens: [
-      { label: "Frases", src: `${IMG}/home_app.png`, alt: "Pantalla principal de AnimeQuote mostrando una frase de anime a pantalla completa" },
-      { label: "Explorar", src: `${IMG}/category_app.png`, alt: "Pantalla Explorar de AnimeQuote con frases agrupadas por emoción" },
-      { label: "Favoritas", src: `${IMG}/quotes_app.png`, alt: "Lista de frases favoritas guardadas en AnimeQuote" },
+      { label: "Frases", src: `${IMG}/home_app.webp`, alt: "Pantalla principal de AnimeQuote mostrando una frase de anime a pantalla completa" },
+      { label: "Explorar", src: `${IMG}/category_app.webp`, alt: "Pantalla Explorar de AnimeQuote con frases agrupadas por emoción" },
+      { label: "Favoritas", src: `${IMG}/quotes_app.webp`, alt: "Lista de frases favoritas guardadas en AnimeQuote" },
     ],
   },
   showcase: {
@@ -107,9 +107,9 @@ const en: AqContent = {
     body: "Swipe, save your favorites and get them in notifications or on your widget. Free, no sign-up.",
     screensLabel: "App screens",
     screens: [
-      { label: "Quotes", src: `${IMG}/home_app.png`, alt: "AnimeQuote home screen showing a full-screen anime quote" },
-      { label: "Explore", src: `${IMG}/category_app.png`, alt: "AnimeQuote Explore screen with quotes grouped by emotion" },
-      { label: "Favorites", src: `${IMG}/quotes_app.png`, alt: "List of favorite quotes saved in AnimeQuote" },
+      { label: "Quotes", src: `${IMG}/home_app.webp`, alt: "AnimeQuote home screen showing a full-screen anime quote" },
+      { label: "Explore", src: `${IMG}/category_app.webp`, alt: "AnimeQuote Explore screen with quotes grouped by emotion" },
+      { label: "Favorites", src: `${IMG}/quotes_app.webp`, alt: "List of favorite quotes saved in AnimeQuote" },
     ],
   },
   showcase: {
