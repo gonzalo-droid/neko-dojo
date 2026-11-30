@@ -49,6 +49,7 @@ const looks = {
   peruxhunter: { font: "archivo-latin-wght-wdth-normal.woff2", shots: ["filters.webp", "regime.webp"] },
   "anki-dojo": { font: "zen-kaku-gothic-new-latin-700-normal.woff2" },
   goals: { font: "sora-latin-700-normal.woff2" },
+  cozygiftdrop: { font: "nunito-800-normal.ttf", panel: "#443666", shots: ["play-es.webp", "combo-es.webp"] },
   subtrack: { font: "inter-latin-wght-normal.woff2" },
 };
 

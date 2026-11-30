@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 
 type L<T = string> = Record<Locale, T>;
 
-export type AppSlug = "animequote" | "mtcquiz" | "apruebasucamec" | "peruxhunter" | "anki-dojo" | "goals" | "subtrack";
+export type AppSlug = "animequote" | "mtcquiz" | "apruebasucamec" | "peruxhunter" | "anki-dojo" | "goals" | "subtrack" | "cozygiftdrop";
 
 /**
  * available       → published in a store
@@ -427,6 +427,64 @@ export const apps: AppEntry[] = [
           "In the app, go to Settings → Delete account (Ajustes → Eliminar cuenta). Your sign-in account, all the cloud data of your account and the local data on the device are deleted immediately.",
           "If you no longer have the app, write to the support email on this page and ask for your account to be deleted. We complete it within 30 days.",
           "Signing out does not delete your cloud data. There is more detail on SubTrack's account deletion page.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "cozygiftdrop",
+    name: "Cozy Gift Drop",
+    // Not published yet: both store links stay null until the listings are live.
+    status: "in-development",
+    provisional: false,
+    icon: { src: "/apps/cozygiftdrop/logo.png" },
+    preview: { canvas: "#1D2246", ink: "#FFF8EE", muted: "#C3C1E0", accent: "#FFD56B", fontVar: "--font-nunito" },
+    tagline: { es: "Suelta, fusiona y llena el frasco de Navidad", en: "Drop, merge and fill the holiday jar" },
+    summary: {
+      es: "Un juego navideño de física: suelta dulces en el frasco, une los iguales y llega al Árbol Estelar.",
+      en: "A holiday physics game: drop treats into the jar, merge matching ones and reach the Starlight Tree.",
+    },
+    stores: [
+      { store: "google-play", url: null },
+      { store: "app-store", url: null },
+    ],
+    screenshot: {
+      src: "/apps/cozygiftdrop/play-es.webp",
+      width: 780,
+      height: 1688,
+      alt: {
+        es: "Partida de Cozy Gift Drop con el frasco lleno de dulces en Modo Fiebre",
+        en: "A Cozy Gift Drop match with treats in the jar during Fever Mode",
+      },
+    },
+    legal: { mode: "live", privacy: "2026-11-17", terms: "2026-11-17" },
+    support: {
+      faq: {
+        es: [
+          { q: "¿Necesito una cuenta?", a: "No. Puedes jugar como invitado. Iniciar sesión con Google o Apple es opcional y sirve para publicar tu mejor puntuación en el Ranking Global." },
+          { q: "¿Tiene anuncios?", a: "Sí. Hay un banner inferior y anuncios con recompensa opcionales, como Agitar o la 2ª Oportunidad." },
+          { q: "¿Las monedas se compran con dinero?", a: "No. Se ganan jugando, no tienen valor monetario y no se pueden canjear ni transferir." },
+          { q: "¿Puedo dejar una partida a medias?", a: "Sí. La partida se guarda en tu dispositivo y puedes continuarla desde el menú." },
+        ],
+        en: [
+          { q: "Do I need an account?", a: "No. You can play as a guest. Signing in with Google or Apple is optional and lets you post your best score to the Global Leaderboard." },
+          { q: "Does it have ads?", a: "Yes. There is a bottom banner and optional rewarded ads, such as Shake or the 2nd Chance." },
+          { q: "Are coins bought with real money?", a: "No. You earn them by playing. They have no monetary value and can't be redeemed or transferred." },
+          { q: "Can I leave a match halfway?", a: "Yes. The match is saved on your device and you can resume it from the menu." },
+        ],
+      },
+      dataDeletion: {
+        es: [
+          "En el juego, abre Ajustes (icono de engranaje).",
+          "Baja hasta Cuenta y Datos y pulsa Eliminar Cuenta, o Borrar Progreso Local si juegas como invitado.",
+          "Confirma la advertencia. Si hace falta, vuelve a identificarte con Google o Apple.",
+          "Si ya no tienes el juego instalado, escribe al correo de soporte de esta página.",
+        ],
+        en: [
+          "In the game, open Settings (gear icon).",
+          "Scroll to Account & Data and tap Delete Account, or Erase Local Progress if you play as a guest.",
+          "Confirm the warning. If needed, verify your identity again with Google or Apple.",
+          "If you no longer have the game installed, write to the support email on this page.",
         ],
       },
     },

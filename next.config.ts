@@ -45,7 +45,12 @@ const nextConfig: NextConfig = {
       { source: "/apps", destination: "/studio#apps", permanent: true },
       { source: "/en/apps", destination: "/en/studio#apps", permanent: true },
     ];
-    return [vercelHost, ...catalog, ...OLD_HOSTS.flatMap((host) =>
+    // URLs built into the Cozy Gift Drop app. They open in the language of ?lang=.
+    const cozyLegal = ["privacy", "terms"].flatMap((doc) => [
+      { source: `/cozygiftdrop/${doc}.html`, has: [{ type: "query" as const, key: "lang", value: "en" }], destination: `/en/apps/cozygiftdrop/${doc}`, permanent: true },
+      { source: `/cozygiftdrop/${doc}.html`, destination: `/apps/cozygiftdrop/${doc}`, permanent: true },
+    ]);
+    return [vercelHost, ...catalog, ...cozyLegal, ...OLD_HOSTS.flatMap((host) =>
       portfolioMap.flatMap(([source, destination]) => [
         { source, destination: `https://nekodojo.app${destination}`, permanent: true, has: [{ type: "host" as const, value: host }] },
         ...(source === "/" || source.includes(":")

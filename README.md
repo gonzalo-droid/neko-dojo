@@ -35,7 +35,7 @@ Las rutas están siempre en inglés. El español (idioma principal) no lleva pre
 /studio                  /en/studio
 /support                 /en/support
 /legal                   /en/legal
-/apps/[app]              /en/apps/[app]        (animequote, mtcquiz, apruebasucamec, anki-dojo, goals)
+/apps/[app]              /en/apps/[app]        (animequote, mtcquiz, apruebasucamec, anki-dojo, goals, subtrack, cozygiftdrop)
 /apps/[app]/privacy      /en/apps/[app]/privacy
 /apps/[app]/terms        /en/apps/[app]/terms
 /apps/[app]/support      /en/apps/[app]/support

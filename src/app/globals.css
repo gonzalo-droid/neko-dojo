@@ -246,6 +246,27 @@ body:has(.theme-anki-dojo) { background-color: #f5efe4; }
 }
 body:has(.theme-goals) { background-color: #16161a; }
 
+/* ── Cozy Gift Drop (palette from the game: snowy twilight, cream, gold, pink, plum outline) ── */
+.theme-cozygiftdrop {
+  --app-danger: #ff9ebb;
+  color-scheme: dark;
+  --app-canvas: #1d2246;
+  --app-surface: #2e2d5e;
+  --app-band: #171b3a;
+  --app-ink: #fff8ee;
+  --app-muted: #c3c1e0;
+  --app-accent: #ffd56b;
+  --app-on-accent: #3d234a;
+  --app-accent2: #8cf0c5;
+  --app-line: #45447a;
+  --cg-dusk: #443666;
+  --cg-pink: #ff8bb8;
+  --cg-plum: #3d234a;
+  --app-display: var(--font-nunito), system-ui, sans-serif;
+  --app-body: var(--font-inter), system-ui, sans-serif;
+}
+body:has(.theme-cozygiftdrop) { background-color: #1d2246; }
+
 /* ── Shared base ─────────────────────────────────── */
 html {
   scroll-behavior: smooth;

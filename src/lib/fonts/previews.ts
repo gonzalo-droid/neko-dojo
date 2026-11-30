@@ -15,6 +15,16 @@ export const playfairPreview = localFont({
   fallback: ["Georgia", "serif"],
 });
 
+export const nunitoPreview = localFont({
+  src: "./files/nunito-800-normal.ttf",
+  weight: "800",
+  style: "normal",
+  variable: "--font-nunito",
+  display: "swap",
+  preload: false,
+  fallback: ["system-ui", "sans-serif"],
+});
+
 export const outfitPreview = localFont({
   src: [
     { path: "./files/outfit-latin-500-normal.woff2", weight: "500", style: "normal" },
