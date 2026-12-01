@@ -51,7 +51,7 @@ export type AppEntry = {
          * Where the original is published, when this site holds a copy (its Spanish page then
          * points canonical there). Leave it out when this site is the original.
          */
-        publishedAt?: { privacy: string; terms: string };
+        publishedAt?: { privacy?: string; terms?: string };
       }
     | { mode: "draft" };
   support: {
@@ -155,10 +155,9 @@ export const apps: AppEntry[] = [
     },
     legal: {
       mode: "live",
-      privacy: "2026-11-16",
+      privacy: "2026-12-01",
       terms: "2026-08-11",
       publishedAt: {
-        privacy: "https://gonzalo-lozg.me/apps-docs/mtcquiz/politics/",
         terms: "https://gonzalo-lozg.me/apps-docs/mtcquiz/term/",
       },
     },
