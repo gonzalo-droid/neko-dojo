@@ -2,10 +2,10 @@ import type { Locale } from "@/i18n/config";
 import type { LegalDoc } from "./types";
 
 /*
- * Copy of the documents in force at gonzalo-lozg.me/apps-docs/mtcquiz
- * (privacy: 16 November 2026; terms: 11 August 2026).
+ * Privacy: this site is the original since 1 December 2026 (it covers Firebase on iOS from 1.0.2).
+ * The copy at gonzalo-lozg.me/apps-docs/mtcquiz stays for the older iOS versions that open it.
+ * Terms: copy of the document in force there (11 August 2026); if you edit it, update this file too.
  * Spanish is the original text; English is a reference translation.
- * The original's data table is kept as a list. If you edit the original, update this file too.
  */
 
 const GOOGLE_PRIVACY = "https://policies.google.com/privacy";
@@ -126,9 +126,9 @@ const privacyEs: LegalDoc = {
         "La versión para iPhone es más limitada en lo que recopila que la de Android:",
         {
           list: [
-            "No usa Firebase: ni Analytics, ni Crashlytics, ni Realtime Database, ni inicio de sesión. Las preguntas vienen incluidas dentro de la app.",
+            "Desde la versión 1.0.2 usa Firebase Analytics, para conocer el uso general de la app, y Firebase Crashlytics, para detectar y corregir fallos. Pueden recopilar eventos automáticos de uso, un identificador de instalación, datos del dispositivo y reportes de fallos, que se envían a Google. Las versiones anteriores no usan Firebase. No usa Realtime Database ni inicio de sesión: las preguntas vienen incluidas dentro de la app.",
             "No tiene compras dentro de la app en su versión actual.",
-            "El único servicio de terceros es Google AdMob (banners, intersticiales y un anuncio con recompensa opcional para descargar el PDF del balotario). Según la declaración de privacidad del propio SDK de Google, puede recopilar el identificador de publicidad (IDFA), datos de interacción y de publicidad, la ubicación aproximada derivada de la dirección IP y datos de diagnóstico.",
+            "Además de esos dos servicios, usa Google AdMob (banners, intersticiales y un anuncio con recompensa opcional para descargar el PDF del balotario). Según la declaración de privacidad del propio SDK de Google, puede recopilar el identificador de publicidad (IDFA), datos de interacción y de publicidad, la ubicación aproximada derivada de la dirección IP y datos de diagnóstico.",
             "Antes de cargar anuncios, la app muestra el formulario de consentimiento de Google cuando aplica y la solicitud de App Tracking Transparency de Apple. Si no das permiso de rastreo, la app no accede al IDFA y AdMob muestra anuncios no personalizados.",
           ],
         },
@@ -323,9 +323,9 @@ const privacyEn: LegalDoc = {
         "The iPhone version collects less than the Android one:",
         {
           list: [
-            "It doesn't use Firebase: no Analytics, Crashlytics, Realtime Database or sign-in. The questions are included inside the app.",
+            "Since version 1.0.2 it uses Firebase Analytics, to understand overall use of the app, and Firebase Crashlytics, to detect and fix crashes. They may collect automatic usage events, an installation identifier, device data and crash reports, which are sent to Google. Earlier versions don't use Firebase. It doesn't use Realtime Database or sign-in: the questions are included inside the app.",
             "It has no in-app purchases in its current version.",
-            "The only third-party service is Google AdMob (banners, interstitials and an optional rewarded ad to download the question bank PDF). According to the privacy declaration of Google's own SDK, it may collect the advertising identifier (IDFA), interaction and advertising data, approximate location derived from the IP address, and diagnostic data.",
+            "Besides those two services, it uses Google AdMob (banners, interstitials and an optional rewarded ad to download the question bank PDF). According to the privacy declaration of Google's own SDK, it may collect the advertising identifier (IDFA), interaction and advertising data, approximate location derived from the IP address, and diagnostic data.",
             "Before loading ads, the app shows Google's consent form where applicable and Apple's App Tracking Transparency request. If you don't allow tracking, the app doesn't access the IDFA and AdMob shows non-personalized ads.",
           ],
         },
