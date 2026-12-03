@@ -262,9 +262,7 @@ export const apps: AppEntry[] = [
   {
     slug: "peruxhunter",
     name: "Cazadores Perú",
-    // On the App Store since 2026-11-25 (iPhone). Android is still in Play testing; when it's public, paste
-    //   https://play.google.com/store/apps/details?id=com.nekodojo.peruxhunter
-    // in `stores`; the landing's download box and every list update on their own.
+    // On the App Store since 2026-11-25 (iPhone) and on Google Play since 2026-12-02.
     status: "available",
     // Texts are the app's own; screenshots are real (iOS) with faces, names and IDs pixelated.
     provisional: false,
@@ -279,9 +277,8 @@ export const apps: AppEntry[] = [
       en: "The people wanted by Peru's Interior Ministry Rewards Program as “Wanted” posters, with the free 0-800-40-007 hotline one tap away. Unofficial app.",
     },
     stores: [
-      // The live store first, so the pending one doesn't lead.
+      { store: "google-play", url: "https://play.google.com/store/apps/details?id=com.nekodojo.peruxhunter" },
       { store: "app-store", url: "https://apps.apple.com/pe/app/cazadores-per%C3%BA/id6836196201" },
-      { store: "google-play", url: null },
     ],
     screenshot: {
       src: "/apps/peruxhunter/home.webp",
