@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { AppSlug } from "@/content/apps";
 import { animequoteLegal } from "./animequote";
 import { apruebasucamecLegal } from "./apruebasucamec";
+import { bestidLegal } from "./bestid";
 import { cozygiftdropLegal } from "./cozygiftdrop";
 import { draftDoc } from "./drafts";
 import { mtcquizLegal } from "./mtcquiz";
@@ -18,5 +19,6 @@ export function getLegalDoc(slug: AppSlug, kind: "privacy" | "terms", locale: Lo
   if (slug === "peruxhunter") return peruxhunterLegal[kind][locale];
   if (slug === "subtrack") return subtrackLegal[kind][locale];
   if (slug === "cozygiftdrop") return cozygiftdropLegal[kind][locale];
+  if (slug === "bestid") return bestidLegal[kind][locale];
   return draftDoc(slug, kind, locale);
 }

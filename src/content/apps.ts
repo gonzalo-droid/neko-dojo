@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 
 type L<T = string> = Record<Locale, T>;
 
-export type AppSlug = "animequote" | "mtcquiz" | "apruebasucamec" | "peruxhunter" | "anki-dojo" | "goals" | "subtrack" | "cozygiftdrop";
+export type AppSlug = "animequote" | "mtcquiz" | "apruebasucamec" | "peruxhunter" | "anki-dojo" | "goals" | "subtrack" | "cozygiftdrop" | "bestid";
 
 /**
  * available       → published in a store
@@ -481,6 +481,58 @@ export const apps: AppEntry[] = [
           "Scroll to Account & Data and tap Delete Account, or Erase Local Progress if you play as a guest.",
           "Confirm the warning. If needed, verify your identity again with Google or Apple.",
           "If you no longer have the game installed, write to the support email on this page.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "bestid",
+    name: "BestID",
+    // In TestFlight; both store links stay null until the listings are live.
+    status: "testing",
+    provisional: false,
+    icon: { src: "/apps/bestid/logo.png" },
+    preview: { canvas: "#FBF6EC", ink: "#2B3A36", muted: "#5A6B65", accent: "#2F7D68", fontVar: "--font-nunito" },
+    tagline: { es: "La cartilla de tu mascota, en tu teléfono", en: "Your pet's vaccination card, on your phone" },
+    summary: {
+      es: "Guarda las vacunas y desparasitaciones de tu perro o gato con fotos de la cartilla, y te avisa cuándo toca la próxima.",
+      en: "Keep your dog's or cat's vaccines and deworming with photos of the card, and get a reminder when the next one is due.",
+    },
+    stores: [
+      { store: "google-play", url: null },
+      { store: "app-store", url: null },
+    ],
+    // Taken from the app's privacy draft (pet-care docs/legal); legal advice on Law 29733 still pending.
+    legal: { mode: "live", privacy: "2026-12-05", terms: "2026-12-05" },
+    support: {
+      faq: {
+        es: [
+          { q: "¿Necesito una cuenta?", a: "No. BestID no tiene cuenta ni servidor: todo se guarda en tu teléfono." },
+          { q: "¿Tiene anuncios o compras?", a: "No. Es gratis, sin anuncios ni compras dentro de la app." },
+          { q: "¿Cómo paso mis datos a otro teléfono?", a: "En Ajustes → Respaldo, toca Exportar respaldo y guarda el archivo. En el otro teléfono, toca Importar respaldo (o Tengo un respaldo en la bienvenida). Funciona entre Android e iOS." },
+          { q: "¿Los avisos funcionan sin internet?", a: "Sí. Se programan en el teléfono. Revisa que BestID tenga permiso para enviar notificaciones." },
+          { q: "¿Lee la cartilla sola con la foto?", a: "Todavía no. Por ahora las fotos se guardan junto a cada vacuna y los datos se registran a mano." },
+        ],
+        en: [
+          { q: "Do I need an account?", a: "No. BestID has no account or server: everything is stored on your phone." },
+          { q: "Does it have ads or purchases?", a: "No. It's free, with no ads or in-app purchases." },
+          { q: "How do I move my data to another phone?", a: "In Settings → Backup, tap Export backup and save the file. On the other phone, tap Import backup (or I have a backup on the welcome screen). It works between Android and iOS." },
+          { q: "Do reminders work offline?", a: "Yes. They are scheduled on the phone. Check that BestID is allowed to send notifications." },
+          { q: "Does it read the card by itself from the photo?", a: "Not yet. For now the photos are saved with each vaccine and the data is entered by hand." },
+        ],
+      },
+      dataDeletion: {
+        es: [
+          "Tus datos están solo en tu teléfono: Nekodojo no guarda ninguno.",
+          "Para borrar los de una mascota, edítala y toca Eliminar mascota.",
+          "Para borrarlo todo, abre Ajustes → Borrar todos los datos y confirma.",
+          "Al desinstalar la app también se borran sus datos del teléfono. Los respaldos que exportaste quedan donde los guardaste.",
+        ],
+        en: [
+          "Your data is only on your phone: Nekodojo keeps none of it.",
+          "To delete a pet's data, edit it and tap Delete pet (Eliminar mascota).",
+          "To delete everything, open Settings → Delete all data and confirm.",
+          "Uninstalling the app also deletes its data from the phone. Backups you exported stay wherever you saved them.",
         ],
       },
     },

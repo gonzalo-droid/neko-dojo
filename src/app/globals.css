@@ -267,6 +267,24 @@ body:has(.theme-goals) { background-color: #16161a; }
 }
 body:has(.theme-cozygiftdrop) { background-color: #1d2246; }
 
+/* ── BestID (tokens from the app's design system: cream, green, peach) ── */
+.theme-bestid {
+  --app-danger: #b3261e;
+  color-scheme: light;
+  --app-canvas: #fbf6ec;
+  --app-surface: #ffffff;
+  --app-band: #efe6d3;
+  --app-ink: #2b3a36;
+  --app-muted: #5a6b65;
+  --app-accent: #2f7d68;
+  --app-on-accent: #ffffff;
+  --app-accent2: #7a3b1b;
+  --app-line: #eadfcb;
+  --app-display: var(--font-nunito), system-ui, sans-serif;
+  --app-body: var(--font-inter), system-ui, sans-serif;
+}
+body:has(.theme-bestid) { background-color: #fbf6ec; }
+
 /* ── Shared base ─────────────────────────────────── */
 html {
   scroll-behavior: smooth;
