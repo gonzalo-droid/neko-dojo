@@ -51,6 +51,7 @@ const looks = {
   goals: { font: "sora-latin-700-normal.woff2" },
   cozygiftdrop: { font: "nunito-800-normal.ttf", panel: "#443666", shots: ["play-es.webp", "combo-es.webp"] },
   subtrack: { font: "inter-latin-wght-normal.woff2" },
+  bestid: { font: "nunito-800-normal.ttf", panel: "#2F7D68" },
 };
 
 const appHtml = (app, locale) => {
@@ -63,7 +64,9 @@ const appHtml = (app, locale) => {
   const icon = "src" in app.icon ? img(app.icon.src, 'class="icon"') : `<div class="icon glyph">${app.icon.glyph}</div>`;
   const art = shots
     ? shots.map((f, i) => img(`/apps/${app.slug}/${f}`, `class="${framed ? "framed" : "phone"}" style="left:${[700, 934][i]}px;top:${[64, 92][i]}px;transform:rotate(${[-5, 6][i]}deg)"`)).join("")
-    : `<div class="art">${app.icon.glyph}</div>`;
+    : "glyph" in app.icon
+      ? `<div class="art">${app.icon.glyph}</div>`
+      : img(app.icon.src, 'class="art-icon"');
   return `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:D;font-weight:100 900;src:url(${file(display)})}
 @font-face{font-family:I;font-weight:100 900;src:url(${inter})}
@@ -73,6 +76,7 @@ body{width:1200px;height:630px;overflow:hidden;position:relative;background:${ca
 .panel,.art{position:absolute;left:660px;top:0;width:540px;height:630px}
 .panel{background:${panel ?? accent}}
 .art{display:grid;place-items:center;color:${canvas};font:700 360px D,"Hiragino Sans"}
+.art-icon{position:absolute;left:810px;top:195px;width:240px;height:240px;border-radius:56px;box-shadow:0 18px 40px #0005}
 .icon{position:absolute;left:64px;top:70px;width:120px;height:120px;border-radius:29px}
 .glyph{display:grid;place-items:center;background:${accent};color:${canvas};font:700 62px D,"Hiragino Sans"}
 h1{position:absolute;left:64px;top:224px;font:700 ${size}px/1.02 D;letter-spacing:-.035em;white-space:nowrap;color:${ink}}

@@ -50,7 +50,9 @@ const nextConfig: NextConfig = {
       { source: `/cozygiftdrop/${doc}.html`, has: [{ type: "query" as const, key: "lang", value: "en" }], destination: `/en/apps/cozygiftdrop/${doc}`, permanent: true },
       { source: `/cozygiftdrop/${doc}.html`, destination: `/apps/cozygiftdrop/${doc}`, permanent: true },
     ]);
-    return [vercelHost, ...catalog, ...cozyLegal, ...OLD_HOSTS.flatMap((host) =>
+    // URL built into the BestID app (AppLinks.kt), from before the English-only route rule.
+    const bestidDownload = { source: "/apps/bestid/descargar", destination: "/apps/bestid/download", permanent: true };
+    return [vercelHost, ...catalog, ...cozyLegal, bestidDownload, ...OLD_HOSTS.flatMap((host) =>
       portfolioMap.flatMap(([source, destination]) => [
         { source, destination: `https://nekodojo.app${destination}`, permanent: true, has: [{ type: "host" as const, value: host }] },
         ...(source === "/" || source.includes(":")
