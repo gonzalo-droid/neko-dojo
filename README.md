@@ -35,7 +35,7 @@ Las rutas están siempre en inglés. El español (idioma principal) no lleva pre
 /studio                  /en/studio
 /support                 /en/support
 /legal                   /en/legal
-/apps/[app]              /en/apps/[app]        (animequote, mtcquiz, apruebasucamec, anki-dojo, goals, subtrack, cozygiftdrop, bestid)
+/apps/[app]              /en/apps/[app]        (animequote, mtcquiz, apruebasucamec, anki-dojo, goals, subtrack, cozygiftdrop, bestid, rendi)
 /apps/[app]/privacy      /en/apps/[app]/privacy
 /apps/[app]/terms        /en/apps/[app]/terms
 /apps/[app]/support      /en/apps/[app]/support
@@ -107,6 +107,7 @@ Lo provisional está marcado en pantalla ("Contenido provisional", "Mockup conce
 - **AnimeQuote sin animequote.app**: desde 2026-11-25 la landing y los legales solo viven aquí, con `canonical` propio. Falta cambiar los enlaces de privacidad en las fichas de las tiendas y en la app. Ver `docs/animequote-migration.md`.
 - **Legal de ApruebaSUCAMEC**: este sitio es el original (`src/content/legal/apruebasucamec.ts`); la app abre `/apps/apruebasucamec/privacy` y `/terms` desde Configuraciones. Se redactó contra el código de la app (noviembre de 2026): si cambian los anuncios o los datos que guarda, actualiza el texto y las fechas.
 - **Legal de MTCQuiz** (`src/content/legal/mtcquiz.ts`): la política es el original desde 2026-12-01; los términos son copia de gonzalo-lozg.me/apps-docs/mtcquiz. La política dice que Android descarga las preguntas de Firebase Realtime Database, pero la app ya las trae dentro; conviene corregirlo.
+- **Legal de Rendi** (`src/content/legal/rendi.ts`): este sitio es el original; la app lo abre en un WebView sin JavaScript. Si cambian en la app los datos, Firebase, RevenueCat o Premium, actualiza el texto y las fechas.
 - **Borradores legales** de Anki Dojo y Goals: marcados como no vigentes, con `noindex` y fuera del sitemap.
 - **Nombres**: "MTC" (sigla del ministerio) y "Anki" (marca de Ankitects). MTCQuiz muestra un aviso de no afiliación; Anki Dojo figura como nombre provisional.
 - **Rendimiento**: el estudio y las landings de MTCQuiz, Anki Dojo y Goals son estáticas. Solo AnimeQuote se renderiza en cada visita, porque lee la cookie de su modo oscuro en su propio layout. La 404 detecta el idioma desde la URL en el cliente: no leas cabeceras ni cookies en el layout raíz o en `not-found.tsx`, porque eso vuelve dinámico todo el sitio.

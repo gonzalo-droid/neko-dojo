@@ -52,6 +52,7 @@ const looks = {
   cozygiftdrop: { font: "nunito-800-normal.ttf", panel: "#443666", shots: ["play-es.webp", "combo-es.webp"] },
   subtrack: { font: "inter-latin-wght-normal.woff2" },
   bestid: { font: "nunito-800-normal.ttf", panel: "#2F7D68" },
+  rendi: { font: "inter-latin-wght-normal.woff2", panel: "#5B4EF0", shots: ["home-es.webp", "analysis-es.webp"] },
 };
 
 const appHtml = (app, locale) => {
