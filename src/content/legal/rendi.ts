@@ -26,8 +26,8 @@ const privacyEs: LegalDoc = {
           list: [
             "Entras con tu cuenta de Google y nos das un permiso de solo lectura para los reportes de AdMob (admob.report). Rendi no puede cambiar nada en tu cuenta.",
             "Los reportes se guardan solo en tu teléfono, para que la app abra rápido y funcione sin conexión. Nadie más los recibe, tampoco nosotros.",
-            "La sesión queda guardada en tu teléfono, con el ID de la cuenta que elegiste y, en Android, también el correo. Se borran al cerrar sesión. Nunca vemos tu contraseña.",
-            "Las notas que escribes en el gráfico se guardan solo en tu teléfono, junto al ID de tu cuenta. Si la sesión vence, se quedan para cuando vuelvas a entrar; si entras con otra cuenta, se borran.",
+            "La sesión queda guardada en tu teléfono, con el ID, el nombre y el correo de la cuenta que elegiste, que se muestran en Ajustes. Se borran al cerrar sesión. Nunca vemos tu contraseña.",
+            "Las notas que escribes en el gráfico se guardan solo en tu teléfono, junto al ID de tu cuenta. Si cierras sesión o la sesión vence, se quedan para cuando vuelvas a entrar; si entras con otra cuenta, se borran.",
           ],
         },
         `El uso que hace Rendi de la información recibida de las API de Google cumple la Política de datos del usuario de los servicios de API de Google, incluidos los requisitos de uso limitado: ${GOOGLE_API_POLICY}`,
@@ -69,8 +69,9 @@ const privacyEs: LegalDoc = {
     {
       heading: "4. Borrar tus datos",
       blocks: [
-        `Ajustes → Cerrar sesión y borrar datos elimina del teléfono los reportes, tus notas y la sesión, y le pide a Google quitar el permiso de Rendi. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
-        "Desinstalar la app borra los reportes y tus notas. En iPhone, cierra sesión antes: el sistema puede conservar la sesión de Google hasta que vuelvas a instalar Rendi.",
+        "Ajustes → Cerrar sesión elimina del teléfono los reportes y la sesión; tus notas se quedan y Google mantiene el permiso de Rendi.",
+        `Ajustes → Borrar mis datos elimina del teléfono los reportes, tus notas y la sesión, y le pide a Google quitar el permiso de Rendi. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
+        "Desinstalar la app borra los reportes y tus notas. En iPhone, borra tus datos antes: el sistema puede conservar la sesión de Google hasta que vuelvas a instalar Rendi.",
         `Cerrar sesión no cancela una suscripción: se cancela en Google Play o en el App Store. Para borrar también tu historial de compras en RevenueCat, escríbenos a ${CONTACT_EMAIL}.`,
       ],
     },
@@ -99,8 +100,8 @@ const privacyEn: LegalDoc = {
           list: [
             "You sign in with your Google account and give Rendi read-only access to your AdMob reports (admob.report). Rendi can't change anything in your account.",
             "Reports are stored only on your phone, so the app opens quickly and works offline. Nobody else receives them, including us.",
-            "The session is stored on your phone, with the ID of the account you chose and, on Android, its email. They are deleted when you sign out. We never see your password.",
-            "The notes you write on the chart are stored only on your phone, along with your account ID. If the session expires, they stay for when you sign in again; if you sign in with another account, they are deleted.",
+            "The session is stored on your phone, with the ID, name and email of the account you chose, which are shown in Settings. They are deleted when you sign out. We never see your password.",
+            "The notes you write on the chart are stored only on your phone, along with your account ID. If you sign out or the session expires, they stay for when you sign in again; if you sign in with another account, they are deleted.",
           ],
         },
         `Rendi's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements: ${GOOGLE_API_POLICY}`,
@@ -142,8 +143,9 @@ const privacyEn: LegalDoc = {
     {
       heading: "4. Deleting your data",
       blocks: [
-        `Settings → Sign out and delete data deletes the reports, your notes and the session from the phone, and asks Google to remove Rendi's access. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
-        "Uninstalling the app deletes the reports and your notes. On iPhone, sign out first: the system may keep the Google session until you install Rendi again.",
+        "Settings → Sign out deletes the reports and the session from the phone; your notes stay and Google keeps Rendi's access.",
+        `Settings → Delete my data deletes the reports, your notes and the session from the phone, and asks Google to remove Rendi's access. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
+        "Uninstalling the app deletes the reports and your notes. On iPhone, delete your data first: the system may keep the Google session until you install Rendi again.",
         `Signing out doesn't cancel a subscription: cancel it in Google Play or the App Store. To also delete your purchase history in RevenueCat, write to us at ${CONTACT_EMAIL}.`,
       ],
     },
@@ -176,7 +178,7 @@ const termsEs: LegalDoc = {
       heading: "2. Tu cuenta de Google",
       blocks: [
         "Para usar Rendi necesitas una cuenta de AdMob y entrar con tu cuenta de Google. La app pide un permiso de solo lectura para los reportes: no puede cambiar tus anuncios, tus pagos ni tu configuración.",
-        `Usa solo cuentas que tengas derecho a consultar. Puedes quitar el permiso cuando quieras desde Ajustes → Cerrar sesión y borrar datos, o en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
+        `Usa solo cuentas que tengas derecho a consultar. Puedes quitar el permiso cuando quieras desde Ajustes → Borrar mis datos, o en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
         "El uso de AdMob se rige por las condiciones de Google, que son independientes de estos términos.",
       ],
     },
@@ -245,7 +247,7 @@ const termsEn: LegalDoc = {
       heading: "2. Your Google account",
       blocks: [
         "To use Rendi you need an AdMob account and to sign in with your Google account. The app asks for read-only access to the reports: it can't change your ads, your payments or your settings.",
-        `Use only accounts you are entitled to view. You can remove access at any time from Settings → Sign out and delete data, or in your Google account: ${GOOGLE_PERMISSIONS}`,
+        `Use only accounts you are entitled to view. You can remove access at any time from Settings → Delete my data, or in your Google account: ${GOOGLE_PERMISSIONS}`,
         "Your use of AdMob is governed by Google's terms, which are separate from these.",
       ],
     },
