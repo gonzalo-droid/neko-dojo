@@ -26,7 +26,7 @@ const privacyEs: LegalDoc = {
           list: [
             "Entras con tu cuenta de Google y nos das un permiso de solo lectura para los reportes de AdMob (admob.report). Rendi no puede cambiar nada en tu cuenta.",
             "Los reportes se guardan solo en tu teléfono, para que la app abra rápido y funcione sin conexión. Nadie más los recibe, tampoco nosotros.",
-            "La sesión queda guardada en tu teléfono, con el ID, el nombre y el correo de la cuenta que elegiste, que se muestran en Ajustes. Se borran al cerrar sesión. Nunca vemos tu contraseña.",
+            "La sesión queda guardada en tu teléfono, con el ID, el nombre y el correo de la cuenta que elegiste, que se muestran en Ajustes. Se borran al cerrar sesión; si tienes notas, el ID se queda con ellas. Nunca vemos tu contraseña.",
             "Las notas que escribes en el gráfico se guardan solo en tu teléfono, junto al ID de tu cuenta. Si cierras sesión o la sesión vence, se quedan para cuando vuelvas a entrar; si entras con otra cuenta, se borran.",
           ],
         },
@@ -100,7 +100,7 @@ const privacyEn: LegalDoc = {
           list: [
             "You sign in with your Google account and give Rendi read-only access to your AdMob reports (admob.report). Rendi can't change anything in your account.",
             "Reports are stored only on your phone, so the app opens quickly and works offline. Nobody else receives them, including us.",
-            "The session is stored on your phone, with the ID, name and email of the account you chose, which are shown in Settings. They are deleted when you sign out. We never see your password.",
+            "The session is stored on your phone, with the ID, name and email of the account you chose, which are shown in Settings. They are deleted when you sign out; if you have notes, the ID stays with them. We never see your password.",
             "The notes you write on the chart are stored only on your phone, along with your account ID. If you sign out or the session expires, they stay for when you sign in again; if you sign in with another account, they are deleted.",
           ],
         },
