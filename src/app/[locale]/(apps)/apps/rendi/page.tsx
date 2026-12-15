@@ -14,6 +14,7 @@ import StoreButtons from "@/components/app/StoreButtons";
 import FaqList from "@/components/shared/FaqList";
 import StatusBadge from "@/components/shared/StatusBadge";
 import WaitlistForm from "@/components/forms/WaitlistForm";
+import ThemeToggle from "@/components/studio/ThemeToggle";
 
 const app = getApp("rendi");
 const h2 = "text-balance font-display text-3xl font-semibold tracking-tight text-ink md:text-5xl";
@@ -66,7 +67,7 @@ export default async function RendiPage({ params }: LocaleParams) {
   const t = getDictionary(locale);
   const c = rendiContent[locale];
   return (
-    <AppChrome app={app} locale={locale} nav={c.nav}>
+    <AppChrome app={app} locale={locale} nav={c.nav} actions={<ThemeToggle toLight={t.theme.toLight} toDark={t.theme.toDark} />}>
       <section className="mx-auto grid max-w-6xl items-end gap-12 px-4 pt-10 sm:px-6 md:grid-cols-[1.3fr_1fr] md:pt-16">
         <div className="md:self-center md:pb-16">
           <StatusBadge status={app.status} label={t.status[app.status]} className="text-ink" />
@@ -129,9 +130,10 @@ export default async function RendiPage({ params }: LocaleParams) {
             {c.gallery.map((g) => <Shot key={g.src} src={`/apps/rendi/${g.src}-${locale}.webp`} alt={g.alt} caption={g.caption} />)}
           </div>
           <figure className="mt-14">
+            {/* The test renders keep a square backdrop: these radii match the widget's own corners (72 px of 1014). */}
             <div className="grid items-start gap-6 md:grid-cols-2">
-              <Image src={`/apps/rendi/widget-month-${locale}.webp`} alt={c.widgetMonthAlt} width={780} height={369} sizes="(min-width: 768px) 36rem, 100vw" className="w-full" />
-              <Image src={`/apps/rendi/widget-large-${locale}.webp`} alt={c.widgetLargeAlt} width={780} height={817} sizes="(min-width: 768px) 36rem, 100vw" className="w-full max-w-md" />
+              <Image src={`/apps/rendi/widget-month-${locale}.webp`} alt={c.widgetMonthAlt} width={780} height={369} sizes="(min-width: 768px) 36rem, 100vw" className="w-full rounded-[7.1%/15%]" />
+              <Image src={`/apps/rendi/widget-large-${locale}.webp`} alt={c.widgetLargeAlt} width={780} height={817} sizes="(min-width: 768px) 36rem, 100vw" className="w-full max-w-md rounded-[7.1%/6.8%]" />
             </div>
             <figcaption className="mt-4 leading-relaxed text-muted">{c.widgetsCaption}</figcaption>
           </figure>
