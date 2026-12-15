@@ -586,13 +586,13 @@ export const apps: AppEntry[] = [
       dataDeletion: {
         es: [
           "En la app, abre Ajustes → Borrar mis datos, con conexión a internet, y confirma.",
-          "Se borran del teléfono los reportes, tus notas y la sesión, y Rendi le pide a Google quitar su permiso. Si no había conexión, quítalo en los ajustes de tu cuenta de Google, en las apps con acceso.",
+          "Se borran del teléfono los reportes y la sesión, y Rendi le pide a Google quitar su acceso a AdMob. Si no había conexión, quítalo en los ajustes de tu cuenta de Google, en las apps con acceso.",
           "Para borrar también tu historial de compras en RevenueCat, escribe al correo de soporte de esta página.",
           "Borrar tus datos no cancela una suscripción: cancélala en Google Play o en el App Store.",
         ],
         en: [
           "In the app, open Settings → Delete my data, with an internet connection, and confirm.",
-          "The reports, your notes and the session are deleted from the phone, and Rendi asks Google to remove its access. If there was no connection, remove it in your Google account settings, under apps with access.",
+          "The reports and the session are deleted from the phone, and Rendi asks Google to remove its access to AdMob. If there was no connection, remove it in your Google account settings, under apps with access.",
           "To also delete your purchase history in RevenueCat, write to the support email on this page.",
           "Deleting your data doesn't cancel a subscription: cancel it in Google Play or the App Store.",
         ],

@@ -26,8 +26,7 @@ const privacyEs: LegalDoc = {
           list: [
             "Entras con tu cuenta de Google y nos das un permiso de solo lectura para los reportes de AdMob (admob.report). Rendi no puede cambiar nada en tu cuenta.",
             "Los reportes se guardan solo en tu teléfono, para que la app abra rápido y funcione sin conexión. Nadie más los recibe, tampoco nosotros.",
-            "La sesión queda guardada en tu teléfono, con el ID, el nombre y el correo de la cuenta que elegiste, que se muestran en Ajustes. Se borran al cerrar sesión; si tienes notas, el ID se queda con ellas. Nunca vemos tu contraseña.",
-            "Las notas que escribes en el gráfico se guardan solo en tu teléfono, junto al ID de tu cuenta. Si cierras sesión o la sesión vence, se quedan para cuando vuelvas a entrar; si entras con otra cuenta, se borran.",
+            "La sesión queda guardada en tu teléfono, con el ID, el nombre y el correo de la cuenta que elegiste, que se muestran en Ajustes. Se borran al cerrar sesión. Nunca vemos tu contraseña.",
           ],
         },
         `El uso que hace Rendi de la información recibida de las API de Google cumple la Política de datos del usuario de los servicios de API de Google, incluidos los requisitos de uso limitado: ${GOOGLE_API_POLICY}`,
@@ -69,9 +68,9 @@ const privacyEs: LegalDoc = {
     {
       heading: "4. Borrar tus datos",
       blocks: [
-        "Ajustes → Cerrar sesión elimina del teléfono los reportes y la sesión; tus notas se quedan y Google mantiene el permiso de Rendi.",
-        `Ajustes → Borrar mis datos elimina del teléfono los reportes, tus notas y la sesión, y le pide a Google quitar el permiso de Rendi. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
-        "Desinstalar la app borra los reportes y tus notas. En iPhone, borra tus datos antes: el sistema puede conservar la sesión de Google hasta que vuelvas a instalar Rendi.",
+        "Ajustes → Cerrar sesión elimina del teléfono los reportes y la sesión. Google mantiene el permiso de Rendi, así que puedes volver a entrar sin darlo otra vez.",
+        `Ajustes → Borrar mis datos elimina del teléfono los reportes y la sesión, y además le pide a Google quitar el acceso de Rendi a AdMob. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
+        "Desinstalar la app borra los reportes. En iPhone, borra tus datos antes: el sistema puede conservar la sesión de Google hasta que vuelvas a instalar Rendi.",
         `Cerrar sesión no cancela una suscripción: se cancela en Google Play o en el App Store. Para borrar también tu historial de compras en RevenueCat, escríbenos a ${CONTACT_EMAIL}.`,
       ],
     },
@@ -80,7 +79,7 @@ const privacyEs: LegalDoc = {
       blocks: [
         {
           list: [
-            "En tu teléfono: los reportes, la sesión y tus notas se guardan hasta que cierres sesión, borres tus datos o desinstales la app, como se explica arriba.",
+            "En tu teléfono: los reportes y la sesión se guardan hasta que cierres sesión, borres tus datos o desinstales la app, como se explica arriba.",
             "Firebase Analytics: Google guarda los datos ligados al identificador de la instalación durante 2 meses. Después solo quedan resúmenes sin ese identificador.",
             "Firebase Crashlytics: Google guarda cada error durante 90 días.",
             "RevenueCat: guarda tu historial de compras mientras Rendi use el servicio, o hasta que nos pidas borrarlo. Google Play y el App Store guardan sus propios registros de compra según sus políticas.",
@@ -120,8 +119,7 @@ const privacyEn: LegalDoc = {
           list: [
             "You sign in with your Google account and give Rendi read-only access to your AdMob reports (admob.report). Rendi can't change anything in your account.",
             "Reports are stored only on your phone, so the app opens quickly and works offline. Nobody else receives them, including us.",
-            "The session is stored on your phone, with the ID, name and email of the account you chose, which are shown in Settings. They are deleted when you sign out; if you have notes, the ID stays with them. We never see your password.",
-            "The notes you write on the chart are stored only on your phone, along with your account ID. If you sign out or the session expires, they stay for when you sign in again; if you sign in with another account, they are deleted.",
+            "The session is stored on your phone, with the ID, name and email of the account you chose, which are shown in Settings. They are deleted when you sign out. We never see your password.",
           ],
         },
         `Rendi's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements: ${GOOGLE_API_POLICY}`,
@@ -163,9 +161,9 @@ const privacyEn: LegalDoc = {
     {
       heading: "4. Deleting your data",
       blocks: [
-        "Settings → Sign out deletes the reports and the session from the phone; your notes stay and Google keeps Rendi's access.",
-        `Settings → Delete my data deletes the reports, your notes and the session from the phone, and asks Google to remove Rendi's access. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
-        "Uninstalling the app deletes the reports and your notes. On iPhone, delete your data first: the system may keep the Google session until you install Rendi again.",
+        "Settings → Sign out deletes the reports and the session from the phone. Google keeps Rendi's access, so you can sign back in without granting it again.",
+        `Settings → Delete my data deletes the reports and the session from the phone, and also asks Google to remove Rendi's access to AdMob. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
+        "Uninstalling the app deletes the reports. On iPhone, delete your data first: the system may keep the Google session until you install Rendi again.",
         `Signing out doesn't cancel a subscription: cancel it in Google Play or the App Store. To also delete your purchase history in RevenueCat, write to us at ${CONTACT_EMAIL}.`,
       ],
     },
@@ -174,7 +172,7 @@ const privacyEn: LegalDoc = {
       blocks: [
         {
           list: [
-            "On your phone: the reports, the session and your notes are kept until you sign out, delete your data or uninstall the app, as explained above.",
+            "On your phone: the reports and the session are kept until you sign out, delete your data or uninstall the app, as explained above.",
             "Firebase Analytics: Google keeps the data tied to the installation identifier for 2 months. After that, only summaries without that identifier remain.",
             "Firebase Crashlytics: Google keeps each error for 90 days.",
             "RevenueCat: keeps your purchase history while Rendi uses the service, or until you ask us to delete it. Google Play and the App Store keep their own purchase records under their policies.",
@@ -252,7 +250,7 @@ const termsEs: LegalDoc = {
     },
     {
       heading: "6. Propiedad intelectual",
-      blocks: ["La app, su diseño, sus textos y su código son de Nekodojo, salvo los componentes de terceros, que tienen sus propias licencias. Tus datos y tus notas siguen siendo tuyos."],
+      blocks: ["La app, su diseño, sus textos y su código son de Nekodojo, salvo los componentes de terceros, que tienen sus propias licencias. Tus datos siguen siendo tuyos."],
     },
     {
       heading: "7. Garantías y responsabilidad",
@@ -321,7 +319,7 @@ const termsEn: LegalDoc = {
     },
     {
       heading: "6. Intellectual property",
-      blocks: ["The app, its design, its texts and its code belong to Nekodojo, except for third-party components, which have their own licenses. Your data and your notes remain yours."],
+      blocks: ["The app, its design, its texts and its code belong to Nekodojo, except for third-party components, which have their own licenses. Your data remains yours."],
     },
     {
       heading: "7. Warranties and liability",
