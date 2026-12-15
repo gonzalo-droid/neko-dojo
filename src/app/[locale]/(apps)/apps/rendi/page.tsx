@@ -126,7 +126,7 @@ export default async function RendiPage({ params }: LocaleParams) {
           <p className="mt-6 max-w-2xl leading-relaxed text-muted">{c.premiumNote}</p>
 
           <h3 className="mt-20 font-display text-2xl font-semibold text-ink md:text-3xl">{c.galleryTitle}</h3>
-          <div className="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-10 grid max-w-3xl gap-12 sm:grid-cols-2">
             {c.gallery.map((g) => <Shot key={g.src} src={`/apps/rendi/${g.src}-${locale}.webp`} alt={g.alt} caption={g.caption} />)}
           </div>
           <figure className="mt-14">
