@@ -81,7 +81,7 @@ const privacyEs: LegalDoc = {
         {
           list: [
             "En tu teléfono: los reportes, la sesión y tus notas se guardan hasta que cierres sesión, borres tus datos o desinstales la app, como se explica arriba.",
-            "Firebase Analytics: Google guarda los datos ligados al identificador de la instalación durante [Pendiente: 2 o 14 meses, según la consola de Firebase]. Después solo quedan resúmenes sin ese identificador.",
+            "Firebase Analytics: Google guarda los datos ligados al identificador de la instalación durante 2 meses. Después solo quedan resúmenes sin ese identificador.",
             "Firebase Crashlytics: Google guarda cada error durante 90 días.",
             "RevenueCat: guarda tu historial de compras mientras Rendi use el servicio, o hasta que nos pidas borrarlo. Google Play y el App Store guardan sus propios registros de compra según sus políticas.",
           ],
@@ -175,7 +175,7 @@ const privacyEn: LegalDoc = {
         {
           list: [
             "On your phone: the reports, the session and your notes are kept until you sign out, delete your data or uninstall the app, as explained above.",
-            "Firebase Analytics: Google keeps the data tied to the installation identifier for [Pending: 2 or 14 months, per the Firebase console]. After that, only summaries without that identifier remain.",
+            "Firebase Analytics: Google keeps the data tied to the installation identifier for 2 months. After that, only summaries without that identifier remain.",
             "Firebase Crashlytics: Google keeps each error for 90 days.",
             "RevenueCat: keeps your purchase history while Rendi uses the service, or until you ask us to delete it. Google Play and the App Store keep their own purchase records under their policies.",
           ],
