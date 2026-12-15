@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/config";
 
 type L<T = string> = Record<Locale, T>;
 
-export type AppSlug = "animequote" | "mtcquiz" | "apruebasucamec" | "peruxhunter" | "anki-dojo" | "goals" | "subtrack" | "cozygiftdrop" | "bestid";
+export type AppSlug = "animequote" | "mtcquiz" | "apruebasucamec" | "peruxhunter" | "anki-dojo" | "goals" | "subtrack" | "cozygiftdrop" | "bestid" | "rendi";
 
 /**
  * available       → published in a store
@@ -533,6 +533,68 @@ export const apps: AppEntry[] = [
           "To delete a pet's data, edit it and tap Delete pet (Eliminar mascota).",
           "To delete everything, open Settings → Delete all data and confirm.",
           "Uninstalling the app also deletes its data from the phone. Backups you exported stay wherever you saved them.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "rendi",
+    name: "Rendi",
+    // Not published yet: both store links stay null until the listings are live.
+    status: "in-development",
+    provisional: false,
+    icon: { src: "/apps/rendi/logo.png" },
+    preview: { canvas: "#0D1526", ink: "#EAEEF6", muted: "#AEB8CC", accent: "#FFB068", fontVar: "--font-inter" },
+    tagline: { es: "Tus ganancias de AdMob, de un vistazo", en: "Your AdMob earnings at a glance" },
+    summary: {
+      es: "Revisa en el teléfono cuánto ganan tus apps con AdMob, qué cambió y cómo cerraría el mes, sin abrir la consola.",
+      en: "See on your phone how much your apps earn with AdMob, what changed and where the month would end, without opening the console.",
+    },
+    stores: [
+      { store: "google-play", url: null },
+      { store: "app-store", url: null },
+    ],
+    screenshot: {
+      src: "/apps/rendi/home-es.webp",
+      width: 780,
+      height: 1691,
+      alt: {
+        es: "Inicio de Rendi con datos de ejemplo: ganancias de hoy, eCPM e impresiones",
+        en: "Rendi's home with sample data: today's earnings, eCPM and impressions",
+      },
+    },
+    legal: { mode: "live", privacy: "2026-12-14", terms: "2026-12-14" },
+    support: {
+      faq: {
+        es: [
+          { q: "¿Qué necesito para usar Rendi?", a: "Una cuenta de AdMob y la cuenta de Google con la que entras a ella. Rendi pide un permiso de solo lectura para los reportes: no puede cambiar nada." },
+          { q: "¿Por qué el monto de hoy es distinto al de la consola?", a: "AdMob informa con unas 4 horas de retraso y puede ajustar las ganancias hasta 48 horas después. Rendi guarda los reportes un rato para no pedirlos en cada apertura, así que puede mostrar datos un poco anteriores." },
+          { q: "¿En qué moneda veo mis ganancias?", a: "En la de tu cuenta de AdMob, salvo que elijas otra en Ajustes → Moneda. La conversión la hace AdMob, no Rendi." },
+          { q: "¿Nekodojo ve mis ganancias?", a: "No. Los reportes van de Google a tu teléfono y se guardan solo ahí. No tenemos servidores propios." },
+          { q: "¿Cómo cancelo Premium?", a: "Si tienes una suscripción, cancélala en Google Play o en el App Store, según dónde la compraste. Cerrar sesión o desinstalar la app no la cancela. El pago único no se renueva." },
+          { q: "¿Rendi es de Google?", a: "No. Rendi no está afiliada a Google ni cuenta con su respaldo. AdMob es una marca de Google LLC." },
+        ],
+        en: [
+          { q: "What do I need to use Rendi?", a: "An AdMob account and the Google account you use to access it. Rendi asks for read-only access to the reports: it can't change anything." },
+          { q: "Why is today's amount different from the console?", a: "AdMob reports with about 4 hours of delay and can adjust earnings for up to 48 hours. Rendi keeps reports for a while instead of requesting them every time you open it, so it may show slightly older data." },
+          { q: "Which currency are my earnings shown in?", a: "Your AdMob account's, unless you choose another in Settings → Currency. AdMob does the conversion, not Rendi." },
+          { q: "Can Nekodojo see my earnings?", a: "No. Reports go from Google to your phone and are stored only there. We have no servers of our own." },
+          { q: "How do I cancel Premium?", a: "If you have a subscription, cancel it in Google Play or the App Store, depending on where you bought it. Signing out or uninstalling the app doesn't cancel it. The one-time purchase doesn't renew." },
+          { q: "Is Rendi made by Google?", a: "No. Rendi isn't affiliated with or endorsed by Google. AdMob is a trademark of Google LLC." },
+        ],
+      },
+      dataDeletion: {
+        es: [
+          "En la app, abre Ajustes → Borrar mis datos, con conexión a internet, y confirma.",
+          "Se borran del teléfono los reportes, tus notas y la sesión, y Rendi le pide a Google quitar su permiso. Si no había conexión, quítalo en los ajustes de tu cuenta de Google, en las apps con acceso.",
+          "Para borrar también tu historial de compras en RevenueCat, escribe al correo de soporte de esta página.",
+          "Borrar tus datos no cancela una suscripción: cancélala en Google Play o en el App Store.",
+        ],
+        en: [
+          "In the app, open Settings → Delete my data, with an internet connection, and confirm.",
+          "The reports, your notes and the session are deleted from the phone, and Rendi asks Google to remove its access. If there was no connection, remove it in your Google account settings, under apps with access.",
+          "To also delete your purchase history in RevenueCat, write to the support email on this page.",
+          "Deleting your data doesn't cancel a subscription: cancel it in Google Play or the App Store.",
         ],
       },
     },

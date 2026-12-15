@@ -7,6 +7,7 @@ import { cozygiftdropLegal } from "./cozygiftdrop";
 import { draftDoc } from "./drafts";
 import { mtcquizLegal } from "./mtcquiz";
 import { peruxhunterLegal } from "./peruxhunter";
+import { rendiLegal } from "./rendi";
 import { subtrackLegal } from "./subtrack";
 import type { LegalDoc } from "./types";
 
@@ -20,5 +21,6 @@ export function getLegalDoc(slug: AppSlug, kind: "privacy" | "terms", locale: Lo
   if (slug === "subtrack") return subtrackLegal[kind][locale];
   if (slug === "cozygiftdrop") return cozygiftdropLegal[kind][locale];
   if (slug === "bestid") return bestidLegal[kind][locale];
+  if (slug === "rendi") return rendiLegal[kind][locale];
   return draftDoc(slug, kind, locale);
 }

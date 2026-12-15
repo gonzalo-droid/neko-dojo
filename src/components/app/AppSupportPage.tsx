@@ -73,11 +73,11 @@ export default function AppSupportPage({ app, locale }: { app: AppEntry; locale:
           )}
           <section id="contact" className="scroll-mt-24">
             <h2 className="font-display text-2xl font-bold text-ink">{t.support.contactTitle}</h2>
-            <p className="mt-3">
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
               <a href={mailto} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent hover:opacity-90">
                 {t.support.writeEmail}
               </a>
-              <span className="ml-3 select-all text-sm text-muted">{CONTACT_EMAIL}</span>
+              <span className="select-all text-sm text-muted">{CONTACT_EMAIL}</span>
             </p>
             <div className="mt-8">
               <ContactForm t={t.forms} locale={locale} connected={isFormsConnected()} app={app.slug} />
