@@ -544,7 +544,7 @@ export const apps: AppEntry[] = [
     status: "in-development",
     provisional: false,
     icon: { src: "/apps/rendi/logo.png" },
-    preview: { canvas: "#0E0E14", ink: "#EDEDF3", muted: "#B0B0C2", accent: "#8E95FE", fontVar: "--font-inter" },
+    preview: { canvas: "#0D1526", ink: "#EAEEF6", muted: "#AEB8CC", accent: "#FFB068", fontVar: "--font-inter" },
     tagline: { es: "Tus ganancias de AdMob, de un vistazo", en: "Your AdMob earnings at a glance" },
     summary: {
       es: "Revisa en el teléfono cuánto ganan tus apps con AdMob, qué cambió y cómo cerraría el mes, sin abrir la consola.",

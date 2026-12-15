@@ -365,19 +365,20 @@ body:has(.theme-subtrack) { background-color: #0a0a0c; }
 
 /* ── Rendi (dark tokens from the app's design/tokens/design-tokens.json) ── */
 .theme-rendi {
-  --app-danger: #f06b6c;
+  --app-danger: #f28b82;
   color-scheme: dark;
-  --app-canvas: #0e0e14;
-  --app-surface: #17171f;
-  --app-band: #121219;
-  --app-ink: #ededf3;
-  --app-muted: #b0b0c2;
-  --app-accent: #8e95fe;
-  --app-on-accent: #0e0e14;
-  --app-accent2: #c6f135;
-  --app-line: #2b2b37;
-  --rd-primary: #5b4ef0;
+  --app-canvas: #0d1526;
+  --app-surface: #16223b;
+  --app-band: #111c31;
+  --app-ink: #eaeef6;
+  --app-muted: #aeb8cc;
+  --app-accent: #ffb068;
+  --app-on-accent: #14213d;
+  --app-accent2: #e8710a;
+  --app-line: #2b3a5a;
+  --rd-primary: #e8710a;
+  --rd-on-primary: #14213d;
   --app-display: var(--font-inter), system-ui, sans-serif;
   --app-body: var(--font-inter), system-ui, sans-serif;
 }
-body:has(.theme-rendi) { background-color: #0e0e14; }
+body:has(.theme-rendi) { background-color: #0d1526; }

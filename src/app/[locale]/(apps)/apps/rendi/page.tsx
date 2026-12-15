@@ -38,6 +38,18 @@ function Phone({ src, alt, aspect, priority = false }: { src: string; alt: strin
   );
 }
 
+/** A Premium screen, whole phone, with what it shows underneath. */
+function Shot({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <figure>
+      <div className="mx-auto w-full max-w-72 overflow-hidden rounded-[2rem] border-[6px] border-line">
+        <Image src={src} alt={alt} width={780} height={1691} sizes="18rem" className="aspect-[780/1500] w-full object-cover object-top" />
+      </div>
+      <figcaption className="mx-auto mt-4 max-w-72 leading-relaxed text-muted">{caption}</figcaption>
+    </figure>
+  );
+}
+
 function Plan({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
@@ -60,7 +72,7 @@ export default async function RendiPage({ params }: LocaleParams) {
           <StatusBadge status={app.status} label={t.status[app.status]} className="text-ink" />
           <h1 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">{app.tagline[locale]}</h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{app.summary[locale]}</p>
-          <a href="#lista" className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-[var(--rd-primary)] px-6 py-3 font-semibold text-white hover:opacity-90">
+          <a href="#lista" className="mt-8 inline-flex min-h-12 items-center rounded-xl bg-[var(--rd-primary)] px-6 py-3 font-semibold text-[var(--rd-on-primary)] hover:opacity-90">
             {t.forms.joinWaitlist}
           </a>
           <div className="mt-6"><StoreButtons stores={app.stores} t={t.common} size="sm" showPending /></div>
@@ -111,6 +123,19 @@ export default async function RendiPage({ params }: LocaleParams) {
             <Plan title={c.premiumTitle} items={c.premium} />
           </div>
           <p className="mt-6 max-w-2xl leading-relaxed text-muted">{c.premiumNote}</p>
+
+          <h3 className="mt-20 font-display text-2xl font-semibold text-ink md:text-3xl">{c.galleryTitle}</h3>
+          <div className="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
+            {c.gallery.map((g) => <Shot key={g.src} src={`/apps/rendi/${g.src}-${locale}.webp`} alt={g.alt} caption={g.caption} />)}
+          </div>
+          <figure className="mt-14">
+            <div className="grid items-start gap-6 md:grid-cols-2">
+              <Image src={`/apps/rendi/widget-month-${locale}.webp`} alt={c.widgetMonthAlt} width={780} height={369} sizes="(min-width: 768px) 36rem, 100vw" className="w-full" />
+              <Image src={`/apps/rendi/widget-large-${locale}.webp`} alt={c.widgetLargeAlt} width={780} height={817} sizes="(min-width: 768px) 36rem, 100vw" className="w-full max-w-md" />
+            </div>
+            <figcaption className="mt-4 leading-relaxed text-muted">{c.widgetsCaption}</figcaption>
+          </figure>
+          <p className="mt-8 text-sm text-muted">{c.sample}</p>
         </div>
       </section>
 
