@@ -48,7 +48,7 @@ const privacyEs: LegalDoc = {
         },
         "Nunca incluyen tus ganancias, los nombres de tus apps ni tus identificadores de AdMob. Rendi no muestra anuncios ni usa el identificador de publicidad.",
         "Con el mismo identificador, Firebase Remote Config, también de Google, nos deja ajustar desde qué caída te avisa la app.",
-        "Puedes apagar todo esto cuando quieras en Ajustes → Compartir datos de uso.",
+        "Si vives en el Espacio Económico Europeo, el Reino Unido o Suiza, Rendi te pregunta al abrirla por primera vez y no envía nada hasta que aceptes. En el resto de países viene encendido. En todos puedes cambiarlo cuando quieras en Ajustes → Compartir datos de uso.",
       ],
     },
     {
@@ -76,11 +76,31 @@ const privacyEs: LegalDoc = {
       ],
     },
     {
-      heading: "5. Menores de edad",
+      heading: "5. Cuánto tiempo se guardan",
+      blocks: [
+        {
+          list: [
+            "En tu teléfono: los reportes, la sesión y tus notas se guardan hasta que cierres sesión, borres tus datos o desinstales la app, como se explica arriba.",
+            "Firebase Analytics: Google guarda los datos ligados al identificador de la instalación durante [Pendiente: 2 o 14 meses, según la consola de Firebase]. Después solo quedan resúmenes sin ese identificador.",
+            "Firebase Crashlytics: Google guarda cada error durante 90 días.",
+            "RevenueCat: guarda tu historial de compras mientras Rendi use el servicio, o hasta que nos pidas borrarlo. Google Play y el App Store guardan sus propios registros de compra según sus políticas.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Tus derechos",
+      blocks: [
+        "Según la Ley 29733 de Protección de Datos Personales del Perú, puedes pedir acceder a tus datos, corregirlos, borrarlos u oponerte a que los usemos. Casi todo vive en tu teléfono y puedes borrarlo tú desde Ajustes. Para lo que guardan Firebase o RevenueCat, escríbenos a " + CONTACT_EMAIL + " y te responderemos en los plazos que fija la ley.",
+        "Si no quedas conforme, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Perú o ante la autoridad de protección de datos de tu país.",
+      ],
+    },
+    {
+      heading: "7. Menores de edad",
       blocks: ["Rendi es una herramienta para desarrolladores y no está dirigida a menores de 13 años."],
     },
     {
-      heading: "6. Cambios y contacto",
+      heading: "8. Cambios y contacto",
       blocks: [
         "Si esta política cambia, publicaremos aquí la nueva versión con su fecha. Para cualquier consulta, escríbenos:",
         contactEs,
@@ -122,7 +142,7 @@ const privacyEn: LegalDoc = {
         },
         "They never include your earnings, app names or AdMob identifiers. Rendi shows no ads and doesn't use the advertising identifier.",
         "With the same identifier, Firebase Remote Config, also by Google, lets us adjust how big a drop has to be before the app alerts you.",
-        "You can turn all of this off at any time in Settings → Share usage data.",
+        "If you live in the European Economic Area, the United Kingdom or Switzerland, Rendi asks you the first time you open it and sends nothing until you agree. In other countries it's on by default. Everywhere, you can change it at any time in Settings → Share usage data.",
       ],
     },
     {
@@ -150,11 +170,31 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      heading: "5. Children",
+      heading: "5. How long data is kept",
+      blocks: [
+        {
+          list: [
+            "On your phone: the reports, the session and your notes are kept until you sign out, delete your data or uninstall the app, as explained above.",
+            "Firebase Analytics: Google keeps the data tied to the installation identifier for [Pending: 2 or 14 months, per the Firebase console]. After that, only summaries without that identifier remain.",
+            "Firebase Crashlytics: Google keeps each error for 90 days.",
+            "RevenueCat: keeps your purchase history while Rendi uses the service, or until you ask us to delete it. Google Play and the App Store keep their own purchase records under their policies.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Your rights",
+      blocks: [
+        "Under Peru's Personal Data Protection Law (Law 29733), you can ask to access, correct or delete your data, or object to our use of it. Almost everything lives on your phone, and you can delete it yourself from Settings. For what Firebase or RevenueCat keep, write to us at " + CONTACT_EMAIL + " and we'll answer within the time the law sets.",
+        "If you're not satisfied, you can file a complaint with Peru's National Personal Data Protection Authority or with the data protection authority in your country.",
+      ],
+    },
+    {
+      heading: "7. Children",
       blocks: ["Rendi is a tool for developers and isn't directed at children under 13."],
     },
     {
-      heading: "6. Changes and contact",
+      heading: "8. Changes and contact",
       blocks: [
         "If this policy changes, we'll publish the new version here with its date. For any question, write to us:",
         contactEn,
