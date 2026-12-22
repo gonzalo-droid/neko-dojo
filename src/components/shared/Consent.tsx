@@ -115,6 +115,10 @@ export default function Consent() {
   // Internal admin panels: no notice and no GA on our own visits.
   if (pathname.endsWith("/admin")) return null;
 
+  // During the MTC exam a floating notice would cover "Next": there it sits in the page, above
+  // the header (mtcquiz/layout.tsx is a flex column, so order-first works).
+  const inPage = pathname.endsWith("/simulador/examen");
+
   const t = text[locale];
   return (
     <>
@@ -129,7 +133,11 @@ export default function Consent() {
       {choice === null && (
         <section
           aria-label={t.label}
-          className="fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-line bg-surface p-3 text-ink shadow-lg sm:bottom-4 sm:left-6 sm:right-auto sm:max-w-sm sm:p-5"
+          className={
+            inPage
+              ? "order-first border-b border-line bg-surface p-3 text-ink [&>*]:mx-auto [&>*]:max-w-3xl"
+              : "fixed inset-x-3 bottom-3 z-50 rounded-2xl border border-line bg-surface p-3 text-ink shadow-lg sm:bottom-4 sm:left-6 sm:right-auto sm:max-w-sm sm:p-5"
+          }
         >
           <p className="text-[13px] leading-snug sm:text-sm sm:leading-relaxed">
             {t.body}{" "}

@@ -6,5 +6,5 @@ import { outfit } from "@/lib/fonts/outfit";
 export const metadata: Metadata = { other: { "apple-itunes-app": "app-id=6800840447" } };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div className={`theme-mtcquiz ${outfit.variable} min-h-screen bg-canvas font-body text-ink`}>{children}<Consent /></div>;
+  return <div className={`theme-mtcquiz ${outfit.variable} flex min-h-screen flex-col bg-canvas font-body text-ink`}>{children}<Consent /></div>;
 }
