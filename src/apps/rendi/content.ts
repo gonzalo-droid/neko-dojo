@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 
-/** Features and the free/Premium split come from the app repo (docs/PLAN.md, docs/FICHA.md and the paywall texts). No prices: they aren't final. */
+/** Features and the free/Premium split come from the app repo (docs/FICHA.md and the table in docs/PLAN.md). No prices: they aren't final. */
 export const rendiContent = {
   es: {
     nav: [{ href: "#analisis", label: "Análisis" }, { href: "#alertas", label: "Alertas" }, { href: "#planes", label: "Gratis y Premium" }, { href: "#lista", label: "Lista de espera" }],
@@ -10,7 +10,7 @@ export const rendiContent = {
     analysisAlt: "Análisis de Rendi con datos de ejemplo: ganancias de 30 días frente a los 30 anteriores y ganancias por app y por país",
     analysisTitle: "De dónde viene cada ingreso",
     analysis: [
-      { title: "La tendencia, con contexto", body: "Los últimos 30 días y, de fondo, los 30 anteriores." },
+      { title: "La tendencia, con contexto", body: "Elige las fechas y mira, de fondo, el periodo anterior." },
       { title: "Tus apps y países", body: "Un ranking simple para ver cuáles generan más." },
       { title: "Cómo cerraría el mes", body: "Una proyección con el promedio de cada día de la semana. Es una estimación, no una promesa." },
       { title: "En tu moneda", body: "Usa la de tu cuenta de AdMob o elige otra en Ajustes. La conversión la hace AdMob." },
@@ -22,11 +22,12 @@ export const rendiContent = {
     delayTitle: "Los tiempos los pone AdMob",
     delay: "AdMob informa con unas 4 horas de retraso y puede ajustar las ganancias hasta 48 horas después. Rendi muestra esos mismos datos y te dice de cuándo son.",
     plansTitle: "Gratis para el día a día",
+    trial: "Los primeros 7 días tienes Premium completo, sin tarjeta. Después eliges: seguir gratis, con un banner de anuncio, o pasar a Premium, sin anuncios.",
     freeTitle: "Gratis",
-    free: ["Ganancias de hoy, 7 días, 30 días y del mes", "eCPM, impresiones, match rate y clics", "Proyección del mes y tendencia de 30 días", "Tus 5 mejores apps y países", "Widget chico y modo privado para ocultar los montos", "Glosario y guías, sin conexión"],
+    free: ["Ganancias, eCPM, impresiones, match rate y clics: hoy, ayer, el mes, el año y más", "Tendencia de tus ganancias en las fechas que elijas", "Todas tus apps, cada una con su propio detalle", "Cuánto cerrarías el mes al ritmo actual", "Tus 5 países con más ganancias", "Revisión de tu último día completo en Alertas", "Widget chico y modo privado para ocultar los montos", "Glosario y guías, sin conexión"],
     premiumTitle: "Rendi Premium",
-    premium: ["Alertas en segundo plano cuando algo cae", "Comparador de periodos, con todas las métricas", "Por qué cambiaron tus ganancias", "Filtros y desgloses completos, con versión, red de mediación, embudo y todo tu historial", "Resumen de los lunes", "Exportar en CSV y PDF, y el widget mediano"],
-    premiumNote: "Suscripción o pago único, con Google Play o App Store. Los precios se anunciarán en el lanzamiento. Rendi no muestra anuncios en ningún plan.",
+    premium: ["Sin anuncios", "Alertas en segundo plano cuando algo cae y resumen de los lunes", "Comparador de periodos y por qué cambiaron tus ganancias", "Desgloses completos: país, formato, plataforma, versión y red de mediación", "Exportar en CSV y PDF, y widgets de más tamaños"],
+    premiumNote: "Suscripción o pago único, con Google Play o App Store. Los precios se anunciarán en el lanzamiento.",
     galleryTitle: "Así se ve con Premium",
     gallery: [
       { src: "compare", alt: "Comparar periodos en Rendi: dos periodos lado a lado y por qué cambiaron las ganancias", caption: "Compara dos periodos y mira qué movió tus ganancias: impresiones, eCPM o la mezcla de países." },
@@ -36,7 +37,7 @@ export const rendiContent = {
     widgetLargeAlt: "El widget mediano de Rendi estirado a lo alto: barras de 30 días, ganancias del mes y proyección",
     widgetsCaption: "El widget mediano pone el mes y su proyección en tu pantalla de inicio. Puedes estirarlo para verlo más grande.",
     privacyTitle: "Solo lectura y sin servidores propios",
-    privacy: "Entras con tu cuenta de Google y das un permiso de solo lectura: Rendi no puede cambiar nada en tu cuenta de AdMob. Los reportes van de Google a tu teléfono y no pasan por nosotros.",
+    privacy: "Entras con tu cuenta de Google y das permisos de solo lectura: Rendi no puede cambiar nada en tu cuenta de AdMob. Los reportes van de Google a tu teléfono y no pasan por nosotros. El banner del plan gratis es de Google AdMob y nunca recibe tus ganancias.",
     privacyLink: "Leer la política de privacidad",
     waitTitle: "Avísame cuando salga",
     waitBody: "Rendi todavía no está en las tiendas.",
@@ -50,7 +51,7 @@ export const rendiContent = {
     analysisAlt: "Rendi's analysis with sample data: 30 days of earnings against the previous 30, and earnings by app and by country",
     analysisTitle: "Where your earnings come from",
     analysis: [
-      { title: "The trend, in context", body: "The last 30 days, with the previous 30 behind them." },
+      { title: "The trend, in context", body: "Pick any dates and see the previous period behind them." },
       { title: "Your apps and countries", body: "A simple ranking shows which ones bring in the most." },
       { title: "Where the month would end", body: "A projection from the average of each weekday. It's an estimate, not a promise." },
       { title: "In your currency", body: "Use your AdMob account's or choose another in Settings. AdMob does the conversion." },
@@ -62,11 +63,12 @@ export const rendiContent = {
     delayTitle: "AdMob sets the pace",
     delay: "AdMob reports with about 4 hours of delay and can adjust earnings for up to 48 hours. Rendi shows that same data and tells you how recent it is.",
     plansTitle: "Free for every day",
+    trial: "Your first 7 days include all of Premium, no card needed. Then choose: stay free with one banner ad, or go Premium with no ads.",
     freeTitle: "Free",
-    free: ["Earnings for today, 7 days, 30 days and this month", "eCPM, impressions, match rate and clicks", "Month projection and 30-day trend", "Your top 5 apps and countries", "Small widget, and a private mode that hides the amounts", "Glossary and guides, available offline"],
+    free: ["Earnings, eCPM, impressions, match rate and clicks: today, yesterday, this month, this year and more", "The trend of your earnings over any dates you pick", "All your apps, each with its own details", "Where the month would end at the current pace", "Your top 5 countries by earnings", "A check of your last full day in Alerts", "Small widget, and a private mode that hides the amounts", "Glossary and guides, available offline"],
     premiumTitle: "Rendi Premium",
-    premium: ["Background alerts when something drops", "Compare periods, with every metric", "Why your earnings changed", "Filters and full breakdowns, with version, mediation network, funnel and your whole history", "A Monday summary", "CSV and PDF export, and the medium widget"],
-    premiumNote: "A subscription or one-time purchase through Google Play or the App Store. Prices will be announced at launch. Rendi shows no ads on either plan.",
+    premium: ["No ads", "Alerts in the background when something drops, and a Monday summary", "Compare periods, and see why your earnings changed", "Full breakdowns: country, format, platform, version and mediation network", "CSV and PDF export, and larger widgets"],
+    premiumNote: "A subscription or one-time purchase through Google Play or the App Store. Prices will be announced at launch.",
     galleryTitle: "What Premium looks like",
     gallery: [
       { src: "compare", alt: "Comparing periods in Rendi: two periods side by side and why earnings changed", caption: "Compare two periods and see what moved your earnings: impressions, eCPM or the country mix." },
@@ -76,7 +78,7 @@ export const rendiContent = {
     widgetLargeAlt: "Rendi's medium widget stretched taller: 30 days of bars, the month's earnings and the projection",
     widgetsCaption: "The medium widget puts the month and its projection on your home screen. You can stretch it to make it bigger.",
     privacyTitle: "Read-only, with no servers of our own",
-    privacy: "You sign in with Google and give read-only access: Rendi can't change anything in your AdMob account. Reports go from Google to your phone and never pass through us.",
+    privacy: "You sign in with Google using read-only permissions: Rendi can't change anything in your AdMob account. Reports go from Google to your phone and never pass through us. The banner in the free plan comes from Google AdMob and never receives your earnings.",
     privacyLink: "Read the privacy policy",
     waitTitle: "Tell me when it's out",
     waitBody: "Rendi isn't in the stores yet.",
