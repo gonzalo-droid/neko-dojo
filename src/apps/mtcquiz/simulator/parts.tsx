@@ -6,6 +6,7 @@ import { formatDate, getApp } from "@/content/apps";
 import { MTC_BASE, MTC_EXAM } from "@/lib/mtc";
 import StoreButtons from "@/components/app/StoreButtons";
 import AppIcon from "@/components/shared/AppIcon";
+import TrackView from "@/components/shared/TrackView";
 import { simulatorContent } from "../simulator-content";
 import { guideContent } from "../guide-content";
 
@@ -25,35 +26,37 @@ export function AppCta({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const c = simulatorContent[locale].app;
   return (
-    <aside aria-labelledby="app-cta-title" className="overflow-hidden rounded-3xl bg-accent text-on-accent">
-      <div className="grid items-center gap-8 p-6 sm:p-8 md:grid-cols-[1fr_auto]">
-        <div>
-          <div className="flex items-center gap-3">
-            <AppIcon app={app} size={48} />
-            <h2 id="app-cta-title" className="font-display text-2xl font-bold sm:text-3xl">{c.title}</h2>
+    <TrackView event="app_promo_view">
+      <aside aria-labelledby="app-cta-title" className="overflow-hidden rounded-3xl bg-accent text-on-accent">
+        <div className="grid items-center gap-8 p-6 sm:p-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <div className="flex items-center gap-3">
+              <AppIcon app={app} size={48} />
+              <h2 id="app-cta-title" className="font-display text-2xl font-bold sm:text-3xl">{c.title}</h2>
+            </div>
+            <p className="mt-4 max-w-xl leading-relaxed opacity-90">{c.body}</p>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
+              {c.bullets.map((b) => (
+                <li key={b} className="flex items-center gap-1.5">
+                  <span aria-hidden="true">✓</span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            {/* The store links are tracked as store_click by components/shared/Consent. */}
+            <div className="mt-6 [&_a]:bg-on-accent [&_a]:text-accent">
+              <StoreButtons stores={stores} t={t.common} />
+            </div>
+            <Link href={localizePath(locale, "/apps/mtcquiz")} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+              {c.link}
+            </Link>
           </div>
-          <p className="mt-4 max-w-xl leading-relaxed opacity-90">{c.body}</p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-            {c.bullets.map((b) => (
-              <li key={b} className="flex items-center gap-1.5">
-                <span aria-hidden="true">✓</span>
-                {b}
-              </li>
-            ))}
-          </ul>
-          {/* The store links are tracked as store_click by components/shared/Consent. */}
-          <div className="mt-6 [&_a]:bg-on-accent [&_a]:text-accent">
-            <StoreButtons stores={stores} t={t.common} />
+          <div className="mx-auto hidden w-44 overflow-hidden rounded-[1.8rem] border-[6px] border-ink bg-surface shadow-2xl md:block">
+            <Image src="/apps/mtcquiz/exam.webp" alt="" width={920} height={2000} sizes="11rem" className="h-auto w-full" />
           </div>
-          <Link href={localizePath(locale, "/apps/mtcquiz")} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
-            {c.link}
-          </Link>
         </div>
-        <div className="mx-auto hidden w-44 overflow-hidden rounded-[1.8rem] border-[6px] border-ink bg-surface shadow-2xl md:block">
-          <Image src="/apps/mtcquiz/exam.webp" alt="" width={920} height={2000} sizes="11rem" className="h-auto w-full" />
-        </div>
-      </div>
-    </aside>
+      </aside>
+    </TrackView>
   );
 }
 

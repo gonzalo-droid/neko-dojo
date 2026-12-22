@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:forms": "node --test scripts/forms.test.mjs",
+    "test:mtc": "node --test scripts/mtc.test.mjs",
     "sync:mtc": "node scripts/sync-mtc.mjs",
     "og:images": "node scripts/og-images.mjs"
   },

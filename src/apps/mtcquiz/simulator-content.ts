@@ -109,9 +109,8 @@ const es = {
     correctAnswer: "Respuesta correcta",
     again: "Otro simulacro",
     practiceMistakes: (n: number) => `Practicar mis ${n} errores`,
-    share: "Compartir resultado",
-    shareText: (code: string, c: number, n: number, passed: boolean) =>
-      `${passed ? "Aprobé" : "Hice"} el simulacro del examen MTC ${code} con ${c}/${n}. Practica gratis aquí:`,
+    share: "Retar a un amigo",
+    shareText: (code: string, c: number, n: number) => `Saqué ${c}/${n} en el simulacro del examen MTC ${code}. ¿Me ganas?`,
     copied: "Enlace copiado",
     nothing: "No hay preguntas en este filtro.",
     app: {
@@ -122,6 +121,12 @@ const es = {
       },
       practice: { title: "Sigue practicando donde estés", body: "Con la app MTCQuiz practicas sin internet y ves cómo mejoran tus resultados. Gratis." },
     },
+  },
+  challenge: {
+    title: (c: number, n: number, code: string) => `Te retaron: ${c}/${n} en ${code}`,
+    beat: "¿Puedes superarlo? Gratis y sin registro.",
+    match: "Puntaje perfecto. ¿Puedes igualarlo? Gratis y sin registro.",
+    start: "Aceptar el reto",
   },
   app: {
     title: "Llévate el simulador en tu celular",
@@ -278,9 +283,8 @@ const en: SimulatorContent = {
     correctAnswer: "Right answer",
     again: "Another exam",
     practiceMistakes: (n: number) => `Practice my ${n} mistakes`,
-    share: "Share result",
-    shareText: (code: string, c: number, n: number, passed: boolean) =>
-      `I ${passed ? "passed" : "took"} the MTC ${code} practice exam with ${c}/${n}. Practice free here:`,
+    share: "Challenge a friend",
+    shareText: (code: string, c: number, n: number) => `I got ${c}/${n} on the MTC ${code} practice exam. Can you beat me?`,
     copied: "Link copied",
     nothing: "No questions in this filter.",
     app: {
@@ -291,6 +295,12 @@ const en: SimulatorContent = {
       },
       practice: { title: "Keep practicing anywhere", body: "With the MTCQuiz app you practice offline and see how your results improve. Free." },
     },
+  },
+  challenge: {
+    title: (c: number, n: number, code: string) => `You've been challenged: ${c}/${n} on ${code}`,
+    beat: "Can you beat it? Free, no sign-up.",
+    match: "A perfect score. Can you match it? Free, no sign-up.",
+    start: "Take the challenge",
   },
   app: {
     title: "Take the simulator on your phone",

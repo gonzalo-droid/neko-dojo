@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { localizePath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -11,6 +12,7 @@ import { loadQuestions } from "@/lib/mtc-server";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
 import { guideContent } from "@/apps/mtcquiz/guide-content";
 import SetupForm from "@/apps/mtcquiz/simulator/SetupForm";
+import ChallengeBanner from "@/apps/mtcquiz/simulator/ChallengeBanner";
 import ProgressPanel from "@/apps/mtcquiz/simulator/ProgressPanel";
 import {
   AppCta,
@@ -67,6 +69,10 @@ export default async function SimulatorPage({ params }: LocaleParams) {
           })),
         }}
       />
+
+      <Suspense fallback={null}>
+        <ChallengeBanner locale={locale} />
+      </Suspense>
 
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 md:pb-16 md:pt-12">
