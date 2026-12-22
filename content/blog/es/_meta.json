@@ -211,5 +211,25 @@
       "kmm"
     ],
     "image": "/blog/claude-code-apps-android-ios-fase-1.webp"
+  },
+  "revenuecat-mcp-claude": {
+    "title": "MCP de RevenueCat: cómo lo uso con Claude en mis apps",
+    "description": "Qué es RevenueCat, qué es un MCP y cómo conecté los dos a Claude Code para revisar las suscripciones de AnimeQuote y Rendi, con los comandos y los cuidados.",
+    "date": "2026-12-19",
+    "tags": [
+      "RevenueCat",
+      "MCP",
+      "Claude Code",
+      "Suscripciones",
+      "Android",
+      "iOS"
+    ],
+    "categories": [
+      "ia",
+      "android",
+      "ios",
+      "kmm"
+    ],
+    "image": "/blog/revenuecat-mcp-claude.webp"
   }
 }
