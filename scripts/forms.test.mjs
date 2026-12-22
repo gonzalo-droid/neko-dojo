@@ -20,8 +20,10 @@ test("deliver only succeeds when the webhook confirms the save", async (t) => {
   }
 });
 
-test("Code.gs adds one row per app and email, and never a formula", () => {
+test("Code.gs adds one row per app and email, never a formula, and emails contact messages", () => {
   const tabs = {};
+  const mails = [];
+  let mailFails = false;
   const sheet = (rows) => ({
     getLastRow: () => rows.length,
     // Like Sheets: a leading apostrophe marks text and is not part of the value.
@@ -29,6 +31,13 @@ test("Code.gs adds one row per app and email, and never a formula", () => {
     getDataRange: () => ({ getValues: () => rows }),
   });
   const ctx = vm.createContext({
+    console: { error() {} },
+    MailApp: {
+      sendEmail(mail) {
+        if (mailFails) throw new Error("quota");
+        mails.push(mail);
+      },
+    },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     SpreadsheetApp: {
       flush() {},
@@ -61,7 +70,13 @@ test("Code.gs adds one row per app and email, and never a formula", () => {
   ]);
   assert.equal(ctx.cell('=IMPORTXML("x")'), `'=IMPORTXML("x")`);
 
-  assert.equal(post({ kind: "contact", name: "Ana", email: "a@b.co", app: "goals", message: "Hola, equipo", locale: "es" }), true);
+  assert.equal(mails.length, 0); // the waitlist does not notify
+  const message = { kind: "contact", name: "Ana", email: "a@b.co", app: "goals", message: "Hola, equipo", locale: "es" };
+  assert.equal(post(message), true);
   assert.equal(tabs["Mensajes"].length, 2);
+  assert.deepEqual([mails[0].to, mails[0].replyTo], ["nekodojo.apps@gmail.com", "a@b.co"]);
+  mailFails = true;
+  assert.equal(post(message), true); // saved, so it is confirmed even if the notice fails
+  assert.equal(tabs["Mensajes"].length, 3);
   assert.equal(post({ kind: "constructor", email: "a@b.co" }), false);
 });

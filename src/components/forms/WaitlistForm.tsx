@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { submitWaitlist, type FormState } from "@/lib/forms/actions";
 import { validateWaitlist, type FieldErrors } from "@/lib/forms/validation";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { DemoNotice, Fallback, FieldError, inputClass, PrivacyLink } from "./Field";
+import { DemoNotice, Fallback, FieldError, inputClass, PrivacyLink, Sent } from "./Field";
 
 type Props = {
   t: Dictionary["forms"];
@@ -23,6 +23,8 @@ type Props = {
 export default function WaitlistForm({ t, locale, connected, app, options, idPrefix = "wl", fallbackUrl, compact = false }: Props) {
   const [state, action, pending] = useActionState<FormState, FormData>(submitWaitlist, { status: "idle" });
   const [clientErrors, setClientErrors] = useState<FieldErrors | null>(null);
+  /** The confirmation the visitor closed to use the form again. */
+  const [closed, setClosed] = useState<FormState | null>(null);
   const errors = clientErrors ?? state.errors ?? {};
   const id = (k: string) => `${idPrefix}-${k}`;
 
@@ -33,6 +35,10 @@ export default function WaitlistForm({ t, locale, connected, app, options, idPre
       e.preventDefault();
       setClientErrors(found);
     } else setClientErrors(null);
+  }
+
+  if (state.status === "sent" && closed !== state) {
+    return <Sent title={t.joined} detail={t.joinedDetail} email={state.values?.email} again={t.joinAgain} onAgain={() => setClosed(state)} />;
   }
 
   return (
@@ -103,7 +109,6 @@ export default function WaitlistForm({ t, locale, connected, app, options, idPre
       )}
       <p aria-live="polite" className="text-sm text-ink">
         {state.status === "demo" && t.demoResult}
-        {state.status === "sent" && t.joined}
         {state.status === "error" && t.errors.failed}
       </p>
     </form>
