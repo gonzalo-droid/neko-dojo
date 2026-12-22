@@ -1,10 +1,10 @@
 /**
  * Where form submissions go. Server-only: never import this from a client component.
  *
- * Today no service is configured, so every form runs in demo mode and nothing is
- * sent or stored. To connect one, set FORMS_PROVIDER in Vercel and add a case below.
- * Example already wired: FORMS_PROVIDER=webhook + FORMS_WEBHOOK_URL (Zapier, Make,
- * a Google Apps Script, a Supabase Edge Function…). Never put secrets in the code.
+ * Without FORMS_PROVIDER every form runs in demo mode and nothing is sent or stored.
+ * FORMS_PROVIDER=webhook + FORMS_WEBHOOK_URL posts to the Google Sheet script in
+ * docs/forms-sheet. Any other webhook works if it answers {"ok":true} once it has saved.
+ * Never put secrets in the code.
  */
 export type Submission =
   | { kind: "waitlist"; email: string; app: string; locale: string }
@@ -24,7 +24,9 @@ export async function deliver(submission: Submission): Promise<void> {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...submission, receivedAt: new Date().toISOString() }),
       });
-      if (!res.ok) throw new Error(`Webhook answered ${res.status}`);
+      // Apps Script answers 200 with an HTML page when it fails, so the status alone proves nothing.
+      const saved = res.ok && (await res.json().catch(() => null))?.ok === true;
+      if (!saved) throw new Error(`Webhook did not confirm the save (${res.status})`);
       return;
     }
     default:

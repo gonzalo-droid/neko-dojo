@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "test:forms": "node --test scripts/forms.test.mjs",
     "sync:mtc": "node scripts/sync-mtc.mjs",
     "og:images": "node scripts/og-images.mjs"
   },

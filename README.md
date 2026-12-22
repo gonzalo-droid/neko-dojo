@@ -95,7 +95,7 @@ Lo provisional está marcado en pantalla ("Contenido provisional", "Mockup conce
 
 ## Integraciones pendientes
 
-- **Formularios**: hoy son demostraciones (no envían ni guardan nada, y lo dicen). Para conectarlos, define `FORMS_PROVIDER=webhook` y `FORMS_WEBHOOK_URL` en Vercel (sirve Zapier, Make, Google Apps Script, una función de Supabase…), o añade otro proveedor en `src/lib/forms/provider.ts`. La validación ya corre en el navegador y en el servidor.
+- **Formularios**: sin `FORMS_PROVIDER` son demostraciones (no envían ni guardan nada, y lo dicen). Para guardarlos en Google Sheets, sigue `docs/forms-sheet/README.md`. La validación corre en el navegador y en el servidor; `npm run test:forms` comprueba que nunca se confirme un registro que no se guardó.
 - **Analítica**: no hay ninguna. Si se añade, preferir una sin cookies (Vercel Analytics) para evitar el banner de consentimiento.
 - **Insignias oficiales** de Google Play / App Store para MTCQuiz, Anki Dojo y Goals (AnimeQuote ya usa las suyas).
 - **Logo definitivo** de Nekodojo.
