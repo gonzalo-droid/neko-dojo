@@ -343,6 +343,7 @@ body {
 .article-body :not(pre) > code { background: var(--app-surface); border: 1px solid var(--app-line); border-radius: 0.3rem; padding: 0.1rem 0.35rem; color: var(--app-ink); }
 .article-body pre { overflow-x: auto; background: var(--app-surface); border: 1px solid var(--app-line); border-radius: 0.75rem; padding: 1rem 1.1rem; font-size: 0.85rem; line-height: 1.6; }
 .article-body blockquote { border-left: 3px solid var(--app-accent); background: var(--app-surface); border-radius: 0 0.6rem 0.6rem 0; padding: 0.75rem 1rem; color: var(--app-ink); }
+.article-body img { width: 100%; height: auto; border: 1px solid var(--app-line); border-radius: 0.75rem; }
 .article-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; display: block; overflow-x: auto; }
 .article-body th, .article-body td { border: 1px solid var(--app-line); padding: 0.5rem 0.7rem; text-align: left; }
 

@@ -150,5 +150,18 @@
       "Kotlin Multiplatform"
     ],
     "image": "/blog/claude-code-apps-android-ios-fase-1-en.webp"
+  },
+  "revenuecat-mcp-claude": {
+    "title": "RevenueCat MCP: how I use it with Claude in my apps",
+    "description": "What RevenueCat is, what an MCP is and how I connected both to Claude Code to check subscriptions in AnimeQuote and Rendi, with the commands and precautions.",
+    "tags": [
+      "RevenueCat",
+      "MCP",
+      "Claude Code",
+      "Subscriptions",
+      "Android",
+      "iOS"
+    ],
+    "image": "/blog/revenuecat-mcp-claude-en.webp"
   }
 }
