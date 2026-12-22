@@ -71,8 +71,8 @@
     "image": "/blog/android-dependency-injection-en.webp"
   },
   "android-jetpack-compose": {
-    "title": "Jetpack Compose: The Future of UI on Android",
-    "description": "Jetpack Compose is Android's modern native UI toolkit that simplifies and speeds up user interface development. Explore its main features.",
+    "title": "Jetpack Compose: what it is and how to use it on Android",
+    "description": "What Jetpack Compose is, how to add it to your Android project and how state, lists and navigation work, with real code and three mistakes I made.",
     "tags": [
       "Android",
       "Jetpack Compose",
