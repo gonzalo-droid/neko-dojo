@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { localizePath, type Locale } from "@/i18n/config";
 import { track } from "@/lib/analytics";
+import { storeFor } from "@/lib/store-for";
 import { CAT_IMAGE, DATA_BASE, IMG_BASE, catImage, MTC_BASE, MTC_EXAM, getCategory, passMark, splitOption, type CategorySlug, type MtcQuestion } from "@/lib/mtc";
 import { simulatorContent, type SimulatorContent } from "../simulator-content";
 import { useHeaderOffset } from "./useHeaderOffset";
@@ -14,8 +15,9 @@ import { pushAttempt, readMistakes, readSession, saveSession, shuffle, updateMis
 type C = Pick<SimulatorContent, "exam" | "result" | "setup">;
 type Props = {
   locale: Locale;
-  /** Server-rendered app promotion, shown with the result. */
-  appCta: React.ReactNode;
+  /** Server-rendered store buttons, shown with the result; storesIos has the App Store first. */
+  stores: React.ReactNode;
+  storesIos: React.ReactNode;
 };
 
 type Phase = "loading" | "error" | "missing" | "running" | "done";
@@ -52,7 +54,7 @@ function newSession(params: URLSearchParams, bank: Map<number, MtcQuestion>): Se
   };
 }
 
-export default function ExamRunner({ locale, appCta }: Props) {
+export default function ExamRunner({ locale, stores, storesIos }: Props) {
   // Imported here, not passed as props: the copy has functions, which can't cross to the client.
   const c: C = simulatorContent[locale];
   const params = useSearchParams();
@@ -159,7 +161,7 @@ export default function ExamRunner({ locale, appCta }: Props) {
     );
 
   const questions = s.ids.map((id) => bank.get(id)!);
-  if (phase === "done") return <Result locale={locale} c={c} s={s} questions={questions} appCta={appCta} />;
+  if (phase === "done") return <Result locale={locale} c={c} s={s} questions={questions} stores={storeFor(navigator.userAgent) === "app-store" ? storesIos : stores} />;
   return <Runner c={c} s={s} questions={questions} update={update} finish={finish} remaining={deadline ? Math.max(0, deadline - now) : null} />;
 }
 
@@ -396,7 +398,7 @@ function Runner({
 
 type Filter = "all" | "wrong" | "blank";
 
-function Result({ locale, c, s, questions, appCta }: { locale: Locale; c: C; s: Session; questions: MtcQuestion[]; appCta: React.ReactNode }) {
+function Result({ locale, c, s, questions, stores }: { locale: Locale; c: C; s: Session; questions: MtcQuestion[]; stores: React.ReactNode }) {
   const [filter, setFilter] = useState<Filter>(s.answers.some((a, k) => a !== questions[k].answer) ? "wrong" : "all");
   const [copied, setCopied] = useState(false);
   const code = getCategory(s.cat)?.code ?? "";
@@ -405,6 +407,8 @@ function Result({ locale, c, s, questions, appCta }: { locale: Locale; c: C; s: 
   const practice = isPractice(s.mode);
   const need = passMark(total);
   const passed = !practice && correct >= need;
+  const appPitch = c.result.app[practice ? "practice" : passed ? "passed" : "failed"];
+  const appTitle = typeof appPitch.title === "string" ? appPitch.title : appPitch.title(need - correct);
   // Capped at the limit: an exam closed by the clock after a break still took "all the time".
   const elapsed = Math.round(((s.finishedAt ?? s.startedAt) - s.startedAt) / 1000);
   const secs = s.minutes ? Math.min(elapsed, s.minutes * 60) : elapsed;
@@ -441,9 +445,9 @@ function Result({ locale, c, s, questions, appCta }: { locale: Locale; c: C; s: 
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6">
+    <div className="mx-auto max-w-3xl px-4 pb-16 pt-5 sm:px-6 sm:pt-10">
       <section aria-labelledby="result-title" className="rounded-3xl border border-line bg-surface p-6 text-center shadow-sm sm:p-10">
-        <Image src={catImage(s.cat)} alt="" {...CAT_IMAGE} sizes="12rem" priority className="mx-auto mb-2 h-auto w-48" />
+        <Image src={catImage(s.cat)} alt="" {...CAT_IMAGE} sizes="12rem" priority className="mx-auto mb-2 h-auto w-32 sm:w-48" />
         <h1 id="result-title" className="text-sm font-semibold uppercase tracking-wide text-muted">
           {c.result.title} · {code} · {c.setup.modes[s.mode].title}
         </h1>
@@ -463,7 +467,14 @@ function Result({ locale, c, s, questions, appCta }: { locale: Locale; c: C; s: 
         )}
         <p className="mt-1 text-sm text-muted">{c.result.time(Math.floor(secs / 60), secs % 60)}</p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {/* The store links are tracked as store_click by components/shared/Consent. */}
+        <aside aria-labelledby="result-app-title" className="mt-6 rounded-2xl bg-accent/10 p-4 sm:p-6">
+          <h2 id="result-app-title" className="font-display text-xl font-bold text-ink">{appTitle}</h2>
+          <p className="mx-auto mt-1 max-w-md text-sm text-ink">{appPitch.body}</p>
+          <div className="mt-4 [&_ul]:justify-center">{stores}</div>
+        </aside>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button type="button" onClick={() => again(s.mode === "mistakes" ? "practice" : s.mode)} className="min-h-12 rounded-xl bg-accent px-5 font-bold text-on-accent hover:opacity-90">
             {c.result.again}
           </button>
@@ -486,8 +497,6 @@ function Result({ locale, c, s, questions, appCta }: { locale: Locale; c: C; s: 
           </a>
         </div>
       </section>
-
-      <div className="mt-8">{appCta}</div>
 
       <section aria-labelledby="review-title" className="mt-12">
         <h2 id="review-title" className="font-display text-2xl font-bold text-ink">{c.result.review}</h2>

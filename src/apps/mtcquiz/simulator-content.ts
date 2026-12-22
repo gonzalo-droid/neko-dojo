@@ -114,6 +114,14 @@ const es = {
       `${passed ? "Aprobé" : "Hice"} el simulacro del examen MTC ${code} con ${c}/${n}. Practica gratis aquí:`,
     copied: "Enlace copiado",
     nothing: "No hay preguntas en este filtro.",
+    app: {
+      passed: { title: "¡Vas bien! No pierdas el ritmo", body: "Con la app MTCQuiz practicas sin internet hasta el día de tu examen, con historial y racha diaria. Gratis." },
+      failed: {
+        title: (n: number) => (n === 1 ? "Te faltó 1 correcta para aprobar" : `Te faltaron ${n} correctas para aprobar`),
+        body: "Con la app MTCQuiz practicas sin internet y repasas aparte las preguntas que más fallas. Gratis.",
+      },
+      practice: { title: "Sigue practicando donde estés", body: "Con la app MTCQuiz practicas sin internet y ves cómo mejoran tus resultados. Gratis." },
+    },
   },
   app: {
     title: "Llévate el simulador en tu celular",
@@ -275,6 +283,14 @@ const en: SimulatorContent = {
       `I ${passed ? "passed" : "took"} the MTC ${code} practice exam with ${c}/${n}. Practice free here:`,
     copied: "Link copied",
     nothing: "No questions in this filter.",
+    app: {
+      passed: { title: "Going well! Keep it up", body: "With the MTCQuiz app you practice offline until test day, with your history and a daily streak. Free." },
+      failed: {
+        title: (n: number) => `You were ${n} right ${n === 1 ? "answer" : "answers"} short of passing`,
+        body: "With the MTCQuiz app you practice offline and review the questions you miss most. Free.",
+      },
+      practice: { title: "Keep practicing anywhere", body: "With the MTCQuiz app you practice offline and see how your results improve. Free." },
+    },
   },
   app: {
     title: "Take the simulator on your phone",
