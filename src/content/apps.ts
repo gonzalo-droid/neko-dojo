@@ -563,7 +563,7 @@ export const apps: AppEntry[] = [
         en: "Rendi's home with sample data: your apps, earnings for the last 30 days, eCPM and impressions",
       },
     },
-    legal: { mode: "live", privacy: "2026-12-21", terms: "2026-12-21" },
+    legal: { mode: "live", privacy: "2026-12-22", terms: "2026-12-22" },
     support: {
       faq: {
         es: [
