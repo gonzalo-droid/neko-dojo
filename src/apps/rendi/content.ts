@@ -44,7 +44,7 @@ export const rendiContent = {
     included: "Incluido",
     notIncluded: "No incluido",
     plans: [
-      { feature: "Anuncios", free: "Un banner en Inicio y en Tus apps", premium: "Ninguno" },
+      { feature: "Anuncios", free: "Un banner en Inicio, Tus apps y el detalle de cada app", premium: "Ninguno" },
       { feature: "Ganancias, eCPM, impresiones, match rate y clics", free: true, premium: true },
       { feature: "Tendencia en las fechas que elijas", free: true, premium: true },
       { feature: "Todas tus apps, con su detalle", free: true, premium: true },
@@ -109,7 +109,7 @@ export const rendiContent = {
     included: "Included",
     notIncluded: "Not included",
     plans: [
-      { feature: "Ads", free: "One banner on Home and Your apps", premium: "None" },
+      { feature: "Ads", free: "A banner on Home, Your apps and each app's details", premium: "None" },
       { feature: "Earnings, eCPM, impressions, match rate and clicks", free: true, premium: true },
       { feature: "Trend over any dates you pick", free: true, premium: true },
       { feature: "All your apps, with their details", free: true, premium: true },
