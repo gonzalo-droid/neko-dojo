@@ -18,7 +18,7 @@ const contactEs = { list: [`Correo electrónico: ${CONTACT_EMAIL}`, "Responsable
 const contactEn = { list: [`Email: ${CONTACT_EMAIL}`, "Controller: Nekodojo", "App: Rendi (Android and iOS)"] };
 
 const privacyEs: LegalDoc = {
-  intro: ["Rendi muestra en tu teléfono las estadísticas de tu cuenta de AdMob. No tenemos servidores propios: la app habla directo con Google."],
+  intro: ["Rendi muestra en tu teléfono las estadísticas de tu cuenta de AdMob. Tus reportes no pasan por servidores nuestros: van directo de Google a tu teléfono."],
   sections: [
     {
       heading: "1. Tus datos de AdMob",
@@ -48,13 +48,19 @@ const privacyEs: LegalDoc = {
           ],
         },
         "Nunca incluyen tus ganancias, los nombres de tus apps ni tus identificadores de AdMob. En Android, Firebase no recoge el identificador de publicidad; en iPhone puede hacerlo, solo si permites el rastreo cuando la app lo pide.",
-        "Con el mismo identificador, Firebase Remote Config, también de Google, nos deja ajustar desde qué caída te avisa la app y pedirte que actualices cuando una versión deja de funcionar.",
+        "Con el mismo identificador, Firebase Remote Config, también de Google, nos deja ajustar desde qué caída te avisa la app.",
         "En el Espacio Económico Europeo, el Reino Unido y Suiza, Rendi te pregunta al abrirse por primera vez y no envía nada de esto hasta que aceptes. También pregunta en el resto de Europa, y cuando la hora del teléfono no dice en qué lugar está. Para saberlo mira solo la zona horaria del teléfono, que no sale de él.",
         "En los demás países viene encendido. En todos puedes cambiarlo cuando quieras en Ajustes → Compartir datos de uso.",
       ],
     },
     {
-      heading: "3. Anuncios en el plan gratis",
+      heading: "3. Aviso de actualización",
+      blocks: [
+        "Cuando la abres o vuelves a ella, la app baja de nuestro sitio, nekodojo.app, un archivo público que dice qué versiones ya no funcionan, para pedirte que actualices. No envía ningún identificador ni nada de tu cuenta o de tus reportes. Como en cualquier consulta por internet, el sitio, alojado en Vercel, ve la dirección IP de tu teléfono. Esto ocurre aunque apagues Compartir datos de uso.",
+      ],
+    },
+    {
+      heading: "4. Anuncios en el plan gratis",
       blocks: [
         "Durante la prueba de 7 días y con Premium no hay anuncios. En el plan gratis, Rendi muestra un banner de Google AdMob al pie del Inicio, de Tus apps y del detalle de cada app. Para elegir y medir ese anuncio, Google recibe:",
         {
@@ -70,7 +76,7 @@ const privacyEs: LegalDoc = {
       ],
     },
     {
-      heading: "4. Compras",
+      heading: "5. Compras",
       blocks: [
         "Rendi Premium se paga con Google Play o el App Store: nunca vemos tu tarjeta. RevenueCat, el servicio que usamos para saber si Premium está activo, recibe:",
         {
@@ -85,16 +91,16 @@ const privacyEs: LegalDoc = {
       ],
     },
     {
-      heading: "5. Borrar tus datos",
+      heading: "6. Borrar tus datos",
       blocks: [
         "Ajustes → Cerrar sesión elimina del teléfono los reportes y la sesión. Google mantiene el permiso de Rendi, así que puedes volver a entrar sin darlo otra vez.",
         `Ajustes → Borrar mis datos elimina del teléfono los reportes y la sesión, y le pide a Google quitar el permiso de Rendi. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
-        "Desinstalar la app borra los reportes. En iPhone, borra tus datos antes: el sistema puede conservar la sesión de Google hasta que vuelvas a instalar Rendi.",
+        "Desinstalar la app borra los reportes. En iPhone, borra tus datos antes: el sistema puede conservar la sesión de Google aunque la app ya no esté. Si vuelves a instalar Rendi, la app no la usa: la borra al abrirse y te pide entrar otra vez.",
         `Cerrar sesión no cancela una suscripción: se cancela en Google Play o en el App Store. Para borrar también tu historial de compras en RevenueCat, escríbenos a ${CONTACT_EMAIL}.`,
       ],
     },
     {
-      heading: "6. Cuánto tiempo se guardan",
+      heading: "7. Cuánto tiempo se guardan",
       blocks: [
         {
           list: [
@@ -107,18 +113,18 @@ const privacyEs: LegalDoc = {
       ],
     },
     {
-      heading: "7. Tus derechos",
+      heading: "8. Tus derechos",
       blocks: [
         "Según la Ley 29733 de Protección de Datos Personales del Perú, puedes pedir acceder a tus datos, corregirlos, borrarlos u oponerte a que los usemos. Casi todo vive en tu teléfono y puedes borrarlo tú desde Ajustes. Para lo que guardan Firebase o RevenueCat, escríbenos a " + CONTACT_EMAIL + " y te responderemos en los plazos que fija la ley.",
         "Si no quedas conforme, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Perú o ante la autoridad de protección de datos de tu país.",
       ],
     },
     {
-      heading: "8. Menores de edad",
+      heading: "9. Menores de edad",
       blocks: ["Rendi es una herramienta para desarrolladores y no está dirigida a menores de 13 años."],
     },
     {
-      heading: "9. Cambios y contacto",
+      heading: "10. Cambios y contacto",
       blocks: [
         "Si esta política cambia, publicaremos aquí la nueva versión con su fecha. Para cualquier consulta, escríbenos:",
         contactEs,
@@ -129,7 +135,7 @@ const privacyEs: LegalDoc = {
 };
 
 const privacyEn: LegalDoc = {
-  intro: ["Rendi shows your AdMob statistics on your phone. We have no servers of our own: the app talks directly to Google."],
+  intro: ["Rendi shows your AdMob statistics on your phone. Your reports don't go through any server of ours: they go straight from Google to your phone."],
   sections: [
     {
       heading: "1. Your AdMob data",
@@ -159,13 +165,19 @@ const privacyEn: LegalDoc = {
           ],
         },
         "They never include your earnings, app names or AdMob identifiers. On Android, Firebase doesn't collect the advertising identifier; on iPhone it may, only if you allow tracking when the app asks.",
-        "With the same identifier, Firebase Remote Config, also by Google, lets us adjust how big a drop has to be before the app alerts you, and ask you to update when a version stops working.",
+        "With the same identifier, Firebase Remote Config, also by Google, lets us adjust how big a drop has to be before the app alerts you.",
         "In the European Economic Area, the United Kingdom and Switzerland, Rendi asks you when it first opens and sends none of this until you accept. It also asks in the rest of Europe, and when the phone's clock settings don't say where it is. To know this it only looks at the phone's time zone, which never leaves the phone.",
         "In other countries it is on by default. Anywhere, you can change it at any time in Settings → Share usage data.",
       ],
     },
     {
-      heading: "3. Ads in the free plan",
+      heading: "3. Update notice",
+      blocks: [
+        "When you open the app or come back to it, it downloads a public file from our site, nekodojo.app, that says which versions no longer work, so it can ask you to update. It sends no identifier and nothing from your account or reports. As with any request over the internet, the site, hosted on Vercel, sees your phone's IP address. This happens even if you turn off Share usage data.",
+      ],
+    },
+    {
+      heading: "4. Ads in the free plan",
       blocks: [
         "There are no ads during the 7-day trial or with Premium. In the free plan, Rendi shows a Google AdMob banner at the bottom of Home, Your apps and each app's details. To choose and measure that ad, Google receives:",
         {
@@ -181,7 +193,7 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      heading: "4. Purchases",
+      heading: "5. Purchases",
       blocks: [
         "Rendi Premium is paid through Google Play or the App Store: we never see your card. RevenueCat, the service we use to know whether Premium is active, receives:",
         {
@@ -196,16 +208,16 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      heading: "5. Deleting your data",
+      heading: "6. Deleting your data",
       blocks: [
         "Settings → Sign out deletes the reports and the session from the phone. Google keeps Rendi's access, so you can sign back in without granting it again.",
         `Settings → Delete my data deletes the reports and the session from the phone, and asks Google to remove Rendi's access. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
-        "Uninstalling the app deletes the reports. On iPhone, delete your data first: the system may keep the Google session until you install Rendi again.",
+        "Uninstalling the app deletes the reports. On iPhone, delete your data first: the system may keep the Google session even after the app is gone. If you install Rendi again, the app doesn't use it: it deletes it when it opens and asks you to sign in again.",
         `Signing out doesn't cancel a subscription: cancel it in Google Play or the App Store. To also delete your purchase history in RevenueCat, write to us at ${CONTACT_EMAIL}.`,
       ],
     },
     {
-      heading: "6. How long data is kept",
+      heading: "7. How long data is kept",
       blocks: [
         {
           list: [
@@ -218,18 +230,18 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      heading: "7. Your rights",
+      heading: "8. Your rights",
       blocks: [
         "Under Peru's Personal Data Protection Law (Law 29733), you can ask to access, correct or delete your data, or object to our use of it. Almost everything lives on your phone, and you can delete it yourself from Settings. For what Firebase or RevenueCat keep, write to us at " + CONTACT_EMAIL + " and we'll answer within the time the law sets.",
         "If you're not satisfied, you can file a complaint with Peru's National Personal Data Protection Authority or with the data protection authority in your country.",
       ],
     },
     {
-      heading: "8. Children",
+      heading: "9. Children",
       blocks: ["Rendi is a tool for developers and isn't directed at children under 13."],
     },
     {
-      heading: "9. Changes and contact",
+      heading: "10. Changes and contact",
       blocks: [
         "If this policy changes, we'll publish the new version here with its date. For any question, write to us:",
         contactEn,
