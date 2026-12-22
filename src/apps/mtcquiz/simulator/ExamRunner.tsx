@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { localizePath, type Locale } from "@/i18n/config";
 import { track } from "@/lib/analytics";
+import TrackView from "@/components/shared/TrackView";
 import { storeFor } from "@/lib/store-for";
-import { CAT_IMAGE, DATA_BASE, IMG_BASE, catImage, MTC_BASE, MTC_EXAM, getCategory, passMark, splitOption, type CategorySlug, type MtcQuestion } from "@/lib/mtc";
+import { CAT_IMAGE, DATA_BASE, IMG_BASE, catImage, MTC_BASE, MTC_EXAM, challengeQuery, getCategory, passMark, splitOption, type CategorySlug, type MtcQuestion } from "@/lib/mtc";
 import { simulatorContent, type SimulatorContent } from "../simulator-content";
 import { useHeaderOffset } from "./useHeaderOffset";
 import { pushAttempt, readMistakes, readSession, saveSession, shuffle, updateMistakes, type Mode, type Session } from "../simulator-store";
@@ -415,8 +416,8 @@ function Result({ locale, c, s, questions, stores }: { locale: Locale; c: C; s: 
   const mistakesLeft = useMemo(() => (readMistakes()[s.cat] ?? []).length, [s.cat]);
   const hub = localizePath(locale, MTC_BASE);
   const examPath = localizePath(locale, `${MTC_BASE}/examen`);
-  const shareUrl = `${typeof window === "undefined" ? "" : window.location.origin}${hub}`;
-  const shareText = c.result.shareText(code, correct, total, passed);
+  const shareUrl = (via: "whatsapp" | "share") => `${window.location.origin}${hub}?${challengeQuery(s.cat, correct, total, via)}`;
+  const shareText = c.result.shareText(code, correct, total);
 
   const shown = questions
     .map((q, k) => ({ q, k, a: s.answers[k] }))
@@ -434,12 +435,12 @@ function Result({ locale, c, s, questions, stores }: { locale: Locale; c: C; s: 
     track("sim_share", { category: s.cat, correct, questions: total });
     if (navigator.share) {
       try {
-        await navigator.share({ text: shareText, url: shareUrl });
+        await navigator.share({ text: shareText, url: shareUrl("share") });
       } catch {}
       return;
     }
     try {
-      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+      await navigator.clipboard.writeText(`${shareText} ${shareUrl("share")}`);
       setCopied(true);
     } catch {}
   }
@@ -468,11 +469,13 @@ function Result({ locale, c, s, questions, stores }: { locale: Locale; c: C; s: 
         <p className="mt-1 text-sm text-muted">{c.result.time(Math.floor(secs / 60), secs % 60)}</p>
 
         {/* The store links are tracked as store_click by components/shared/Consent. */}
-        <aside aria-labelledby="result-app-title" className="mt-6 rounded-2xl bg-accent/10 p-4 sm:p-6">
-          <h2 id="result-app-title" className="font-display text-xl font-bold text-ink">{appTitle}</h2>
-          <p className="mx-auto mt-1 max-w-md text-sm text-ink">{appPitch.body}</p>
-          <div className="mt-4 [&_ul]:justify-center">{stores}</div>
-        </aside>
+        <TrackView event="app_promo_view">
+          <aside aria-labelledby="result-app-title" className="mt-6 rounded-2xl bg-accent/10 p-4 sm:p-6">
+            <h2 id="result-app-title" className="font-display text-xl font-bold text-ink">{appTitle}</h2>
+            <p className="mx-auto mt-1 max-w-md text-sm text-ink">{appPitch.body}</p>
+            <div className="mt-4 [&_ul]:justify-center">{stores}</div>
+          </aside>
+        </TrackView>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button type="button" onClick={() => again(s.mode === "mistakes" ? "practice" : s.mode)} className="min-h-12 rounded-xl bg-accent px-5 font-bold text-on-accent hover:opacity-90">
@@ -487,7 +490,7 @@ function Result({ locale, c, s, questions, stores }: { locale: Locale; c: C; s: 
             {copied ? c.result.copied : c.result.share}
           </button>
           <a
-            href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
+            href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl("whatsapp")}`)}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("sim_share", { category: s.cat, correct, questions: total, via: "whatsapp" })}

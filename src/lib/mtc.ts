@@ -82,3 +82,18 @@ export function splitOption(option: string): { letter: string; text: string } {
   const m = option.match(/^([a-z])\)\s*([\s\S]*)$/i);
   return m ? { letter: m[1].toLowerCase(), text: m[2] } : { letter: "", text: option };
 }
+
+/** Query for a shared result. The utm tags tell GA4 which visits came from a share. */
+export function challengeQuery(cat: CategorySlug, correct: number, total: number, via: "whatsapp" | "share"): string {
+  return `cat=${cat}&reto=${correct}-${total}&utm_source=${via}&utm_medium=reto&utm_campaign=simulador_mtc`;
+}
+
+/** Reads ?cat=&reto=36-40; null if anything is off. The exam page draws 5 to 100 questions. */
+export function parseChallenge(params: { get(name: string): string | null }) {
+  const cat = getCategory(params.get("cat") ?? "")?.slug;
+  const m = /^(\d{1,3})-(\d{1,3})$/.exec(params.get("reto") ?? "");
+  if (!cat || !m) return null;
+  const correct = Number(m[1]);
+  const total = Number(m[2]);
+  return correct <= total && total >= 5 && total <= 100 ? { cat, correct, total } : null;
+}
