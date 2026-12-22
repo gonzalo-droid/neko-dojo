@@ -379,11 +379,13 @@ body:has(.theme-subtrack) { background-color: #0a0a0c; }
   --app-line: #dde2eb;
   --rd-primary: #e8710a;
   --rd-on-primary: #14213d;
+  --rd-bezel: #14213d;
   --app-display: var(--font-inter), system-ui, sans-serif;
   --app-body: var(--font-inter), system-ui, sans-serif;
 }
 body:has(.theme-rendi) { background-color: #f8f9fa; }
-[data-theme="dark"] .theme-rendi {
+/* .rd-night: a section that is always dark, in both themes. */
+[data-theme="dark"] .theme-rendi, .theme-rendi .rd-night {
   --app-danger: #f28b82;
   color-scheme: dark;
   --app-canvas: #0d1526;
@@ -394,5 +396,6 @@ body:has(.theme-rendi) { background-color: #f8f9fa; }
   --app-accent: #ffb068;
   --app-on-accent: #14213d;
   --app-line: #2b3a5a;
+  --rd-bezel: #2b3a5a;
 }
 [data-theme="dark"] body:has(.theme-rendi) { background-color: #0d1526; }
