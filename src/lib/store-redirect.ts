@@ -1,13 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { AppEntry } from "@/content/apps";
 import { localizePath, type Locale } from "@/i18n/config";
-
-/** Which store the visitor's phone uses, from the User-Agent. null = desktop or unknown. */
-export function storeFor(userAgent: string): "app-store" | "google-play" | null {
-  if (/iPhone|iPad|iPod/i.test(userAgent)) return "app-store";
-  if (/Android/i.test(userAgent)) return "google-play";
-  return null;
-}
+import { storeFor } from "@/lib/store-for";
 
 /**
  * One link to share an app: phones go straight to their store, everyone else (desktop, or a store

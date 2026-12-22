@@ -15,17 +15,22 @@ const app = getApp("mtcquiz");
 const PLAY_REFERRER = encodeURIComponent("utm_source=nekodojo&utm_medium=web&utm_campaign=simulador_mtc");
 const stores = app.stores.map((s) => (s.store === "google-play" && s.url ? { ...s, url: `${s.url}&referrer=${PLAY_REFERRER}` } : s));
 
-/** The pitch for the app, shown on every simulator page and with each result. */
-export function AppCta({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+/** Store buttons for the exam result; iosFirst puts the App Store ahead for iPhone visitors. */
+export function AppStores({ locale, iosFirst = false }: { locale: Locale; iosFirst?: boolean }) {
+  return <StoreButtons stores={iosFirst ? stores.toReversed() : stores} t={getDictionary(locale).common} size="sm" />;
+}
+
+/** The pitch for the app, shown on every simulator page (the exam result has its own, in ExamRunner). */
+export function AppCta({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const c = simulatorContent[locale].app;
   return (
-    <aside aria-labelledby={compact ? undefined : "app-cta-title"} aria-label={compact ? c.title : undefined} className="overflow-hidden rounded-3xl bg-accent text-on-accent">
-      <div className={`grid items-center gap-8 p-6 sm:p-8 ${compact ? "" : "md:grid-cols-[1fr_auto]"}`}>
+    <aside aria-labelledby="app-cta-title" className="overflow-hidden rounded-3xl bg-accent text-on-accent">
+      <div className="grid items-center gap-8 p-6 sm:p-8 md:grid-cols-[1fr_auto]">
         <div>
           <div className="flex items-center gap-3">
             <AppIcon app={app} size={48} />
-            <h2 id={compact ? undefined : "app-cta-title"} className="font-display text-2xl font-bold sm:text-3xl">{c.title}</h2>
+            <h2 id="app-cta-title" className="font-display text-2xl font-bold sm:text-3xl">{c.title}</h2>
           </div>
           <p className="mt-4 max-w-xl leading-relaxed opacity-90">{c.body}</p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
@@ -38,17 +43,15 @@ export function AppCta({ locale, compact = false }: { locale: Locale; compact?: 
           </ul>
           {/* The store links are tracked as store_click by components/shared/Consent. */}
           <div className="mt-6 [&_a]:bg-on-accent [&_a]:text-accent">
-            <StoreButtons stores={stores} t={t.common} size={compact ? "sm" : "md"} />
+            <StoreButtons stores={stores} t={t.common} />
           </div>
           <Link href={localizePath(locale, "/apps/mtcquiz")} className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
             {c.link}
           </Link>
         </div>
-        {!compact && (
-          <div className="mx-auto hidden w-44 overflow-hidden rounded-[1.8rem] border-[6px] border-ink bg-surface shadow-2xl md:block">
-            <Image src="/apps/mtcquiz/exam.webp" alt="" width={920} height={2000} sizes="11rem" className="h-auto w-full" />
-          </div>
-        )}
+        <div className="mx-auto hidden w-44 overflow-hidden rounded-[1.8rem] border-[6px] border-ink bg-surface shadow-2xl md:block">
+          <Image src="/apps/mtcquiz/exam.webp" alt="" width={920} height={2000} sizes="11rem" className="h-auto w-full" />
+        </div>
       </div>
     </aside>
   );

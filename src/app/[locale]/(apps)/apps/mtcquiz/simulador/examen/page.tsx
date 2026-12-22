@@ -6,7 +6,7 @@ import { getApp } from "@/content/apps";
 import { MTC_BASE } from "@/lib/mtc";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
 import ExamRunner from "@/apps/mtcquiz/simulator/ExamRunner";
-import { AppCta, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppStores, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 
 const app = getApp("mtcquiz");
@@ -24,7 +24,7 @@ export default async function ExamPage({ params }: LocaleParams) {
   return (
     <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
       <Suspense fallback={<p className="px-4 py-20 text-center text-muted">{c.exam.loading}</p>}>
-        <ExamRunner locale={locale} appCta={<AppCta locale={locale} compact />} />
+        <ExamRunner locale={locale} stores={<AppStores locale={locale} />} storesIos={<AppStores locale={locale} iosFirst />} />
       </Suspense>
     </AppChrome>
   );
