@@ -6,8 +6,8 @@ import { hasErrors, validateContact, validateWaitlist, type FieldErrors } from "
 export type FormState = {
   status: "idle" | "invalid" | "demo" | "sent" | "error";
   errors?: FieldErrors;
-  /** What was typed: refills the form on failure (React clears it) and shows the email on success. */
-  values?: { name?: string; email?: string; message?: string };
+  /** What was typed: refills the form on failure (React clears it) and shows the email on success. `app` is only set once saved. */
+  values?: { name?: string; email?: string; message?: string; app?: string };
 };
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? "");
@@ -20,7 +20,7 @@ export async function submitWaitlist(_prev: FormState, fd: FormData): Promise<Fo
   if (!isFormsConnected()) return { status: "demo" };
   try {
     await deliver({ kind: "waitlist", email: data.email.trim(), app: text(fd, "app"), locale: text(fd, "locale") });
-    return { status: "sent", values: { email: data.email.trim() } };
+    return { status: "sent", values: { email: data.email.trim(), app: text(fd, "app") } };
   } catch (err) {
     console.error("waitlist delivery failed", err);
     return { status: "error", values: data };
@@ -42,7 +42,7 @@ export async function submitContact(_prev: FormState, fd: FormData): Promise<For
       app: text(fd, "app"),
       locale: text(fd, "locale"),
     });
-    return { status: "sent", values: { name: data.name.trim(), email: data.email.trim() } };
+    return { status: "sent", values: { name: data.name.trim(), email: data.email.trim(), app: text(fd, "app") } };
   } catch (err) {
     console.error("contact delivery failed", err);
     return { status: "error", values: data };

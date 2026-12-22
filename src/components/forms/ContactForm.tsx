@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import { submitContact, type FormState } from "@/lib/forms/actions";
 import { validateContact, type FieldErrors } from "@/lib/forms/validation";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -22,6 +23,11 @@ export default function ContactForm({ t, locale, connected, app, options, fallba
   /** The confirmation the visitor closed to use the form again. */
   const [closed, setClosed] = useState<FormState | null>(null);
   const errors = clientErrors ?? state.errors ?? {};
+
+  // Never send the name, email or message to Analytics. A caught bot is "sent" without values.
+  useEffect(() => {
+    if (state.status === "sent" && state.values?.app) track("contact_sent", { app: state.values.app });
+  }, [state]);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     const fd = new FormData(e.currentTarget);
