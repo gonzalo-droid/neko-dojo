@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { submitWaitlist, type FormState } from "@/lib/forms/actions";
 import { validateWaitlist, type FieldErrors } from "@/lib/forms/validation";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { DemoNotice, Fallback, FieldError, inputClass } from "./Field";
+import { DemoNotice, Fallback, FieldError, inputClass, PrivacyLink } from "./Field";
 
 type Props = {
   t: Dictionary["forms"];
@@ -59,6 +59,7 @@ export default function WaitlistForm({ t, locale, connected, app, options, idPre
           name="email"
           type="email"
           autoComplete="email"
+          defaultValue={state.values?.email}
           placeholder={t.emailPlaceholder}
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? id("email-err") : undefined}
@@ -90,6 +91,7 @@ export default function WaitlistForm({ t, locale, connected, app, options, idPre
         </label>
         <FieldError id={id("consent-err")} message={errors.consent && t.errors[errors.consent]} />
       </div>
+      {connected && <div><PrivacyLink locale={locale} label={t.privacyLink} /></div>}
       {!compact && (
         <button
           type="submit"

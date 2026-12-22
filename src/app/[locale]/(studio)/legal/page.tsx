@@ -7,6 +7,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { apps, formatDate, legalUpdated } from "@/content/apps";
 import AppIcon from "@/components/shared/AppIcon";
 import { ConsentReopen } from "@/components/shared/Consent";
+import { CONTACT_EMAIL } from "@/content/site";
+import { isFormsConnected } from "@/lib/forms/provider";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await getLocale(params);
@@ -98,6 +100,17 @@ export default async function LegalCenter({ params }: LocaleParams) {
           </a>
         </div>
       </section>
+
+      {isFormsConnected() && (
+        <section id="forms" aria-labelledby="forms-title" className="mt-16 scroll-mt-24 max-w-3xl">
+          <h2 id="forms-title" className="font-display text-2xl font-bold tracking-tight">{t.legal.formsTitle}</h2>
+          <p className="mt-3 leading-relaxed text-muted">{t.legal.formsBody}</p>
+          <p className="mt-3 leading-relaxed text-muted">
+            {t.legal.formsDelete}{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-ink underline underline-offset-4 hover:text-accent">{CONTACT_EMAIL}</a>.
+          </p>
+        </section>
+      )}
     </div>
   );
 }

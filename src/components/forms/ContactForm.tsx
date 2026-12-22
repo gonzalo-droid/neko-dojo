@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { submitContact, type FormState } from "@/lib/forms/actions";
 import { validateContact, type FieldErrors } from "@/lib/forms/validation";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { DemoNotice, Fallback, FieldError, inputClass } from "./Field";
+import { DemoNotice, Fallback, FieldError, inputClass, PrivacyLink } from "./Field";
 
 type Props = {
   t: Dictionary["forms"];
@@ -37,6 +37,7 @@ export default function ContactForm({ t, locale, connected, app, options, fallba
   const field = (key: "name" | "email" | "message") => ({
     id: `ct-${key}`,
     name: key,
+    defaultValue: state.values?.[key],
     "aria-invalid": !!errors[key],
     "aria-describedby": errors[key] ? `ct-${key}-err` : undefined,
     onChange: () => clientErrors?.[key] && setClientErrors({ ...clientErrors, [key]: undefined }),
@@ -76,6 +77,7 @@ export default function ContactForm({ t, locale, connected, app, options, fallba
         <textarea {...field("message")} rows={5} placeholder={t.messagePlaceholder} />
         <FieldError id="ct-message-err" message={errors.message && t.errors[errors.message]} />
       </div>
+      {connected && <div><PrivacyLink locale={locale} label={t.privacyLink} /></div>}
       <button
         type="submit"
         disabled={pending}

@@ -186,6 +186,10 @@ const en: Dictionary = {
       "This site uses Google Analytics, by Google LLC, to count visits and see which pages and buttons are used. It only turns on if you accept it in the cookie notice; if you decline, it isn't loaded. When it's on, it stores its own cookies (the ones starting with _ga) and Google receives data such as the pages you view, your device and browser type and your approximate location. We don't use advertising. The site also stores your language, your theme (light or dark) and your cookie choice in your browser, which it needs to work. If you use the MTC test simulator, it also stores the exam in progress, your attempts and the mistakes to review there; they never leave your browser and you can clear them from the simulator.",
     cookiesPolicy: "Google's privacy policy",
     cookiesChange: "Change my cookie choice",
+    formsTitle: "Waitlist and forms",
+    formsBody:
+      "If you join an app's waitlist, we store your email, the app, your language and the date, and use them only to tell you about the launch. If you write to us through a contact form, we also store your name and message so we can reply. The data goes through Vercel, which hosts this site, and is kept in a private Google Sheets spreadsheet, by Google LLC. We keep it until you ask us to delete it.",
+    formsDelete: "To leave the list or delete your data, write to us from that same email address at",
     backToApp: (name: string) => `Back to ${name}`,
   },
   forms: {
@@ -200,6 +204,7 @@ const en: Dictionary = {
     app: "App",
     appGeneral: "General / the studio",
     consent: "I agree that Nekodojo may use my email only to tell me about the launch. I can unsubscribe at any time.",
+    privacyLink: "What we store and how to delete it",
     joinWaitlist: "Join the waitlist",
     send: "Send message",
     sending: "Sending…",

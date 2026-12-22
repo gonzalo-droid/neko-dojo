@@ -184,6 +184,10 @@ const es = {
       "Este sitio usa Google Analytics, de Google LLC, para contar visitas y saber qué páginas y botones se usan. Solo se activa si lo aceptas en el aviso de cookies; si lo rechazas, no se carga. Cuando está activo, guarda sus propias cookies (las que empiezan con _ga) y Google recibe datos como las páginas que ves, tu tipo de dispositivo y navegador y tu ubicación aproximada. No usamos publicidad. Además, el sitio guarda en tu navegador tu idioma, tu tema (claro u oscuro) y tu elección sobre las cookies, que son necesarios para que funcione. Si usas el simulador del examen MTC, también guarda ahí el simulacro en curso, tus intentos y los errores por repasar; nunca salen de tu navegador y puedes borrarlos desde el simulador.",
     cookiesPolicy: "Política de privacidad de Google",
     cookiesChange: "Cambiar mi elección de cookies",
+    formsTitle: "Lista de espera y formularios",
+    formsBody:
+      "Si te unes a la lista de espera de una app, guardamos tu correo, la app, tu idioma y la fecha, y los usamos solo para avisarte del lanzamiento. Si nos escribes desde un formulario de contacto, guardamos además tu nombre y tu mensaje para poder responderte. Los datos pasan por Vercel, que aloja este sitio, y quedan en una hoja privada de Google Sheets, de Google LLC. Los conservamos hasta que nos pidas borrarlos.",
+    formsDelete: "Para salir de la lista o borrar tus datos, escríbenos desde ese mismo correo a",
     backToApp: (name: string) => `Volver a ${name}`,
   },
   forms: {
@@ -198,6 +202,7 @@ const es = {
     app: "App",
     appGeneral: "General / el estudio",
     consent: "Acepto que Nekodojo use mi correo solo para avisarme del lanzamiento. Puedo darme de baja cuando quiera.",
+    privacyLink: "Qué guardamos y cómo borrarlo",
     joinWaitlist: "Unirme a la lista",
     send: "Enviar mensaje",
     sending: "Enviando…",

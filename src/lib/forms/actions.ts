@@ -3,7 +3,12 @@
 import { deliver, isFormsConnected } from "./provider";
 import { hasErrors, validateContact, validateWaitlist, type FieldErrors } from "./validation";
 
-export type FormState = { status: "idle" | "invalid" | "demo" | "sent" | "error"; errors?: FieldErrors };
+export type FormState = {
+  status: "idle" | "invalid" | "demo" | "sent" | "error";
+  errors?: FieldErrors;
+  /** What was typed, sent back on failure because React clears the form after each action. */
+  values?: { name?: string; email?: string; message?: string };
+};
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? "");
 
@@ -18,7 +23,7 @@ export async function submitWaitlist(_prev: FormState, fd: FormData): Promise<Fo
     return { status: "sent" };
   } catch (err) {
     console.error("waitlist delivery failed", err);
-    return { status: "error" };
+    return { status: "error", values: data };
   }
 }
 
@@ -40,6 +45,6 @@ export async function submitContact(_prev: FormState, fd: FormData): Promise<For
     return { status: "sent" };
   } catch (err) {
     console.error("contact delivery failed", err);
-    return { status: "error" };
+    return { status: "error", values: data };
   }
 }
