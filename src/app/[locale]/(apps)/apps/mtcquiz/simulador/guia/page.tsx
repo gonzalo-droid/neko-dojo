@@ -7,7 +7,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { ORG_ID } from "@/lib/structured-data";
 import { formatDate, getApp } from "@/content/apps";
 import { SITE_URL } from "@/content/site";
-import { MTC_BASE } from "@/lib/mtc";
+import { MTC_BASE, SIGNS_PATH } from "@/lib/mtc";
+import { searchContent } from "@/apps/mtcquiz/search-content";
 import { GUIDE_CHECKED, GUIDE_SOURCES, guideContent } from "@/apps/mtcquiz/guide-content";
 import { AppCta, SimulatorNotice, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
@@ -121,6 +122,10 @@ export default async function GuidePage({ params }: LocaleParams) {
           <p className="mt-4 leading-relaxed text-muted">{g.what.body}</p>
           <Link href={localizePath(locale, `${MTC_BASE}/balotario`)} className="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
             {g.what.bankLink}
+          </Link>
+          <br />
+          <Link href={localizePath(locale, SIGNS_PATH)} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+            {searchContent[locale].signs.crumb}
           </Link>
         </section>
 

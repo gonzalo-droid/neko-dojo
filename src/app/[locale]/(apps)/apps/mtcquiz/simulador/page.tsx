@@ -7,9 +7,10 @@ import { getLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { getApp } from "@/content/apps";
 import Image from "next/image";
-import { CAT_IMAGE, IMG_BASE, MTC_BASE, MTC_CATEGORIES, catImage, pdfPath, splitOption } from "@/lib/mtc";
+import { CAT_IMAGE, IMG_BASE, MTC_BASE, MTC_CATEGORIES, SIGNS_PATH, catImage, pdfPath, practicePath, splitOption } from "@/lib/mtc";
 import { loadQuestions } from "@/lib/mtc-server";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
+import { searchContent } from "@/apps/mtcquiz/search-content";
 import { guideContent } from "@/apps/mtcquiz/guide-content";
 import SetupForm from "@/apps/mtcquiz/simulator/SetupForm";
 import ChallengeBanner from "@/apps/mtcquiz/simulator/ChallengeBanner";
@@ -44,6 +45,7 @@ export default async function SimulatorPage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   const t = getDictionary(locale);
   const c = simulatorContent[locale];
+  const search = searchContent[locale].hub;
   const categories = MTC_CATEGORIES.map((k) => ({
     slug: k.slug,
     code: k.code,
@@ -255,6 +257,22 @@ export default async function SimulatorPage({ params }: LocaleParams) {
           >
             {c.pdfs.title}
           </Link>
+          <nav aria-labelledby="topics-title" className="mt-10">
+            <h2 id="topics-title" className="font-display text-2xl font-bold text-ink">{search.title}</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {[
+                { href: practicePath("a-i"), label: search.car },
+                { href: practicePath("b-iib"), label: search.moto },
+                { href: SIGNS_PATH, label: search.signs },
+              ].map((k) => (
+                <li key={k.href}>
+                  <Link href={localizePath(locale, k.href)} className="inline-flex min-h-11 items-center rounded-lg border border-line bg-surface px-4 font-semibold text-ink hover:border-accent">
+                    {k.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 
