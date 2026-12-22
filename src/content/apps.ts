@@ -563,11 +563,11 @@ export const apps: AppEntry[] = [
         en: "Rendi's home with sample data: today's earnings, eCPM and impressions",
       },
     },
-    legal: { mode: "live", privacy: "2026-12-14", terms: "2026-12-14" },
+    legal: { mode: "live", privacy: "2026-12-21", terms: "2026-12-21" },
     support: {
       faq: {
         es: [
-          { q: "¿Qué necesito para usar Rendi?", a: "Una cuenta de AdMob y la cuenta de Google con la que entras a ella. Rendi pide un permiso de solo lectura para los reportes: no puede cambiar nada." },
+          { q: "¿Qué necesito para usar Rendi?", a: "Una cuenta de AdMob y la cuenta de Google con la que entras a ella. Rendi pide dos permisos de solo lectura: uno para los reportes (admob.report) y otro para la lista de tus apps (admob.readonly), que usa para mostrarlas todas con su ícono. No puede cambiar nada." },
           { q: "¿Por qué el monto de hoy es distinto al de la consola?", a: "AdMob informa con unas 4 horas de retraso y puede ajustar las ganancias hasta 48 horas después. Rendi guarda los reportes un rato para no pedirlos en cada apertura, así que puede mostrar datos un poco anteriores." },
           { q: "¿En qué moneda veo mis ganancias?", a: "En la de tu cuenta de AdMob, salvo que elijas otra en Ajustes → Moneda. La conversión la hace AdMob, no Rendi." },
           { q: "¿Nekodojo ve mis ganancias?", a: "No. Los reportes van de Google a tu teléfono y se guardan solo ahí. No tenemos servidores propios." },
@@ -575,7 +575,7 @@ export const apps: AppEntry[] = [
           { q: "¿Rendi es de Google?", a: "No. Rendi no está afiliada a Google ni cuenta con su respaldo. AdMob es una marca de Google LLC." },
         ],
         en: [
-          { q: "What do I need to use Rendi?", a: "An AdMob account and the Google account you use to access it. Rendi asks for read-only access to the reports: it can't change anything." },
+          { q: "What do I need to use Rendi?", a: "An AdMob account and the Google account you use to access it. Rendi asks for two read-only permissions: one for the reports (admob.report) and one for the list of your apps (admob.readonly), which it uses to show them all with their icons. It can't change anything." },
           { q: "Why is today's amount different from the console?", a: "AdMob reports with about 4 hours of delay and can adjust earnings for up to 48 hours. Rendi keeps reports for a while instead of requesting them every time you open it, so it may show slightly older data." },
           { q: "Which currency are my earnings shown in?", a: "Your AdMob account's, unless you choose another in Settings → Currency. AdMob does the conversion, not Rendi." },
           { q: "Can Nekodojo see my earnings?", a: "No. Reports go from Google to your phone and are stored only there. We have no servers of our own." },

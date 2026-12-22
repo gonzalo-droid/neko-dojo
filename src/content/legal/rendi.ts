@@ -3,8 +3,8 @@ import { CONTACT_EMAIL } from "@/content/site";
 import type { LegalDoc } from "./types";
 
 /*
- * Rendi documents (Nekodojo). This site is the original. The privacy policy is the draft of the app repo
- * (docs/privacidad/politica-es.md and policy-en.md), checked against the app code on 2026-12-14.
+ * Rendi documents (Nekodojo). The privacy policy is the text of the app repo (docs/privacidad/politica-es.md
+ * and policy-en.md, as of 2026-12-21): change it there and here together.
  * The app opens both pages in a WebView without JavaScript. If the app changes its data, Firebase, RevenueCat
  * or Premium, update this file and the dates in src/content/apps.ts.
  */
@@ -12,6 +12,7 @@ import type { LegalDoc } from "./types";
 const GOOGLE_API_POLICY = "https://developers.google.com/terms/api-services-user-data-policy";
 const GOOGLE_PERMISSIONS = "https://myaccount.google.com/permissions";
 const REVENUECAT_PRIVACY = "https://www.revenuecat.com/privacy";
+const GOOGLE_PARTNER_SITES = "https://policies.google.com/technologies/partner-sites";
 
 const contactEs = { list: [`Correo electrónico: ${CONTACT_EMAIL}`, "Responsable: Nekodojo", "Aplicación: Rendi (Android e iOS)"] };
 const contactEn = { list: [`Email: ${CONTACT_EMAIL}`, "Controller: Nekodojo", "App: Rendi (Android and iOS)"] };
@@ -24,7 +25,8 @@ const privacyEs: LegalDoc = {
       blocks: [
         {
           list: [
-            "Entras con tu cuenta de Google y nos das un permiso de solo lectura para los reportes de AdMob (admob.report). Rendi no puede cambiar nada en tu cuenta.",
+            "Entras con tu cuenta de Google y nos das un permiso de solo lectura para los reportes de AdMob (admob.report) y para la lista de tus apps (admob.readonly), que Rendi usa solo para mostrar todas tus apps, también las que aún no ganan, con el ícono y el enlace de cada una en su tienda. Rendi no puede cambiar nada en tu cuenta.",
+            "Para mostrar el ícono de cada app, Rendi consulta su ficha pública en App Store o Google Play con el número o el paquete de la app. A las tiendas no les llega nada de tu cuenta de AdMob ni de tus reportes, pero, como en cualquier consulta por internet, ven la dirección IP de tu teléfono junto con esos números o paquetes.",
             "Los reportes se guardan solo en tu teléfono, para que la app abra rápido y funcione sin conexión. Nadie más los recibe, tampoco nosotros.",
             "La sesión queda guardada en tu teléfono, con el ID, el nombre y el correo de la cuenta que elegiste, que se muestran en Ajustes. Se borran al cerrar sesión. Nunca vemos tu contraseña.",
           ],
@@ -45,13 +47,30 @@ const privacyEs: LegalDoc = {
             "Un identificador que Firebase inventa para cada instalación.",
           ],
         },
-        "Nunca incluyen tus ganancias, los nombres de tus apps ni tus identificadores de AdMob. Rendi no muestra anuncios ni usa el identificador de publicidad.",
-        "Con el mismo identificador, Firebase Remote Config, también de Google, nos deja ajustar desde qué caída te avisa la app.",
-        "Si vives en el Espacio Económico Europeo, el Reino Unido o Suiza, Rendi te pregunta al abrirla por primera vez y no envía nada hasta que aceptes. En el resto de países viene encendido. En todos puedes cambiarlo cuando quieras en Ajustes → Compartir datos de uso.",
+        "Nunca incluyen tus ganancias, los nombres de tus apps ni tus identificadores de AdMob. En Android, Firebase no recoge el identificador de publicidad; en iPhone puede hacerlo, solo si permites el rastreo cuando la app lo pide.",
+        "Con el mismo identificador, Firebase Remote Config, también de Google, nos deja ajustar desde qué caída te avisa la app y pedirte que actualices cuando una versión deja de funcionar.",
+        "En el Espacio Económico Europeo, el Reino Unido y Suiza, Rendi te pregunta al abrirse por primera vez y no envía nada de esto hasta que aceptes. También pregunta en el resto de Europa, y cuando la hora del teléfono no dice en qué lugar está. Para saberlo mira solo la zona horaria del teléfono, que no sale de él.",
+        "En los demás países viene encendido. En todos puedes cambiarlo cuando quieras en Ajustes → Compartir datos de uso.",
       ],
     },
     {
-      heading: "3. Compras",
+      heading: "3. Anuncios en el plan gratis",
+      blocks: [
+        "Durante la prueba de 7 días y con Premium no hay anuncios. En el plan gratis, Rendi muestra un banner de Google AdMob al pie del Inicio y de Tus apps. Para elegir y medir ese anuncio, Google recibe:",
+        {
+          list: [
+            "El identificador de publicidad del teléfono (en iPhone, solo si lo permites cuando la app lo pide).",
+            "El modelo del teléfono, la versión del sistema y de la app, el idioma y tu ubicación aproximada, que deduce de la conexión.",
+            "Cómo interactúas con el anuncio, por ejemplo si lo tocas.",
+            "Los errores y el rendimiento del anuncio, y otros identificadores del dispositivo o de la instalación.",
+          ],
+        },
+        `No recibe tus reportes, tus ganancias, los nombres de tus apps ni tus identificadores de AdMob. Si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, antes del primer anuncio Google te pregunta qué datos acepta usar, y puedes cambiarlo en Ajustes → Privacidad de los anuncios. Más detalles en cómo usa Google la información de las apps que usan sus servicios: ${GOOGLE_PARTNER_SITES}`,
+        "Comprar cualquier plan de Premium quita los anuncios.",
+      ],
+    },
+    {
+      heading: "4. Compras",
       blocks: [
         "Rendi Premium se paga con Google Play o el App Store: nunca vemos tu tarjeta. RevenueCat, el servicio que usamos para saber si Premium está activo, recibe:",
         {
@@ -66,16 +85,16 @@ const privacyEs: LegalDoc = {
       ],
     },
     {
-      heading: "4. Borrar tus datos",
+      heading: "5. Borrar tus datos",
       blocks: [
         "Ajustes → Cerrar sesión elimina del teléfono los reportes y la sesión. Google mantiene el permiso de Rendi, así que puedes volver a entrar sin darlo otra vez.",
-        `Ajustes → Borrar mis datos elimina del teléfono los reportes y la sesión, y además le pide a Google quitar el acceso de Rendi a AdMob. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
+        `Ajustes → Borrar mis datos elimina del teléfono los reportes y la sesión, y le pide a Google quitar el permiso de Rendi. Para quitar el permiso hace falta conexión: si no la había, quítalo en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
         "Desinstalar la app borra los reportes. En iPhone, borra tus datos antes: el sistema puede conservar la sesión de Google hasta que vuelvas a instalar Rendi.",
         `Cerrar sesión no cancela una suscripción: se cancela en Google Play o en el App Store. Para borrar también tu historial de compras en RevenueCat, escríbenos a ${CONTACT_EMAIL}.`,
       ],
     },
     {
-      heading: "5. Cuánto tiempo se guardan",
+      heading: "6. Cuánto tiempo se guardan",
       blocks: [
         {
           list: [
@@ -88,18 +107,18 @@ const privacyEs: LegalDoc = {
       ],
     },
     {
-      heading: "6. Tus derechos",
+      heading: "7. Tus derechos",
       blocks: [
         "Según la Ley 29733 de Protección de Datos Personales del Perú, puedes pedir acceder a tus datos, corregirlos, borrarlos u oponerte a que los usemos. Casi todo vive en tu teléfono y puedes borrarlo tú desde Ajustes. Para lo que guardan Firebase o RevenueCat, escríbenos a " + CONTACT_EMAIL + " y te responderemos en los plazos que fija la ley.",
         "Si no quedas conforme, puedes reclamar ante la Autoridad Nacional de Protección de Datos Personales del Perú o ante la autoridad de protección de datos de tu país.",
       ],
     },
     {
-      heading: "7. Menores de edad",
+      heading: "8. Menores de edad",
       blocks: ["Rendi es una herramienta para desarrolladores y no está dirigida a menores de 13 años."],
     },
     {
-      heading: "8. Cambios y contacto",
+      heading: "9. Cambios y contacto",
       blocks: [
         "Si esta política cambia, publicaremos aquí la nueva versión con su fecha. Para cualquier consulta, escríbenos:",
         contactEs,
@@ -117,7 +136,8 @@ const privacyEn: LegalDoc = {
       blocks: [
         {
           list: [
-            "You sign in with your Google account and give Rendi read-only access to your AdMob reports (admob.report). Rendi can't change anything in your account.",
+            "You sign in with your Google account and give Rendi read-only access to your AdMob reports (admob.report) and to the list of your apps (admob.readonly), which Rendi uses only to show all your apps, including the ones without earnings yet, with each one's store icon and link. Rendi can't change anything in your account.",
+            "To show each app's icon, Rendi looks up its public listing on the App Store or Google Play using the app's store number or package name. The stores receive nothing from your AdMob account or your reports, but, as with any request over the internet, they see your phone's IP address along with those numbers or package names.",
             "Reports are stored only on your phone, so the app opens quickly and works offline. Nobody else receives them, including us.",
             "The session is stored on your phone, with the ID, name and email of the account you chose, which are shown in Settings. They are deleted when you sign out. We never see your password.",
           ],
@@ -138,13 +158,30 @@ const privacyEn: LegalDoc = {
             "An identifier that Firebase creates for each installation.",
           ],
         },
-        "They never include your earnings, app names or AdMob identifiers. Rendi shows no ads and doesn't use the advertising identifier.",
-        "With the same identifier, Firebase Remote Config, also by Google, lets us adjust how big a drop has to be before the app alerts you.",
-        "If you live in the European Economic Area, the United Kingdom or Switzerland, Rendi asks you the first time you open it and sends nothing until you agree. In other countries it's on by default. Everywhere, you can change it at any time in Settings → Share usage data.",
+        "They never include your earnings, app names or AdMob identifiers. On Android, Firebase doesn't collect the advertising identifier; on iPhone it may, only if you allow tracking when the app asks.",
+        "With the same identifier, Firebase Remote Config, also by Google, lets us adjust how big a drop has to be before the app alerts you, and ask you to update when a version stops working.",
+        "In the European Economic Area, the United Kingdom and Switzerland, Rendi asks you when it first opens and sends none of this until you accept. It also asks in the rest of Europe, and when the phone's clock settings don't say where it is. To know this it only looks at the phone's time zone, which never leaves the phone.",
+        "In other countries it is on by default. Anywhere, you can change it at any time in Settings → Share usage data.",
       ],
     },
     {
-      heading: "3. Purchases",
+      heading: "3. Ads in the free plan",
+      blocks: [
+        "There are no ads during the 7-day trial or with Premium. In the free plan, Rendi shows a Google AdMob banner at the bottom of Home and Your apps. To choose and measure that ad, Google receives:",
+        {
+          list: [
+            "The phone's advertising identifier (on iPhone, only if you allow it when the app asks).",
+            "The phone model, system and app version, language and your approximate location, which it derives from the connection.",
+            "How you interact with the ad, for example whether you tap it.",
+            "The ad's errors and performance, and other identifiers of the device or the installation.",
+          ],
+        },
+        `It doesn't receive your reports, earnings, app names or AdMob identifiers. If you're in the European Economic Area, the United Kingdom or Switzerland, Google asks which data you accept before the first ad, and you can change it in Settings → Ad privacy choices. More details in how Google uses information from apps that use its services: ${GOOGLE_PARTNER_SITES}`,
+        "Buying any Premium plan removes the ads.",
+      ],
+    },
+    {
+      heading: "4. Purchases",
       blocks: [
         "Rendi Premium is paid through Google Play or the App Store: we never see your card. RevenueCat, the service we use to know whether Premium is active, receives:",
         {
@@ -159,16 +196,16 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      heading: "4. Deleting your data",
+      heading: "5. Deleting your data",
       blocks: [
         "Settings → Sign out deletes the reports and the session from the phone. Google keeps Rendi's access, so you can sign back in without granting it again.",
-        `Settings → Delete my data deletes the reports and the session from the phone, and also asks Google to remove Rendi's access to AdMob. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
+        `Settings → Delete my data deletes the reports and the session from the phone, and asks Google to remove Rendi's access. Removing access needs a connection: if there was none, remove it in your Google account: ${GOOGLE_PERMISSIONS}`,
         "Uninstalling the app deletes the reports. On iPhone, delete your data first: the system may keep the Google session until you install Rendi again.",
         `Signing out doesn't cancel a subscription: cancel it in Google Play or the App Store. To also delete your purchase history in RevenueCat, write to us at ${CONTACT_EMAIL}.`,
       ],
     },
     {
-      heading: "5. How long data is kept",
+      heading: "6. How long data is kept",
       blocks: [
         {
           list: [
@@ -181,18 +218,18 @@ const privacyEn: LegalDoc = {
       ],
     },
     {
-      heading: "6. Your rights",
+      heading: "7. Your rights",
       blocks: [
         "Under Peru's Personal Data Protection Law (Law 29733), you can ask to access, correct or delete your data, or object to our use of it. Almost everything lives on your phone, and you can delete it yourself from Settings. For what Firebase or RevenueCat keep, write to us at " + CONTACT_EMAIL + " and we'll answer within the time the law sets.",
         "If you're not satisfied, you can file a complaint with Peru's National Personal Data Protection Authority or with the data protection authority in your country.",
       ],
     },
     {
-      heading: "7. Children",
+      heading: "8. Children",
       blocks: ["Rendi is a tool for developers and isn't directed at children under 13."],
     },
     {
-      heading: "8. Changes and contact",
+      heading: "9. Changes and contact",
       blocks: [
         "If this policy changes, we'll publish the new version here with its date. For any question, write to us:",
         contactEn,
@@ -215,7 +252,7 @@ const termsEs: LegalDoc = {
     {
       heading: "2. Tu cuenta de Google",
       blocks: [
-        "Para usar Rendi necesitas una cuenta de AdMob y entrar con tu cuenta de Google. La app pide un permiso de solo lectura para los reportes: no puede cambiar tus anuncios, tus pagos ni tu configuración.",
+        "Para usar Rendi necesitas una cuenta de AdMob y entrar con tu cuenta de Google. La app pide permisos de solo lectura para los reportes y para la lista de tus apps: no puede cambiar tus anuncios, tus pagos ni tu configuración.",
         `Usa solo cuentas que tengas derecho a consultar. Puedes quitar el permiso cuando quieras desde Ajustes → Borrar mis datos, o en tu cuenta de Google: ${GOOGLE_PERMISSIONS}`,
         "El uso de AdMob se rige por las condiciones de Google, que son independientes de estos términos.",
       ],
@@ -231,7 +268,8 @@ const termsEs: LegalDoc = {
     {
       heading: "4. Rendi Premium",
       blocks: [
-        "Rendi tiene funciones gratis y otras que requieren Premium, que se compra dentro de la app como suscripción o como pago único. El precio, el periodo y las condiciones de cualquier prueba gratis se muestran antes de pagar.",
+        "Rendi tiene funciones gratis y otras que requieren Premium, que se compra dentro de la app como suscripción o como pago único. El precio y el periodo se muestran antes de pagar.",
+        "Las cuentas nuevas tienen Premium completo durante 7 días, sin dar una tarjeta: la prueba no se cobra ni se renueva. Al terminar, la app sigue en el plan gratis, que muestra un banner de Google AdMob. Premium no tiene anuncios.",
         {
           list: [
             "Cobro: lo hace Google Play o el App Store con el medio de pago de tu cuenta en esa tienda. Nekodojo no recibe los datos de tu tarjeta.",
@@ -284,7 +322,7 @@ const termsEn: LegalDoc = {
     {
       heading: "2. Your Google account",
       blocks: [
-        "To use Rendi you need an AdMob account and to sign in with your Google account. The app asks for read-only access to the reports: it can't change your ads, your payments or your settings.",
+        "To use Rendi you need an AdMob account and to sign in with your Google account. The app asks for read-only access to the reports and to the list of your apps: it can't change your ads, your payments or your settings.",
         `Use only accounts you are entitled to view. You can remove access at any time from Settings → Delete my data, or in your Google account: ${GOOGLE_PERMISSIONS}`,
         "Your use of AdMob is governed by Google's terms, which are separate from these.",
       ],
@@ -300,7 +338,8 @@ const termsEn: LegalDoc = {
     {
       heading: "4. Rendi Premium",
       blocks: [
-        "Rendi has free features and others that require Premium, which is bought in the app as a subscription or a one-time purchase. The price, the period and the conditions of any free trial are shown before you pay.",
+        "Rendi has free features and others that require Premium, which is bought in the app as a subscription or a one-time purchase. The price and the period are shown before you pay.",
+        "New accounts get all of Premium for 7 days, without giving a card: the trial isn't charged and doesn't renew. When it ends, the app continues on the free plan, which shows a Google AdMob banner. Premium has no ads.",
         {
           list: [
             "Payment: charged by Google Play or the App Store to the payment method of your account in that store. Nekodojo doesn't receive your card details.",

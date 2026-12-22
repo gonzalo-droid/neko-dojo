@@ -119,6 +119,7 @@ export default async function RendiPage({ params }: LocaleParams) {
       <section id="planes" className="scroll-mt-20 border-t border-line bg-band">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className={h2}>{c.plansTitle}</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{c.trial}</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <Plan title={c.freeTitle} items={c.free} />
             <Plan title={c.premiumTitle} items={c.premium} />

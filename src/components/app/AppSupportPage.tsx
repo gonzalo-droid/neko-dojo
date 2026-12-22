@@ -21,7 +21,8 @@ export function supportMetadata(app: AppEntry, locale: Locale): Metadata {
   });
 }
 
-export default function AppSupportPage({ app, locale }: { app: AppEntry; locale: Locale }) {
+/** form={false} leaves only the email, for apps whose store reviewers would see an unconnected form. */
+export default function AppSupportPage({ app, locale, form = true }: { app: AppEntry; locale: Locale; form?: boolean }) {
   const t = getDictionary(locale);
   const faq = readyFaq(app.support.faq[locale]);
   const steps = app.support.dataDeletion[locale].filter((s) => !isPlaceholder(s));
@@ -79,9 +80,11 @@ export default function AppSupportPage({ app, locale }: { app: AppEntry; locale:
               </a>
               <span className="select-all text-sm text-muted">{CONTACT_EMAIL}</span>
             </p>
-            <div className="mt-8">
-              <ContactForm t={t.forms} locale={locale} connected={isFormsConnected()} app={app.slug} />
-            </div>
+            {form && (
+              <div className="mt-8">
+                <ContactForm t={t.forms} locale={locale} connected={isFormsConnected()} app={app.slug} />
+              </div>
+            )}
           </section>
         </div>
       </div>

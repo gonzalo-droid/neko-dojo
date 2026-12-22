@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 export default async function Page({ params }: LocaleParams) {
-  return <AppSupportPage app={app} locale={await getLocale(params)} />;
+  return <AppSupportPage app={app} locale={await getLocale(params)} form={false} />;
 }
