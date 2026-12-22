@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { submitContact, type FormState } from "@/lib/forms/actions";
 import { validateContact, type FieldErrors } from "@/lib/forms/validation";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { DemoNotice, Fallback, FieldError, inputClass, PrivacyLink } from "./Field";
+import { DemoNotice, Fallback, FieldError, inputClass, PrivacyLink, Sent } from "./Field";
 
 type Props = {
   t: Dictionary["forms"];
@@ -19,6 +19,8 @@ type Props = {
 export default function ContactForm({ t, locale, connected, app, options, fallbackEmail }: Props) {
   const [state, action, pending] = useActionState<FormState, FormData>(submitContact, { status: "idle" });
   const [clientErrors, setClientErrors] = useState<FieldErrors | null>(null);
+  /** The confirmation the visitor closed to use the form again. */
+  const [closed, setClosed] = useState<FormState | null>(null);
   const errors = clientErrors ?? state.errors ?? {};
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -43,6 +45,10 @@ export default function ContactForm({ t, locale, connected, app, options, fallba
     onChange: () => clientErrors?.[key] && setClientErrors({ ...clientErrors, [key]: undefined }),
     className: inputClass,
   });
+
+  if (state.status === "sent" && closed !== state) {
+    return <Sent title={t.sent} detail={t.sentDetail} email={state.values?.email} again={t.sendAgain} onAgain={() => setClosed(state)} />;
+  }
 
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="space-y-4">
@@ -87,7 +93,6 @@ export default function ContactForm({ t, locale, connected, app, options, fallba
       </button>
       <p aria-live="polite" className="text-sm text-ink">
         {state.status === "demo" && t.demoResult}
-        {state.status === "sent" && t.sent}
         {state.status === "error" && t.errors.failed}
       </p>
     </form>

@@ -2,9 +2,11 @@
  * Recibe los formularios de nekodojo.app y agrega una fila en esta hoja.
  * Va en Extensiones > Apps Script de la hoja. Pasos: docs/forms-sheet/README.md
  *
- * El sitio solo muestra "Listo, estás en la lista" si recibe {"ok":true}. Si algo falla
+ * El sitio solo confirma el envío si recibe {"ok":true}. Si algo falla
  * aquí, Google responde una página HTML y el sitio muestra el error.
  */
+const NOTIFY_EMAIL = "nekodojo.apps@gmail.com";
+
 const TABS = {
   waitlist: { name: "Lista de espera", header: ["Fecha", "App", "Correo", "Idioma"] },
   contact: { name: "Mensajes", header: ["Fecha", "App", "Nombre", "Correo", "Mensaje", "Idioma"] },
@@ -43,7 +45,28 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+  if (data.kind === "contact") notify(data);
   return reply(true);
+}
+
+// La fila ya está guardada: si el correo falla, no se le muestra un error a quien escribió.
+function notify(data) {
+  try {
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      replyTo: data.email,
+      name: "Nekodojo web",
+      subject: `Mensaje de ${data.name} (${data.app})`.replace(/\s+/g, " ").slice(0, 200),
+      body: `${data.message}\n\n${data.name} <${data.email}>\nApp: ${data.app} · Idioma: ${data.locale}`,
+    });
+  } catch (err) {
+    console.error("No se pudo enviar el aviso", err);
+  }
+}
+
+/** Ejecútala una vez desde el editor: pide el permiso para enviar correos y manda un aviso de prueba. */
+function probarAviso() {
+  notify({ name: "Prueba", email: NOTIFY_EMAIL, app: "general", message: "Si lees esto, los avisos funcionan.", locale: "es" });
 }
 
 function reply(ok) {

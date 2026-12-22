@@ -50,3 +50,30 @@ export function PrivacyLink({ locale, label }: { locale: string; label: string }
     </a>
   );
 }
+
+/** Replaces the form once it is saved. Takes focus so screen readers announce it and it stays in view. */
+export function Sent({ title, detail, email, again, onAgain }: { title: string; detail: string; email?: string; again: string; onAgain: () => void }) {
+  return (
+    <div
+      ref={(el) => el?.focus()}
+      tabIndex={-1}
+      role="status"
+      className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 text-left outline-none sm:p-6"
+    >
+      <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent text-on-accent">
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      </span>
+      <div className="min-w-0">
+        <p className="font-display text-lg font-bold text-ink">{title}</p>
+        <p className="mt-1 text-sm text-muted">
+          {detail} {email && <strong className="wrap-anywhere font-semibold text-ink">{email}</strong>}
+        </p>
+        <button type="button" onClick={onAgain} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent">
+          {again}
+        </button>
+      </div>
+    </div>
+  );
+}
