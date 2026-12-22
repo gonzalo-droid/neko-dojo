@@ -1,5 +1,6 @@
 "use client";
 
+import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -122,6 +123,8 @@ export default function Consent() {
   const t = text[locale];
   return (
     <>
+      {/* Cookieless visit count, so it does not wait for the choice below (explained in /legal#cookies). */}
+      <Analytics />
       {choice === "granted" && process.env.NODE_ENV === "production" && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />

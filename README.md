@@ -93,10 +93,14 @@ Cada página vive dentro de un contenedor de tema (`.theme-studio`, `.theme-anim
 
 Lo provisional está marcado en pantalla ("Contenido provisional", "Mockup conceptual", "Funciones previstas", "Enlace pendiente", "Borrador no vigente") y en el código con `[Pendiente]` / `[Pending]`. Busca esas cadenas para encontrar todo.
 
+## Analítica
+
+- **Vercel Web Analytics** cuenta las visitas de todos, sin cookies de terceros. Se activa en el panel del proyecto y no registra `/admin`.
+- **Google Analytics** (con los eventos del simulador y de las tiendas) solo se carga si la persona acepta el aviso. Las dos viven en `src/components/shared/Consent.tsx` y se explican en `/legal#cookies`.
+
 ## Integraciones pendientes
 
 - **Formularios**: sin `FORMS_PROVIDER` son demostraciones (no envían ni guardan nada, y lo dicen). Para guardarlos en Google Sheets, sigue `docs/forms-sheet/README.md`. La validación corre en el navegador y en el servidor; `npm run test:forms` comprueba que nunca se confirme un registro que no se guardó.
-- **Analítica**: no hay ninguna. Si se añade, preferir una sin cookies (Vercel Analytics) para evitar el banner de consentimiento.
 - **Insignias oficiales** de Google Play / App Store para MTCQuiz, Anki Dojo y Goals (AnimeQuote ya usa las suyas).
 - **Logo definitivo** de Nekodojo.
 - **Icono de ApruebaSUCAMEC**: hoy es la letra "A"; cuando esté el logo, ponlo en `public/apps/apruebasucamec/` y cambia `icon` en `src/content/apps.ts`.

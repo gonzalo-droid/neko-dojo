@@ -58,6 +58,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, metadata images and any file with an extension.
-  matcher: ["/((?!_next|api|.*opengraph-image|.*\\..*).*)"],
+  // Skip Next and Vercel internals, metadata images and any file with an extension.
+  matcher: ["/((?!_next|_vercel|api|.*opengraph-image|.*\\..*).*)"],
 };
