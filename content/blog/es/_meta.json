@@ -98,8 +98,8 @@
     ]
   },
   "android-jetpack-compose": {
-    "title": "Jetpack Compose: El futuro de la UI en Android",
-    "description": "Jetpack Compose es el toolkit moderno de UI nativa de Android que simplifica y acelera el desarrollo de interfaces de usuario. Explora sus características principales.",
+    "title": "Jetpack Compose: qué es y cómo usarlo en Android",
+    "description": "Qué es Jetpack Compose, cómo agregarlo a tu proyecto Android y cómo funcionan el estado, las listas y la navegación, con código real y tres errores míos.",
     "date": "2026-03-26",
     "tags": [
       "Android",
