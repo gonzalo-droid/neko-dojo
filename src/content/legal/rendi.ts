@@ -56,7 +56,7 @@ const privacyEs: LegalDoc = {
     {
       heading: "3. Anuncios en el plan gratis",
       blocks: [
-        "Durante la prueba de 7 días y con Premium no hay anuncios. En el plan gratis, Rendi muestra un banner de Google AdMob al pie del Inicio y de Tus apps. Para elegir y medir ese anuncio, Google recibe:",
+        "Durante la prueba de 7 días y con Premium no hay anuncios. En el plan gratis, Rendi muestra un banner de Google AdMob al pie del Inicio, de Tus apps y del detalle de cada app. Para elegir y medir ese anuncio, Google recibe:",
         {
           list: [
             "El identificador de publicidad del teléfono (en iPhone, solo si lo permites cuando la app lo pide).",
@@ -167,7 +167,7 @@ const privacyEn: LegalDoc = {
     {
       heading: "3. Ads in the free plan",
       blocks: [
-        "There are no ads during the 7-day trial or with Premium. In the free plan, Rendi shows a Google AdMob banner at the bottom of Home and Your apps. To choose and measure that ad, Google receives:",
+        "There are no ads during the 7-day trial or with Premium. In the free plan, Rendi shows a Google AdMob banner at the bottom of Home, Your apps and each app's details. To choose and measure that ad, Google receives:",
         {
           list: [
             "The phone's advertising identifier (on iPhone, only if you allow it when the app asks).",
