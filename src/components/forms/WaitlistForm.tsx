@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import { submitWaitlist, type FormState } from "@/lib/forms/actions";
 import { validateWaitlist, type FieldErrors } from "@/lib/forms/validation";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -26,6 +27,11 @@ export default function WaitlistForm({ t, locale, connected, app, options, idPre
   /** The confirmation the visitor closed to use the form again. */
   const [closed, setClosed] = useState<FormState | null>(null);
   const errors = clientErrors ?? state.errors ?? {};
+
+  // Never send the name, email or message to Analytics. A caught bot is "sent" without values.
+  useEffect(() => {
+    if (state.status === "sent" && state.values?.app) track("waitlist_join", { app: state.values.app });
+  }, [state]);
   const id = (k: string) => `${idPrefix}-${k}`;
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
