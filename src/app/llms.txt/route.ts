@@ -1,7 +1,8 @@
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { MTC_BASE, MTC_CATEGORIES, MTC_EXAM } from "@/lib/mtc";
-import { loadQuestions } from "@/lib/mtc-server";
+import { MTC_BASE, MTC_CATEGORIES, MTC_EXAM, SIGNS_PATH, practicePath } from "@/lib/mtc";
+import { PRACTICE_PAGES, isPracticeSlug, searchContent } from "@/apps/mtcquiz/search-content";
+import { loadQuestions, loadSigns } from "@/lib/mtc-server";
 import { apps, isIndexable, liveStores } from "@/content/apps";
 import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, STUDIO_NAME, tagline } from "@/content/site";
 import { getPosts } from "@/lib/blog";
@@ -52,6 +53,8 @@ function build(): string {
     `- [Simulador examen MTC](${url("es", MTC_BASE)}): simulacro tipo MTC, práctica con respuesta y fundamento, modo personalizado y repaso de errores.`,
     `- [Guía del examen de reglas de tránsito MTC](${url("es", `${MTC_BASE}/guia`)}): cómo es el examen, pasos para sacar el brevete, dónde se rinde, costo en Lima, intentos y requisitos, con fuentes de gob.pe.`,
     `- [Balotario MTC por categoría](${url("es", `${MTC_BASE}/balotario`)}): las ${MTC_CATEGORIES.length} categorías con sus PDF oficiales.`,
+    ...Object.keys(PRACTICE_PAGES).filter(isPracticeSlug).map((k) => `- [${searchContent.es.practice.pages[k].h1}](${url("es", practicePath(k))}): ${searchContent.es.practice.pages[k].description}`),
+    `- [${searchContent.es.signs.h1}](${url("es", SIGNS_PATH)}): ${searchContent.es.signs.description(loadSigns().length)}`,
     ...MTC_CATEGORIES.map(
       (k) => `- [Balotario MTC ${k.code}](${url("es", `${MTC_BASE}/balotario/${k.slug}`)}): ${loadQuestions(k.slug).length} preguntas con respuesta correcta y fundamento. ${k.vehicles.es}`,
     ),

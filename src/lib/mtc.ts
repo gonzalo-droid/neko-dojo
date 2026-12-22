@@ -97,3 +97,6 @@ export function parseChallenge(params: { get(name: string): string | null }) {
   const total = Number(m[2]);
   return correct <= total && total >= 5 && total <= 100 ? { cat, correct, total } : null;
 }
+
+export const SIGNS_PATH = `${MTC_BASE}/senales-de-transito`;
+export const practicePath = (slug: CategorySlug) => `${MTC_BASE}/simulacro/${slug}`;

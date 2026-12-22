@@ -1,0 +1,180 @@
+import type { Locale } from "@/i18n/config";
+import { MTC_EXAM, type CategorySlug } from "@/lib/mtc";
+import type { SignKind } from "@/lib/mtc-server";
+
+/**
+ * Copy for the pages that answer a specific search: practice exam per license (simulacro/[categoria])
+ * and road signs (senales-de-transito). Facts about licenses come from the official question bank
+ * and say so; the fees and steps are left to gob.pe.
+ */
+const { questions: N, minutes: M, pass: P } = MTC_EXAM;
+
+/**
+ * Licenses with their own practice page, and the bank questions shown as samples.
+ * The A-II and A-III banks repeat the A-I questions, so pages for them would be near copies.
+ */
+export const PRACTICE_PAGES = {
+  "a-i": [31, 35, 72, 100, 199],
+  "b-iib": [71, 40, 200, 203, 204],
+} as const satisfies Partial<Record<CategorySlug, readonly number[]>>;
+export type PracticeSlug = keyof typeof PRACTICE_PAGES;
+export const isPracticeSlug = (slug: string): slug is PracticeSlug => slug in PRACTICE_PAGES;
+
+/** Official procedure for class B licenses. */
+export const MOTO_SOURCE = "https://www.gob.pe/22059-obtener-licencia-de-conducir-para-motos-y-mototaxis";
+
+type Faq = { q: string; a: string };
+type Practice = { title: string; description: string; crumb: string; h1: string; lead: string; about: string; faq: Faq[] };
+
+const es = {
+  practice: {
+    start: "Empezar el simulacro",
+    train: "Practicar sin reloj",
+    insideTitle: "Qué entra en el examen",
+    inside: (total: number, images: number) =>
+      `El examen toma ${N} preguntas al azar de un balotario de ${total}. ${images} de ellas traen imagen.`,
+    topicsLabel: "Preguntas del balotario por tema",
+    samplesTitle: "Preguntas de muestra",
+    samplesLead: "Salen del balotario oficial. Responde primero y luego mira la solución.",
+    show: "Ver respuesta",
+    bank: (total: number) => `Ver las ${total} preguntas con respuestas`,
+    signs: "Repasar las señales de tránsito",
+    guide: "Cómo es el examen y qué necesitas",
+    moto: "Trámite oficial de la licencia de moto en gob.pe",
+    faqTitle: "Preguntas frecuentes",
+    pages: {
+      "a-i": {
+        title: "Simulacro de examen A-I del MTC: 40 preguntas gratis",
+        description: `Haz el simulacro del examen de reglas para el brevete A-I: ${N} preguntas del balotario oficial, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
+        crumb: "Simulacro A-I",
+        h1: "Simulacro de examen A-I para autos",
+        lead: `Practica el examen de reglas del brevete A-I como el real: ${N} preguntas, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
+        about: "La licencia A-I es para autos y camionetas de uso particular. Buena parte de su balotario son señales: qué significa cada una y qué debes hacer al verla.",
+        faq: [
+          { q: "¿Cuántas preguntas tiene el simulacro A-I?", a: `${N} preguntas al azar del balotario oficial A-I, con ${M} minutos para responderlas. Es el mismo formato del simulador oficial del MTC.` },
+          { q: "¿Con cuántas correctas apruebo?", a: `Con ${P} de ${N}. Al terminar ves tu nota y la respuesta correcta de cada pregunta.` },
+          { q: "¿Salen las mismas preguntas en cada intento?", a: "No. Cada simulacro elige preguntas al azar y las que fallas quedan guardadas en tu navegador para que las repases aparte." },
+          { q: "¿Me sirve para la licencia A-II o A-III?", a: "En parte. Esas licencias suman materias específicas, como transporte de personas o mecánica. Elige tu categoría en el simulador para practicar con su balotario." },
+        ],
+      },
+      "b-iib": {
+        title: "Simulacro de examen de moto B-IIb del MTC gratis",
+        description: `Haz el simulacro del examen de reglas para la licencia de moto B-IIb: ${N} preguntas del balotario oficial, ${M} minutos y ${P} correctas para aprobar. Sin registro.`,
+        crumb: "Simulacro de moto B-IIb",
+        h1: "Simulacro de examen de moto B-IIb",
+        lead: `Practica el examen de reglas para tu licencia de moto: ${N} preguntas del balotario B-IIb, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
+        about: "La licencia B-IIb es para motocicletas, también con sidecar. Su balotario es distinto del A-I: además de reglas de tránsito, pregunta por licencias, mecánica básica, placas y seguros.",
+        faq: [
+          { q: "¿El examen de moto es igual al de auto?", a: "El formato es el mismo, pero las preguntas salen de otro balotario. Si practicas con el A-I, casi ninguna de las preguntas que estudies será de tu licencia." },
+          { q: "¿Con cuántas correctas apruebo?", a: `Con ${P} de ${N}, en ${M} minutos como máximo.` },
+          { q: "¿Qué puedo manejar con la B-IIb?", a: "Según el balotario oficial, vehículos de las categorías L3 y L4: motocicletas y motocicletas con sidecar. Para mototaxi la licencia es la B-IIc." },
+          { q: "¿Qué edad y estudios piden?", a: "Según el balotario oficial, 18 años como mínimo y primaria completa. Confirma los requisitos y el costo en gob.pe y en tu municipalidad antes de tu trámite." },
+          { q: "¿Cuánto dura la licencia de moto?", a: "Según el balotario oficial, las licencias de clase B tienen una vigencia de 5 años." },
+        ],
+      },
+    } as Record<PracticeSlug, Practice>,
+  },
+  signs: {
+    title: "Señales de tránsito del Perú: significado y código",
+    description: (n: number) => `${n} señales de tránsito del balotario del MTC con su imagen, código y significado: reglamentarias, preventivas e informativas. Practica gratis para tu examen.`,
+    crumb: "Señales de tránsito",
+    h1: "Señales de tránsito del Perú y su significado",
+    lead: (n: number) => `Estas son ${n} señales que el MTC pregunta en el examen de reglas, con su código y el significado que da por correcto el balotario oficial.`,
+    jump: "Tipos de señales",
+    start: "Practicar para el examen A-I",
+    count: (n: number) => (n === 1 ? "1 señal" : `${n} señales`),
+    alt: (code: string, meaning: string) => `Señal ${code}: ${meaning}`,
+    kinds: {
+      R: { tab: "Reglamentarias", title: "Señales reglamentarias", body: "También se llaman reguladoras. Indican una prohibición, una restricción o una limitación en el uso de la vía. Su código empieza con R." },
+      P: { tab: "Preventivas", title: "Señales preventivas", body: "Advierten de un peligro en la vía y de qué tipo es. Por lo general tienen forma de rombo. Su código empieza con P." },
+      I: { tab: "Informativas", title: "Señales informativas", body: "Identifican las vías y guían al conductor con la información que puede necesitar. Su código empieza con I." },
+    } as Record<SignKind, { tab: string; title: string; body: string }>,
+    note: "Los significados están copiados del balotario A-I. No es la lista completa de señales del Perú: el manual del MTC tiene más.",
+    faqTitle: "Preguntas frecuentes",
+    faq: [
+      { q: "¿Cuáles son los tres tipos de señales verticales?", a: "Reglamentarias o reguladoras, preventivas e informativas. Es una de las preguntas del balotario oficial." },
+      { q: "¿Qué forma tienen las señales preventivas?", a: "Por lo general, romboidal." },
+      { q: "¿Qué forma tiene la señal de PARE?", a: "Es un octágono. Frente a ella debes parar por completo, ceder el paso a quienes tengan preferencia y luego continuar con precaución." },
+      { q: "¿Salen señales en el examen del brevete?", a: "Sí. El balotario A-I pregunta por todas las señales de esta página. Cada examen toma 40 preguntas al azar, así que la cantidad de señales cambia." },
+    ] as Faq[],
+  },
+  hub: { title: "Practica por tema", moto: "Moto (B-IIb)", car: "Auto (A-I)", signs: "Señales de tránsito" },
+};
+
+export type SearchContent = typeof es;
+
+const en: SearchContent = {
+  practice: {
+    start: "Start the practice exam",
+    train: "Practice without a clock",
+    insideTitle: "What's on the test",
+    inside: (total, images) => `The test draws ${N} random questions from a bank of ${total}. ${images} of them have a picture.`,
+    topicsLabel: "Question bank by topic",
+    samplesTitle: "Sample questions",
+    samplesLead: "Taken from the official bank, in Spanish like the real test. Answer first, then check the solution.",
+    show: "Show answer",
+    bank: (total) => `See all ${total} questions with answers`,
+    signs: "Review the road signs",
+    guide: "How the test works and what you need",
+    moto: "Official motorcycle license procedure on gob.pe",
+    faqTitle: "Frequently asked questions",
+    pages: {
+      "a-i": {
+        title: "Peru A-I license practice exam: 40 free MTC questions",
+        description: `Take a practice exam for Peru's A-I car license: ${N} questions from the official MTC bank, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
+        crumb: "A-I practice exam",
+        h1: "Practice exam for Peru's A-I car license",
+        lead: `Practice the A-I rules test like the real one: ${N} questions, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
+        about: "The A-I license is for private cars and pickups. A good part of its question bank is road signs: what each one means and what to do when you see it.",
+        faq: [
+          { q: "How many questions are on the A-I practice exam?", a: `${N} random questions from the official A-I bank, with ${M} minutes to answer them. It's the same format as the MTC's official simulator.` },
+          { q: "How many do I need to pass?", a: `${P} out of ${N}. When you finish you see your score and the right answer to every question.` },
+          { q: "Do I get the same questions every time?", a: "No. Each practice exam draws random questions, and the ones you miss are saved in your browser so you can review them on their own." },
+          { q: "Does it work for the A-II or A-III license?", a: "In part. Those licenses add specific subjects, such as passenger transport or mechanics. Pick your category in the simulator to practice with its bank." },
+        ],
+      },
+      "b-iib": {
+        title: "Peru B-IIb motorcycle license practice exam, free",
+        description: `Take a practice exam for Peru's B-IIb motorcycle license: ${N} questions from the official MTC bank, ${M} minutes and ${P} right answers to pass. No sign-up.`,
+        crumb: "B-IIb motorcycle practice exam",
+        h1: "Practice exam for Peru's B-IIb motorcycle license",
+        lead: `Practice the rules test for your motorcycle license: ${N} questions from the B-IIb bank, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
+        about: "The B-IIb license is for motorcycles, including with a sidecar. Its question bank is different from the A-I one: besides traffic rules, it asks about licenses, basic mechanics, plates and insurance.",
+        faq: [
+          { q: "Is the motorcycle test the same as the car test?", a: "The format is the same, but the questions come from another bank. If you practice with the A-I, almost none of the questions you study will be for your license." },
+          { q: "How many do I need to pass?", a: `${P} out of ${N}, in at most ${M} minutes.` },
+          { q: "What can I ride with the B-IIb?", a: "According to the official bank, vehicles in categories L3 and L4: motorcycles and motorcycles with a sidecar. For a motorcycle taxi, the license is the B-IIc." },
+          { q: "What age and schooling do they ask for?", a: "According to the official bank, at least 18 years old and completed primary school. Confirm the requirements and the fee on gob.pe and with your municipality before you apply." },
+          { q: "How long does the motorcycle license last?", a: "According to the official bank, class B licenses are valid for 5 years." },
+        ],
+      },
+    },
+  },
+  signs: {
+    title: "Peru road signs: codes and meanings",
+    description: (n) => `${n} road signs from Peru's MTC question bank with their picture, code and meaning in Spanish: regulatory, warning and informational. Practice free for your test.`,
+    crumb: "Road signs",
+    h1: "Peru's road signs and what they mean",
+    lead: (n) => `These are ${n} signs the MTC asks about in the rules test, with their code and the meaning the official bank marks as right. Meanings are in Spanish, like the real test.`,
+    jump: "Types of signs",
+    start: "Practice for the A-I test",
+    count: (n) => (n === 1 ? "1 sign" : `${n} signs`),
+    alt: (code, meaning) => `Sign ${code}: ${meaning}`,
+    kinds: {
+      R: { tab: "Regulatory", title: "Regulatory signs (reglamentarias)", body: "They show a prohibition, a restriction or a limit on how the road is used. Their code starts with R." },
+      P: { tab: "Warning", title: "Warning signs (preventivas)", body: "They warn of a danger on the road and what kind it is. Most are diamond-shaped. Their code starts with P." },
+      I: { tab: "Informational", title: "Informational signs (informativas)", body: "They identify roads and guide drivers with information they may need. Their code starts with I." },
+    },
+    note: "The meanings are copied from the A-I question bank. This isn't every road sign in Peru: the MTC's manual has more.",
+    faqTitle: "Frequently asked questions",
+    faq: [
+      { q: "What are the three types of vertical signs?", a: "Regulatory, warning and informational. It's one of the questions in the official bank." },
+      { q: "What shape are warning signs?", a: "Diamond-shaped, in general." },
+      { q: "What shape is the PARE (stop) sign?", a: "An octagon. You must come to a full stop, give way to whoever has priority and then continue with care." },
+      { q: "Are there signs on the driving test?", a: "Yes. The A-I bank asks about every sign on this page. Each test draws 40 random questions, so the number of signs changes." },
+    ],
+  },
+  hub: { title: "Practice by topic", moto: "Motorcycle (B-IIb)", car: "Car (A-I)", signs: "Road signs" },
+};
+
+export const searchContent: Record<Locale, SearchContent> = { es, en };
