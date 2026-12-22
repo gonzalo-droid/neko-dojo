@@ -18,7 +18,7 @@ const contactEs = { list: [`Correo electrónico: ${CONTACT_EMAIL}`, "Responsable
 const contactEn = { list: [`Email: ${CONTACT_EMAIL}`, "Controller: Nekodojo", "App: Rendi (Android and iOS)"] };
 
 const privacyEs: LegalDoc = {
-  intro: ["Rendi muestra en tu teléfono las estadísticas de tu cuenta de AdMob. No tenemos servidores propios: la app habla directo con Google."],
+  intro: ["Rendi muestra en tu teléfono las estadísticas de tu cuenta de AdMob. Tus reportes no pasan por servidores nuestros: van directo de Google a tu teléfono."],
   sections: [
     {
       heading: "1. Tus datos de AdMob",
@@ -135,7 +135,7 @@ const privacyEs: LegalDoc = {
 };
 
 const privacyEn: LegalDoc = {
-  intro: ["Rendi shows your AdMob statistics on your phone. We have no servers of our own: the app talks directly to Google."],
+  intro: ["Rendi shows your AdMob statistics on your phone. Your reports don't go through any server of ours: they go straight from Google to your phone."],
   sections: [
     {
       heading: "1. Your AdMob data",
