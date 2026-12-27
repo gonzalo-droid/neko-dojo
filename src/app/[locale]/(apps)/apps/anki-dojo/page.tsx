@@ -26,7 +26,7 @@ export default async function AnkiDojoPage({ params }: LocaleParams) {
   const c = ankiContent[locale];
 
   return (
-    <AppChrome app={app} locale={locale} nav={c.nav}>
+    <AppChrome app={app} locale={locale} screen="bg-canvas" nav={c.nav}>
       <section className="mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 pt-14 sm:px-6 md:grid-cols-2 md:pt-24">
         <div>
           <StatusBadge status={app.status} label={t.status[app.status]} className="text-ink" />

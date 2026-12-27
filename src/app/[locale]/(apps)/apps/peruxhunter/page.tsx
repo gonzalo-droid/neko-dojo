@@ -9,6 +9,7 @@ import { mobileApplication } from "@/lib/structured-data";
 import JsonLd from "@/components/shared/JsonLd";
 import { classes, HOTLINE, peruxhunterContent, SHOT, SOURCE_URL } from "@/apps/peruxhunter/content";
 import AppChrome from "@/components/app/AppChrome";
+import AppMorph from "@/components/shared/AppMorph";
 import StoreButtons from "@/components/app/StoreButtons";
 import FaqList from "@/components/shared/FaqList";
 import StatusBadge from "@/components/shared/StatusBadge";
@@ -92,7 +93,7 @@ export default async function PeruXHunterPage({ params }: LocaleParams) {
   const appLd = mobileApplication(app, locale);
 
   return (
-    <AppChrome app={app} locale={locale} nav={c.nav}>
+    <AppChrome app={app} locale={locale} screen="bg-[var(--ph-header)]" nav={c.nav}>
       {appLd && <JsonLd data={appLd} />}
 
       {/* Hero, on the app's dark header */}
@@ -117,7 +118,9 @@ export default async function PeruXHunterPage({ params }: LocaleParams) {
             <p className="mt-8 max-w-xl border-l-4 border-[var(--ph-reward)] pl-4 text-sm leading-relaxed text-[var(--ph-on-header-muted)]">{c.disclaimer}</p>
           </div>
           <figure className="mx-auto w-full max-w-[17rem] md:max-w-[19rem]">
-            <Phone src={c.heroShot.src} alt={c.heroShot.alt} sizes="(min-width: 768px) 19rem, 17rem" priority />
+            <AppMorph slug={app.slug} part="phone">
+              <Phone src={c.heroShot.src} alt={c.heroShot.alt} sizes="(min-width: 768px) 19rem, 17rem" priority />
+            </AppMorph>
             <figcaption className="mt-4 text-center text-xs leading-relaxed text-[var(--ph-on-header-muted)]">{c.shotNote}</figcaption>
           </figure>
         </div>

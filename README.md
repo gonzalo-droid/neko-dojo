@@ -76,6 +76,8 @@ src/
 
 Cada página vive dentro de un contenedor de tema (`.theme-studio`, `.theme-animequote`, `.theme-mtcquiz`, …). Ese contenedor define sus colores y fuentes como variables (`--app-*`), y las utilidades (`bg-canvas`, `text-ink`, `font-display`…) las leen. El estudio no impone nada a las apps: cada una tiene su bloque en `globals.css`, sus fuentes en su propio `layout.tsx` y su composición en `src/apps/<slug>/`. Para añadir una app nueva, copia la carpeta de una existente y añade su bloque de tema.
 
+Al abrir una app desde el inicio, su tarjeta crece hasta convertirse en la landing, y al volver hace el camino inverso. Para que una app nueva lo tenga, pasa a `AppChrome` la propiedad `screen` con la clase de fondo de su primera sección y envuelve el teléfono del hero en `<AppMorph slug={app.slug} part="phone">` (`src/components/shared/AppMorph.tsx`). El movimiento está en `globals.css`, bajo "Opening an app".
+
 ## Dónde reemplazar el contenido provisional
 
 | Qué | Dónde |

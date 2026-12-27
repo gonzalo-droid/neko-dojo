@@ -8,6 +8,7 @@ import { apps } from "@/content/apps";
 import { tagline } from "@/content/site";
 import FeaturedAppCard from "@/components/studio/FeaturedAppCard";
 import AppIcon from "@/components/shared/AppIcon";
+import AppMorph from "@/components/shared/AppMorph";
 import StatusBadge from "@/components/shared/StatusBadge";
 import BlockLoop from "@/components/studio/BlockLoop";
 
@@ -63,8 +64,8 @@ export default async function Home({ params }: LocaleParams) {
           <h2 id="available-title" className="font-display text-3xl font-bold tracking-tight md:text-4xl">{t.home.available}</h2>
           {/* An odd last card takes the full row, so the grid has no hole. */}
           <ul className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {available.map((app, i) => (
-              <li key={app.slug} className="rise lg:last:odd:col-span-2" style={{ animationDelay: `${200 + i * 90}ms` }}>
+            {available.map((app) => (
+              <li key={app.slug} id={app.slug} className="scroll-mt-32 md:scroll-mt-24 lg:last:odd:col-span-2">
                 <FeaturedAppCard app={app} locale={locale} t={t} />
               </li>
             ))}
@@ -76,23 +77,27 @@ export default async function Home({ params }: LocaleParams) {
           </div>
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {upcoming.map((app) => (
-              <li key={app.slug}>
-                <Link
-                  href={`${localizePath(locale, `/apps/${app.slug}`)}${app.status === "testing" ? "" : "#lista"}`}
-                  className="group flex items-center gap-4 rounded-2xl border border-line bg-surface/60 p-4 transition-colors hover:border-accent sm:p-5"
-                >
-                  <AppIcon app={app} size={48} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-ink">{app.name}</span>
-                    <span className="block text-sm text-muted sm:truncate">{app.tagline[locale]}</span>
-                    <StatusBadge status={app.status} label={t.status[app.status]} className="mt-1.5 text-muted" />
-                  </span>
-                  {/* Phones: the whole card is the link, so the button gives its room to the tagline. */}
-                  <span className="shrink-0 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-accent transition-colors group-hover:border-accent max-sm:hidden">
-                    {/* Apps in testing have no waitlist yet, so the button does not promise a notice. */}
-                    {app.status === "testing" ? t.home.viewApp : t.home.notify}
-                  </span>
-                </Link>
+              <li key={app.slug} id={app.slug} className="scroll-mt-32 md:scroll-mt-24">
+                <AppMorph slug={app.slug} part="card">
+                  <Link
+                    href={`${localizePath(locale, `/apps/${app.slug}`)}${app.status === "testing" ? "" : "#lista"}`}
+                    className="group flex items-center gap-4 rounded-2xl border border-line bg-[color-mix(in_srgb,var(--app-surface)_60%,var(--app-band))] p-4 transition-colors hover:border-accent sm:p-5"
+                  >
+                    <AppMorph slug={app.slug} part="icon">
+                      <AppIcon app={app} size={48} />
+                    </AppMorph>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-ink">{app.name}</span>
+                      <span className="block text-sm text-muted sm:truncate">{app.tagline[locale]}</span>
+                      <StatusBadge status={app.status} label={t.status[app.status]} className="mt-1.5 text-muted" />
+                    </span>
+                    {/* Phones: the whole card is the link, so the button gives its room to the tagline. */}
+                    <span className="shrink-0 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-accent transition-colors group-hover:border-accent max-sm:hidden">
+                      {/* Apps in testing have no waitlist yet, so the button does not promise a notice. */}
+                      {app.status === "testing" ? t.home.viewApp : t.home.notify}
+                    </span>
+                  </Link>
+                </AppMorph>
               </li>
             ))}
           </ul>

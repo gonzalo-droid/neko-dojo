@@ -325,6 +325,100 @@ body {
 }
 .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
+/*
+ * Studio: a published app's phone rises into its card as the card scrolls in.
+ * Tied to the scroll, not to the clock, and off the main thread. Browsers without
+ * scroll-driven animations show the phone already in place.
+ */
+.phone-well {
+  display: flow-root;
+  clip-path: inset(-4rem -4rem 0); /* cuts at the card's edge only, so the shadow stays on the sides */
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-well { view-timeline: --phone; }
+    .phone-well > * {
+      animation: phone-rise linear both;
+      animation-timeline: --phone;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes phone-rise {
+  from { transform: translateY(60%) rotate(5deg); }
+}
+
+/*
+ * ── Opening an app ─────────────────────────────────
+ * The card in the studio grows into the app's landing, and back (names: AppMorph).
+ * Opening: the card's text goes, its colour fills the screen, then clears to show the landing.
+ * Closing: the colour covers the landing, then shrinks into the card.
+ * The page below only changes while the colour covers it.
+ */
+::view-transition { pointer-events: none; } /* clicks go through while it plays */
+/*
+ * The landing's colour layer (AppScreen) is painted only while a transition plays: at rest it
+ * would show when an iPhone bounces past the end of the page. :where() keeps the rule valid,
+ * and the layer unpainted, in browsers that do not know the selector.
+ */
+html:not(:where(:active-view-transition)) .app-plane { background: none; }
+::view-transition-group(.app-screen),
+::view-transition-group(.app-card),
+::view-transition-group(.app-phone),
+::view-transition-group(.app-icon) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+/* Same phone and icon on both sides: swap them early, before a double image can be seen. */
+::view-transition-old(.app-phone),
+::view-transition-new(.app-phone),
+::view-transition-old(.app-icon),
+::view-transition-new(.app-icon) { animation-duration: 130ms; }
+/* The plain colour stretches and stays solid; the card's content grows with it and fades on top. */
+::view-transition-image-pair(.app-screen),
+::view-transition-image-pair(.app-card) { overflow: clip; border-radius: 1.5rem; }
+::view-transition-new(.app-screen),
+::view-transition-old(.app-card) { height: 100%; animation: none; }
+::view-transition-old(.app-screen),
+::view-transition-new(.app-card) { height: 100%; object-fit: cover; object-position: 0 0; z-index: 1; }
+@keyframes app-out { to { opacity: 0; } }
+@keyframes app-in { from { opacity: 0; } }
+@keyframes app-square { to { border-radius: 0; } }
+
+/* Opening */
+html:not(:has(.theme-studio))::view-transition-old(root) { animation: app-out 1ms 230ms both; }
+html:not(:has(.theme-studio))::view-transition-new(root) { animation: app-in 1ms 230ms both; }
+html:not(:has(.theme-studio))::view-transition-group(.app-phone) { animation-timing-function: cubic-bezier(0.3, 1.2, 0.5, 1); } /* lands with a small bounce */
+::view-transition-image-pair(.app-screen) { animation: app-square 400ms both, app-out 170ms 230ms both; }
+::view-transition-old(.app-screen) { animation: app-out 130ms both; }
+
+/* Closing */
+html:has(.theme-studio)::view-transition-old(root) { animation: app-out 1ms 90ms both; }
+html:has(.theme-studio)::view-transition-new(root) { animation: app-in 1ms 90ms both; }
+html:has(.theme-studio)::view-transition-group(.app-card),
+html:has(.theme-studio)::view-transition-group(.app-phone),
+html:has(.theme-studio)::view-transition-group(.app-icon) { animation-delay: 60ms; }
+html:has(.theme-studio)::view-transition-group(.app-phone) { animation-duration: 340ms; } /* inside the card before it closes */
+::view-transition-image-pair(.app-card) { animation: app-in 90ms both; }
+::view-transition-old(.app-card) { animation: app-out 120ms 280ms both; }
+::view-transition-new(.app-card) { animation: app-in 150ms 130ms both; }
+
+/* Light/dark: the new theme opens in a circle from the button (ThemeToggle). After the rules above, to win over them. */
+@keyframes theme-wipe {
+  from { clip-path: circle(0 at var(--wipe-at)); }
+  to { clip-path: circle(var(--wipe-radius) at var(--wipe-at)); }
+}
+html[data-wipe]::view-transition-old(root) { animation: none; }
+html[data-wipe]::view-transition-new(root) { animation: theme-wipe 500ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+/* No motion for whoever asks for less, nor where the browser cannot tell the pieces apart (before Chrome 125 and Safari 18.2). */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@supports not (view-transition-class: none) {
+  ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
 /* Studio: tatami grid, very faint */
 .tatami {
   background-image:

@@ -7,6 +7,7 @@ import { downloadCopy, getApp, readyFaq } from "@/content/apps";
 import { mobileApplication } from "@/lib/structured-data";
 import { cozyContent } from "@/apps/cozygiftdrop/content";
 import AppChrome from "@/components/app/AppChrome";
+import AppMorph from "@/components/shared/AppMorph";
 import StoreButtons from "@/components/app/StoreButtons";
 import JsonLd from "@/components/shared/JsonLd";
 import FaqList from "@/components/shared/FaqList";
@@ -41,7 +42,7 @@ export default async function CozyGiftDropPage({ params }: LocaleParams) {
   const download = downloadCopy(app, locale);
   const appLd = mobileApplication(app, locale);
   return (
-    <AppChrome app={app} locale={locale} nav={c.nav}>
+    <AppChrome app={app} locale={locale} screen="bg-canvas" nav={c.nav}>
       {appLd && <JsonLd data={appLd} />}
       <section className="bg-gradient-to-b from-canvas to-[var(--cg-dusk)]">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:grid-cols-[1.3fr_1fr] md:pb-20 md:pt-16">
@@ -51,7 +52,9 @@ export default async function CozyGiftDropPage({ params }: LocaleParams) {
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/90">{app.summary[locale]}</p>
             <div className="mt-8"><StoreButtons stores={app.stores} t={t.common} /></div>
           </div>
-          <Phone src={`${IMG}/play-${locale}.webp`} alt={c.playAlt} priority />
+          <AppMorph slug={app.slug} part="phone">
+            <Phone src={`${IMG}/play-${locale}.webp`} alt={c.playAlt} priority />
+          </AppMorph>
         </div>
       </section>
 
