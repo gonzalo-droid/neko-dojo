@@ -41,6 +41,8 @@ export default async function Studio({ params }: LocaleParams) {
       ],
     };
   });
+  // Available apps first; within each group, the order of apps.ts.
+  rows.sort((a, b) => Number(b.available) - Number(a.available));
   return (
     <>
       <section className="tatami border-b border-line">
