@@ -38,11 +38,11 @@ export const outfitPreview = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-export const soraPreview = localFont({
-  src: "./files/sora-basic-700-normal.woff2",
+export const gabaritoPreview = localFont({
+  src: "./files/gabarito-basic-700-normal.woff2",
   weight: "700",
   style: "normal",
-  variable: "--font-sora",
+  variable: "--font-gabarito",
   display: "swap",
   preload: false,
   fallback: ["system-ui", "sans-serif"],

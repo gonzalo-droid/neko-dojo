@@ -84,7 +84,7 @@ Al abrir una app desde el inicio, su tarjeta crece hasta convertirse en la landi
 | --- | --- |
 | Estado, enlaces de tienda, resumen, FAQ de soporte, pasos de borrado de datos | `src/content/apps.ts` |
 | Icono de una app (ahora es una letra) | `icon` en `src/content/apps.ts` → `{ src: "/apps/<slug>/icon.png" }` |
-| Textos de la landing de Anki Dojo y Goals (MTCQuiz ya tiene los reales) | `src/apps/<slug>/content.ts` |
+| Textos de la landing de Anki Dojo (MTCQuiz y Goals ya tienen los reales) | `src/apps/<slug>/content.ts` |
 | Mockups conceptuales | En la página de cada app; cámbialos por capturas reales en `public/apps/<slug>/` |
 | Documentos legales | `src/content/legal/` — al tener el texto real, pasa la app a `legal: { mode: "live", … }` |
 | Novedades del inicio | `news` en `src/content/apps.ts` |

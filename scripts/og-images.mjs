@@ -48,7 +48,7 @@ const looks = {
   apruebasucamec: { font: "poppins-latin-700-normal.woff2", shots: ["home.webp", "exam.webp"] },
   peruxhunter: { font: "archivo-latin-wght-wdth-normal.woff2", shots: ["filters.webp", "regime.webp"] },
   "anki-dojo": { font: "zen-kaku-gothic-new-latin-700-normal.woff2" },
-  goals: { font: "sora-latin-700-normal.woff2" },
+  goals: { font: "gabarito-latin-wght-normal.woff2", panel: "#FFC93C", shots: ["home-es.webp", "answer-es.webp"] },
   cozygiftdrop: { font: "nunito-800-normal.ttf", panel: "#443666", shots: ["play-es.webp", "combo-es.webp"] },
   subtrack: { font: "inter-latin-wght-normal.woff2" },
   bestid: { font: "nunito-800-normal.ttf", panel: "#2F7D68" },

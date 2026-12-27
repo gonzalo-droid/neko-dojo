@@ -355,16 +355,21 @@ export const apps: AppEntry[] = [
   {
     slug: "goals",
     name: "Goals",
-    status: "pending",
-    provisional: true,
-    icon: { glyph: "G" },
-    preview: { canvas: "#16161A", ink: "#F5F5F2", muted: "#A3A39C", accent: "#FF6B3D", fontVar: "--font-sora" },
-    tagline: { es: "Grandes metas. Pequeños pasos.", en: "Big goals. Small steps." },
+    // Not published yet: both store links stay null until the listings are live.
+    status: "in-development",
+    provisional: false,
+    icon: { src: "/apps/goals/logo.png" },
+    preview: { canvas: "#FFF8E7", ink: "#221046", muted: "#5E5180", accent: "#B23510", fontVar: "--font-gabarito" },
+    tagline: { es: "Tu meta crece contigo", en: "Your goal grows with you" },
     summary: {
-      es: "Registra tus metas y sigue tu progreso paso a paso.",
-      en: "Set your goals and track your progress step by step.",
+      es: "Metas y hábitos con dinosaurios que cambian con tu avance real.",
+      en: "Goals and habits with dinosaurs that change with your real progress.",
     },
-    stores: [],
+    stores: [
+      { store: "google-play", url: null },
+      { store: "app-store", url: null },
+    ],
+    screenshot: { src: "/apps/goals/home-es.webp", width: 780, height: 1696, alt: { es: "Pantalla de inicio de Goals: un braquiosaurio y el avance de una meta de ahorro", en: "Goals home screen (in Spanish): a brachiosaurus and the progress of a savings goal" } },
     // Checked against the app's code (Goals 0.1.0); the app opens both pages.
     legal: { mode: "live", privacy: "2026-12-27", terms: "2026-12-27" },
     support: {

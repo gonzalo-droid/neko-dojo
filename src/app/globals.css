@@ -240,20 +240,54 @@ body:has(.theme-anki-dojo) { background-color: #f5efe4; }
 
 /* ── Goals ───────────────────────────────────────── */
 .theme-goals {
-  --app-danger: #ff8a80;
-  color-scheme: dark;
-  --app-canvas: #16161a;
-  --app-surface: #222228;
-  --app-ink: #f5f5f2;
-  --app-muted: #a3a39c;
-  --app-accent: #ff6b3d;
-  --app-on-accent: #16161a;
-  --app-accent2: #7dd3a8;
-  --app-line: #34343c;
-  --app-display: var(--font-sora), system-ui, sans-serif;
-  --app-body: var(--font-inter), system-ui, sans-serif;
+  --app-danger: #b4232f;
+  color-scheme: light;
+  --app-canvas: #fff8e7;
+  --app-surface: #ffffff;
+  --app-band: #ffefc7;
+  --app-ink: #221046;
+  --app-muted: #5e5180;
+  --app-accent: #b23510;
+  --app-on-accent: #ffffff;
+  --app-accent2: #ff6b3d;
+  --app-line: #ebd9ac;
+  --app-ok: #0f7052;
+  --app-warn: #8a5200;
+  --gl-sky: #ffc93c;
+  --gl-night: #33206b;
+  --app-display: var(--font-gabarito), system-ui, sans-serif;
+  --app-body: var(--font-gabarito), system-ui, sans-serif;
 }
-body:has(.theme-goals) { background-color: #16161a; }
+body:has(.theme-goals) { background-color: #fff8e7; }
+/* .gl-dark: the ground and the night of the app's scenes. */
+.theme-goals .gl-dark {
+  color-scheme: dark;
+  --app-canvas: #221046;
+  --app-surface: #33206b;
+  --app-ink: #f6f2ff;
+  --app-muted: #c3b5ea;
+  --app-accent: #ffc93c;
+  --app-on-accent: #221046;
+  --app-line: #3b2870;
+}
+/* The app's main button: a pill with a lower edge that sinks when pressed. */
+.gl-button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.5rem 1.75rem;
+  background: #ff6b3d;
+  box-shadow: 0 4px 0 #c2431a;
+  color: #221046;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+.gl-button:hover { background: #ff7d54; }
+.gl-button:active { transform: translateY(4px); box-shadow: 0 0 0 #c2431a; }
+@media (prefers-reduced-motion: reduce) { .gl-button { transition: none; } }
 
 /* ── Cozy Gift Drop (palette from the game: snowy twilight, cream, gold, pink, plum outline) ── */
 .theme-cozygiftdrop {
