@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<!-- Imagen del texto, centrada y con letra que se lee en el celular. __REPO__ lo reemplaza render.sh. -->
+<style>
+@font-face{font-family:IN;font-weight:100 900;src:url(file://__REPO__/src/lib/fonts/files/inter-latin-wght-normal.woff2)}
+@font-face{font-family:PM;font-weight:600;src:url(file://__REPO__/src/lib/fonts/files/ibm-plex-mono-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:IN;font-size:23px;color:#131217;background:linear-gradient(135deg,#fdeee8,#eeeaff 55%,#e4eeff);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:34px 44px;overflow:hidden}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px #3d2a9420;padding:8px 26px}
+.r{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:2px solid #eeede9}
+.r:last-child{border:0}
+.r span{color:#4a4852;text-align:right}
+.m{font-family:PM;font-weight:600;white-space:nowrap}
+.note{text-align:center;font-weight:700}
+</style>
+<div class="card">
+  <div class="r"><p class="m">paso-o-comando</p><span>qué devuelve</span></div>
+  <div class="r"><p class="m">otro-comando</p><span>qué devuelve</span></div>
+  <div class="r"><p class="m">un-tercero</p><span>qué devuelve</span></div>
+</div>
+<p class="note">Dato que resume la imagen</p>
