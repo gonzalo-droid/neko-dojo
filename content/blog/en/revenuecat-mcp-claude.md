@@ -112,7 +112,9 @@ Rendi is the app we're working on now, for checking on your phone what your apps
 
 Here I started from the other end. Claude used the plugin's `integrate-revenuecat` skill to build the integration, and the app already knows what to do without a key: it says purchases aren't available yet and keeps working. I also changed one decision. In AnimeQuote we designed the paywall ourselves; in Rendi **RevenueCat draws it**, so I can change prices and copy without publishing another version.
 
-I still have to create the catalog. Since the plugin is installed for my user, the same connection works for both projects.
+The test catalog is ready: a monthly, a yearly and a lifetime plan, and in debug builds **you can already buy without paying**. I still have to create the real products in both stores. Since the plugin is installed for my user, the same connection works for both projects.
+
+Here I found a difference with AnimeQuote. On iPhone, the Kotlin Multiplatform SDK [turns off the check](https://github.com/RevenueCat/purchases-kmp/blob/4.6.0/kn-core/build.gradle.kts) that closes the app when it carries the `test_` key. *If that key slips into the published version, anyone could turn on Premium without paying.* That's why, in Rendi, archiving the app for iPhone fails if it finds the key.
 
 ## What to watch out for
 

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<!-- Portada. __REPO__ lo reemplaza render.sh. -->
+<style>
+@font-face{font-family:FD;font-weight:700;src:url(file://__REPO__/src/lib/fonts/files/funnel-display-latin-700-normal.woff2)}
+@font-face{font-family:IN;font-weight:100 900;src:url(file://__REPO__/src/lib/fonts/files/inter-latin-wght-normal.woff2)}
+@font-face{font-family:PM;font-weight:600;src:url(file://__REPO__/src/lib/fonts/files/ibm-plex-mono-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:IN;color:#131217;background:linear-gradient(135deg,#fdeee8,#eeeaff 55%,#e4eeff);position:relative;overflow:hidden}
+h1{font:700 60px/1.05 FD;letter-spacing:-1px;text-align:center;padding-top:56px}
+.sub{font-size:25px;color:#4a4852;text-align:center;margin-top:12px}
+.cat{position:absolute;left:30px;top:28px;width:28px;color:#3d2a94}
+.row{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:92px}
+.card{background:#fff;border-radius:22px;box-shadow:0 12px 30px #3d2a9420;padding:26px 24px;text-align:center;width:220px}
+.card b{font:700 30px FD;display:block}
+.card span{font-size:18px;color:#4a4852;display:block;margin-top:6px}
+.card .m{font-family:PM;font-weight:600;font-size:16px}
+.hot{border:3px solid #3d2a94}
+.ar{font-size:34px;color:#3d2a94}
+.ft{position:absolute;bottom:22px;width:100%;text-align:center;font-weight:700;font-size:17px}
+</style>
+<svg class="cat" viewBox="0 0 32 32"><path d="M5 27V6l7 6h8l7-6v21z" fill="currentColor"/><path d="M11 18h3v2h-3zM18 18h3v2h-3z" fill="#fff"/></svg>
+<h1>Título corto</h1>
+<p class="sub">Subtítulo del post</p>
+<div class="row">
+  <div class="card"><b>Pieza A</b><span>qué hace</span></div>
+  <div class="ar">→</div>
+  <div class="card hot"><b>Pieza B</b><span class="m">nombre-tecnico</span></div>
+  <div class="ar">→</div>
+  <div class="card"><b>Pieza C</b><span>qué hace</span></div>
+</div>
+<!-- Logo de una app: <img src="file://__REPO__/public/apps/<slug>/logo.png"> -->
+<p class="ft">@gonzalo-droid</p>
