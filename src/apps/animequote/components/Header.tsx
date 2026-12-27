@@ -43,7 +43,6 @@ export default function Header({ c, locale, studioLabel, allAppsLabel, mainNavLa
             locale={locale}
             label={lang.short}
             hint={lang.hint}
-            className="inline-flex h-9 items-center rounded-lg px-2 text-xs font-semibold text-muted transition-colors hover:bg-accent/10 hover:text-accent"
           />
           <ThemeToggle toLight={c.themeToLight} toDark={c.themeToDark} />
           <motion.a

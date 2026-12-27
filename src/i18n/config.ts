@@ -2,8 +2,11 @@ export const locales = ["es", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "es";
 
-/** Cookie that remembers the language the visitor picked. */
-export const LOCALE_COOKIE = "locale";
+/**
+ * Cookie that remembers the language the visitor picked in the switch.
+ * Not "locale": that old cookie was also saved by just opening an /en link.
+ */
+export const LOCALE_COOKIE = "locale-choice";
 
 export function isLocale(value: string | undefined): value is Locale {
   return !!value && (locales as readonly string[]).includes(value);
