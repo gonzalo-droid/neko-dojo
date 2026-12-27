@@ -34,7 +34,7 @@ export type AppEntry = {
   stores: StoreLink[];
   /** A free tool of the app that runs on this site (internal path), linked from the home cards and the footer. */
   webTool?: { path: string; label: L };
-  /** Real average rating shown in the stores. Leave it out if there is none. */
+  /** Real average rating shown in the stores. Leave it out until an app has about 10 votes. */
   rating?: number;
   /**
    * Real screenshot for the studio cards (public path). framed: the image already has its own
@@ -81,7 +81,6 @@ export const apps: AppEntry[] = [
       { store: "google-play", url: "https://play.google.com/store/apps/details?id=com.gondroid.quoteanime" },
       { store: "app-store", url: "https://apps.apple.com/pe/app/anime-quote-frases-de-anime/id6762100338?l=en-GB" },
     ],
-    rating: 4.5,
     screenshot: {
       src: "/apps/animequote/home_app.webp",
       width: 900,

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { localizePath, type Locale } from "@/i18n/config";
 import { liveStores, type AppEntry } from "@/content/apps";
 import type { Dictionary } from "@/i18n/dictionaries";
+import StoreButtons from "@/components/app/StoreButtons";
 import AppIcon from "@/components/shared/AppIcon";
 import StatusBadge from "@/components/shared/StatusBadge";
-import StoreIcon, { storeNames } from "@/components/shared/StoreIcon";
+import { storeNames } from "@/components/shared/StoreIcon";
 
 /** Relative luminance of a #rrggbb color (WCAG). */
 function luminance(hex: string) {
@@ -43,7 +44,8 @@ export default function FeaturedAppCard({ app, locale, t }: { app: AppEntry; loc
           </span>
         </div>
         <h3 className="mt-8 text-2xl font-bold leading-tight tracking-tight md:text-3xl" style={{ fontFamily: `var(${p.fontVar})` }}>
-          <Link href={href} className="hover:underline hover:decoration-2 hover:underline-offset-4">
+          {/* Covers the whole card; the store and web tool links sit above it. */}
+          <Link href={href} className="after:absolute after:inset-0 after:z-1 hover:underline hover:decoration-2 hover:underline-offset-4">
             {app.name}
           </Link>
         </h3>
@@ -58,33 +60,25 @@ export default function FeaturedAppCard({ app, locale, t }: { app: AppEntry; loc
 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
           {stores.length > 0 ? (
-            stores.map((s, i) => (
-              <a
-                key={s.store}
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-opacity hover:opacity-90"
-                style={i === 0 ? { background: p.ink, color: p.canvas } : { boxShadow: `inset 0 0 0 1.5px ${p.ink}`, color: p.ink }}
-              >
-                <StoreIcon store={s.store} size={18} />
-                {s.store === "app-store" ? t.common.downloadOn : t.common.getOn} {storeNames[s.store]}
-              </a>
-            ))
+            // The buttons read the page's ink and canvas; here they take the app's own.
+            <div className="relative z-2" style={{ "--app-ink": p.ink, "--app-canvas": p.canvas } as React.CSSProperties}>
+              <StoreButtons stores={stores} t={t.common} size="sm" />
+            </div>
           ) : (
             <p className="text-sm" style={{ color: p.muted }}>{t.common.storesPending}</p>
           )}
-          <Link
-            href={href}
+          {/* Only a visual cue: the title's link already covers the card. */}
+          <span
+            aria-hidden="true"
             className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-2 underline-offset-4"
             style={{ color: p.accent }}
           >
             {t.common.openApp}
-          </Link>
+          </span>
           {app.webTool && (
             <Link
               href={localizePath(locale, app.webTool.path)}
-              className="inline-flex min-h-11 items-center text-sm font-semibold underline decoration-2 underline-offset-4"
+              className="relative z-2 inline-flex min-h-11 items-center text-sm font-semibold underline decoration-2 underline-offset-4"
               style={{ color: p.accent }}
             >
               {app.webTool.label[locale]}
