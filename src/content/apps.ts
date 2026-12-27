@@ -365,15 +365,42 @@ export const apps: AppEntry[] = [
       en: "Set your goals and track your progress step by step.",
     },
     stores: [],
-    legal: { mode: "draft" },
+    // Checked against the app's code (Goals 0.1.0); the app opens both pages.
+    legal: { mode: "live", privacy: "2026-12-27", terms: "2026-12-27" },
     support: {
       faq: {
-        es: [{ q: "¿Goals ya está disponible?", a: "Todavía no. Únete a la lista de espera para enterarte cuando salga." }],
-        en: [{ q: "Is Goals available yet?", a: "Not yet. Join the waitlist to hear when it's out." }],
+        es: [
+          { q: "¿Goals ya está disponible?", a: "Todavía no. Únete a la lista de espera para enterarte cuando salga." },
+          { q: "¿Dónde están mis datos?", a: "Solo en tu teléfono. No hay cuenta. Para guardar una copia, usa Ajustes → Exportar mis datos." },
+          { q: "Cambié de teléfono. ¿Puedo recuperar mis metas?", a: "En iPhone, si tu copia de iCloud incluía la app, al restaurarla recuperas tus datos. En Android todavía no: la app no se incluye en la copia de Google y el archivo exportado aún no se puede importar." },
+          { q: "¿Cómo restauro mi compra de Pro?", a: "En Ajustes → Suscripción → Restaurar compras, con la misma cuenta de App Store o Google Play con la que compraste." },
+          { q: "¿Cómo cancelo Pro?", a: "En las suscripciones de App Store o Google Play, o desde Ajustes → Suscripción → Gestionar suscripción. Tus datos se conservan al cancelar." },
+          { q: "No me llegan los recordatorios", a: "Revisa que estén activados en Ajustes → Recordatorios y que Goals tenga permiso para enviar notificaciones. En Android, el ahorro de batería puede retrasarlos unos minutos." },
+          { q: "Me salté algunos días. ¿Perdí mi progreso?", a: "No. Saltarte un día nunca quita XP ni historial. Además, puedes registrar hasta 7 días atrás." },
+        ],
+        en: [
+          { q: "Is Goals available yet?", a: "Not yet. Join the waitlist to hear when it's out." },
+          { q: "Where is my data?", a: "Only on your phone. There is no account. To keep a copy, use Settings → Export my data." },
+          { q: "I changed phones. Can I get my goals back?", a: "On iPhone, if your iCloud backup included the app, restoring it brings your data back. On Android, not yet: the app isn't included in Google's backup and the exported file can't be imported." },
+          { q: "How do I restore my Pro purchase?", a: "In Settings → Subscription → Restore purchases, with the same App Store or Google Play account you bought it with." },
+          { q: "How do I cancel Pro?", a: "In your App Store or Google Play subscriptions, or from Settings → Subscription → Manage subscription. Your data is kept when you cancel." },
+          { q: "I'm not getting reminders", a: "Check that they are on in Settings → Reminders and that Goals is allowed to send notifications. On Android, battery saving can delay them a few minutes." },
+          { q: "I missed a few days. Did I lose my progress?", a: "No. Missing a day never takes away XP or history. You can also log up to 7 days back." },
+        ],
       },
       dataDeletion: {
-        es: ["[Pendiente: se definirá antes del lanzamiento.]"],
-        en: ["[Pending: to be defined before launch.]"],
+        es: [
+          "Tus metas, registros y notas están solo en tu teléfono: Nekodojo no guarda ninguno.",
+          "Para borrarlo todo, abre Ajustes → Borrar todos los datos locales y confirma.",
+          "Al desinstalar la app también se borran sus datos del teléfono. Los archivos que exportaste quedan donde los guardaste.",
+          "Si compraste Goals Pro y quieres eliminar los datos de compra que guarda RevenueCat, escríbenos.",
+        ],
+        en: [
+          "Your goals, logs and notes are only on your phone: Nekodojo keeps none of them.",
+          "To delete everything, open Settings → Delete all local data and confirm.",
+          "Uninstalling the app also deletes its data from the phone. Files you exported stay wherever you saved them.",
+          "If you bought Goals Pro and want the purchase data held by RevenueCat deleted, write to us.",
+        ],
       },
     },
   },
