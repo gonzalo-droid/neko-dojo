@@ -29,6 +29,8 @@ export default function BankFilter({ topics, total, listId, labels }: Props) {
       el.hidden = !ok;
       if (ok) n++;
     });
+    // The app invitation between questions would look like a match.
+    document.querySelector<HTMLElement>(`#${listId} > :not([data-topic])`)?.toggleAttribute("hidden", !!q || !!nextTopic);
     setShown(n);
     // GA4's standard search event, once the visitor stops typing: shows what people look for.
     const term = nextQuery.trim();

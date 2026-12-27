@@ -139,6 +139,8 @@ const es = {
     body: "Con MTCQuiz practicas sin internet, guardas tu historial y tu racha, repasas tus errores y descargas el balotario. Gratis.",
     bullets: ["Funciona sin internet", "Historial y estadísticas", "Racha de estudio diaria"],
     link: "Conoce la app",
+    strip: "Estudia sin internet con MTCQuiz",
+    stripNote: "Gratis, con repaso de tus errores.",
   },
   oldBank: {
     title: "Practica también con el A1 (A-I)",
@@ -320,6 +322,8 @@ const en: SimulatorContent = {
     body: "With MTCQuiz you practice offline, keep your history and streak, review your mistakes and download the question bank. Free.",
     bullets: ["Works offline", "History and stats", "Daily study streak"],
     link: "See the app",
+    strip: "Study offline with MTCQuiz",
+    stripNote: "Free, with your mistakes to review.",
   },
   oldBank: {
     title: "Practice with the A1 (A-I) too",

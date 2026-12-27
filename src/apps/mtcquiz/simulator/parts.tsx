@@ -15,7 +15,7 @@ import { MOTO_BANK_2020, searchContent } from "../search-content";
 const app = getApp("mtcquiz");
 const stores = campaignStores(app, "simulador_mtc");
 
-/** Store buttons for the exam result; iosFirst puts the App Store ahead for iPhone visitors. */
+/** Small store buttons; iosFirst puts the App Store ahead for iPhone visitors. */
 export function AppStores({ locale, iosFirst = false }: { locale: Locale; iosFirst?: boolean }) {
   return <StoreButtons stores={iosFirst ? stores.toReversed() : stores} t={getDictionary(locale).common} size="sm" />;
 }
@@ -60,6 +60,28 @@ export function AppCta({ locale }: { locale: Locale }) {
           </div>
         </div>
       </aside>
+    </TrackView>
+  );
+}
+
+/** The same pitch in one line, for inside the question banks: on a phone, AppCta sits more than 100 screens below. */
+export function AppStrip({ locale }: { locale: Locale }) {
+  const c = simulatorContent[locale].app;
+  return (
+    <TrackView event="app_promo_view">
+      <div className="flex flex-col gap-3 rounded-2xl border border-accent/30 bg-accent/5 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+        <div className="flex items-center gap-3">
+          <AppIcon app={app} size={44} className="shrink-0" />
+          <div>
+            <p className="font-semibold leading-snug text-ink">{c.strip}</p>
+            <p className="text-sm text-muted">{c.stripNote}</p>
+          </div>
+        </div>
+        {/* Narrower buttons, so both fit in one row on a 360 px phone. */}
+        <div className="shrink-0 [&_a]:px-3">
+          <AppStores locale={locale} />
+        </div>
+      </div>
     </TrackView>
   );
 }
