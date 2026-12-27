@@ -163,5 +163,18 @@
       "iOS"
     ],
     "image": "/blog/revenuecat-mcp-claude-en.webp"
+  },
+  "app-ads-txt-admob": {
+    "title": "app-ads.txt: what it is and how to set it up for AdMob",
+    "description": "What app-ads.txt is, what each line means and how to set it up in Google Play and the App Store so AdMob verifies your app, plus what went wrong on iPhone.",
+    "tags": [
+      "AdMob",
+      "app-ads.txt",
+      "Android",
+      "iOS",
+      "Google Play",
+      "App Store"
+    ],
+    "image": "/blog/app-ads-txt-admob-en.webp"
   }
 }

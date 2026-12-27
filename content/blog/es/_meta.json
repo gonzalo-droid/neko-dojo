@@ -231,5 +231,24 @@
       "kmm"
     ],
     "image": "/blog/revenuecat-mcp-claude.webp"
+  },
+  "app-ads-txt-admob": {
+    "title": "app-ads.txt: qué es y cómo configurarlo para AdMob",
+    "description": "Qué es app-ads.txt, qué lleva cada línea y cómo configurarlo en Google Play y App Store para que AdMob verifique tu app, con lo que me falló en iPhone.",
+    "date": "2026-12-27",
+    "tags": [
+      "AdMob",
+      "app-ads.txt",
+      "Android",
+      "iOS",
+      "Google Play",
+      "App Store"
+    ],
+    "categories": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "image": "/blog/app-ads-txt-admob.webp"
   }
 }
