@@ -72,6 +72,15 @@ body:has(.theme-studio) { background-color: #eeede9; }
 }
 [data-theme="dark"] body:has(.theme-studio) { background-color: #0d0b14; }
 
+/* Studio footer: the brand indigo, deeper, in both themes. */
+.theme-studio .studio-footer {
+  --app-canvas: #231761;
+  --app-ink: #ffffff;
+  --app-muted: #cbc3ee;
+  --app-accent: #ffffff;
+  --app-line: #46388f;
+}
+
 /* ── AnimeQuote (values from its original landing) ─ */
 .theme-animequote {
   color-scheme: light;

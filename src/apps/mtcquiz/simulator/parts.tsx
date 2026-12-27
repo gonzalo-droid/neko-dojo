@@ -4,11 +4,13 @@ import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { formatDate, getApp } from "@/content/apps";
 import { MTC_BASE, MTC_EXAM } from "@/lib/mtc";
+import type { FooterLinks } from "@/components/app/AppFooter";
 import StoreButtons from "@/components/app/StoreButtons";
 import AppIcon from "@/components/shared/AppIcon";
 import TrackView from "@/components/shared/TrackView";
 import { simulatorContent } from "../simulator-content";
 import { guideContent } from "../guide-content";
+import { searchContent } from "../search-content";
 
 const app = getApp("mtcquiz");
 
@@ -69,6 +71,23 @@ export function simulatorNav(locale: Locale) {
     { href: localizePath(locale, `${MTC_BASE}/guia`), label: guideContent[locale].breadcrumb },
     { href: localizePath(locale, "/apps/mtcquiz"), label: "App MTCQuiz" },
   ];
+}
+
+/** Footer of the simulator pages: the ways to practice, and the stores with the simulator's campaign. */
+export function simulatorFooter(locale: Locale): FooterLinks {
+  const c = simulatorContent[locale];
+  const { hub } = searchContent[locale];
+  return {
+    title: c.footerTitle,
+    stores,
+    links: [
+      { href: localizePath(locale, `${MTC_BASE}/simulacro/a-i`), label: hub.car },
+      { href: localizePath(locale, `${MTC_BASE}/simulacro/b-iib`), label: hub.moto },
+      { href: localizePath(locale, `${MTC_BASE}/senales-de-transito`), label: hub.signs },
+      { href: localizePath(locale, `${MTC_BASE}/balotario`), label: c.breadcrumb.bank },
+      { href: localizePath(locale, `${MTC_BASE}/guia`), label: guideContent[locale].breadcrumb },
+    ],
+  };
 }
 
 /** Disclaimer plus where the test rules come from. */

@@ -10,7 +10,7 @@ import { CAT_IMAGE, IMG_BASE, MTC_BASE, SIGNS_PATH, catImage, practicePath, spli
 import { loadQuestions, topicsOf } from "@/lib/mtc-server";
 import { MOTO_SOURCE, PRACTICE_PAGES, isPracticeSlug, searchContent } from "@/apps/mtcquiz/search-content";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
-import { AppCta, SimulatorNotice, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FaqList from "@/components/shared/FaqList";
@@ -48,7 +48,7 @@ export default async function PracticePage({ params }: Params) {
   const link = "inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4";
 
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer={simulatorFooter(locale)}>
       <JsonLd
         data={{
           "@context": "https://schema.org",

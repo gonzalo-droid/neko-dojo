@@ -88,7 +88,7 @@ export default async function RendiPage({ params }: LocaleParams) {
           <p className={`mt-5 max-w-xl ${lead}`}>{c.lead}</p>
           <p className="mt-4 font-semibold text-ink">{c.trialShort}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={waitlist ? "#lanzamiento" : INSTAGRAM_URL} {...(waitlist ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={primary}>
+            <a href={waitlist ? "#lista" : INSTAGRAM_URL} {...(waitlist ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={primary}>
               {waitlist ? t.forms.joinWaitlist : c.follow}
             </a>
             <a href="#planes" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-surface px-6 py-3 font-semibold whitespace-nowrap text-ink transition hover:border-accent active:scale-[0.98] motion-reduce:transition-none">{c.seePlans}</a>
@@ -204,7 +204,7 @@ export default async function RendiPage({ params }: LocaleParams) {
 
       <section className="border-t border-line">
         <div className={`${wrap} grid gap-14 py-16 md:grid-cols-2 md:py-24`}>
-          <div id="lanzamiento" className="scroll-mt-20">
+          <div id="lista" className="scroll-mt-20">
             <h2 className={h2}>{c.waitTitle}</h2>
             <p className={`mt-5 max-w-md ${lead}`}>{waitlist ? c.waitBodyForm : c.waitBody}</p>
             <div className="mt-8">

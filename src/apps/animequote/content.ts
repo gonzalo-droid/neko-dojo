@@ -84,7 +84,6 @@ const es = {
     asQr: "Código QR para descargar AnimeQuote en App Store",
   },
   sticky: { title: "Descarga AnimeQuote", close: "Cerrar" },
-  footer: { privacy: "Política de Privacidad", terms: "Términos y Condiciones", support: "Soporte", contact: "Contacto" },
 };
 
 export type AqContent = typeof es;
@@ -164,7 +163,6 @@ const en: AqContent = {
     asQr: "QR code to download AnimeQuote on the App Store",
   },
   sticky: { title: "Get AnimeQuote", close: "Close" },
-  footer: { privacy: "Privacy Policy", terms: "Terms and Conditions", support: "Support", contact: "Contact" },
 };
 
 export const aqContent: Record<Locale, AqContent> = { es, en };

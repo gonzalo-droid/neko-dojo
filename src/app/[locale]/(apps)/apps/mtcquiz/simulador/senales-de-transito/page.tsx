@@ -9,7 +9,7 @@ import { IMG_BASE, MTC_BASE, SIGNS_PATH, practicePath } from "@/lib/mtc";
 import { loadSigns, type SignKind } from "@/lib/mtc-server";
 import { searchContent } from "@/apps/mtcquiz/search-content";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
-import { AppCta, SimulatorNotice, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FaqList from "@/components/shared/FaqList";
@@ -37,7 +37,7 @@ export default async function SignsPage({ params }: LocaleParams) {
   );
 
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer={simulatorFooter(locale)}>
       <JsonLd
         data={{
           "@context": "https://schema.org",

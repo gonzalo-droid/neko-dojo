@@ -11,7 +11,7 @@ import Hero from "@/apps/animequote/components/Hero";
 import AppShowcase from "@/apps/animequote/components/AppShowcase";
 import FAQ from "@/apps/animequote/components/FAQ";
 import Download from "@/apps/animequote/components/Download";
-import Footer from "@/apps/animequote/components/Footer";
+import AppFooter from "@/components/app/AppFooter";
 import StickyDownloadBar from "@/apps/animequote/components/StickyDownloadBar";
 
 const app = getApp("animequote");
@@ -60,7 +60,10 @@ export default async function AnimeQuotePage({ params }: LocaleParams) {
         <FAQ c={c.faq} email={CONTACT_EMAIL} />
         <Download c={c} playUrl={playUrl} appStoreUrl={appStoreUrl} instagramUrl={ANIMEQUOTE_INSTAGRAM_URL} />
       </main>
-      <Footer c={c.footer} locale={locale} email={CONTACT_EMAIL} instagramUrl={ANIMEQUOTE_INSTAGRAM_URL} madeBy={t.common.madeBy} collab={t.common.collab} rights={t.footer.rights} navLabel={t.a11y.footerNav} />
+      {/* Room for StickyDownloadBar, which covers the end of the page on phones. */}
+      <div className="max-sm:pb-20">
+        <AppFooter app={app} locale={locale} links={c.nav.filter((l) => l.href !== "#download")} />
+      </div>
       <StickyDownloadBar c={c.sticky} playUrl={playUrl} appStoreUrl={appStoreUrl} labels={c.badges} />
     </>
   );

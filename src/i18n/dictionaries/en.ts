@@ -236,6 +236,12 @@ const en: Dictionary = {
   footer: {
     rights: "All rights reserved.",
     builtBy: "Site built by",
+    explore: "Explore",
+    help: "Help",
+    freeTool: "Free tool",
+    theStudio: "The studio",
+    email: "Email",
+    cookies: "Cookie preferences",
   },
 };
 

@@ -22,7 +22,7 @@ export default async function ExamPage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   const c = simulatorContent[locale];
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer="short">
       <Suspense fallback={<p className="px-4 py-20 text-center text-muted">{c.exam.loading}</p>}>
         <ExamRunner locale={locale} stores={<AppStores locale={locale} />} storesIos={<AppStores locale={locale} iosFirst />} />
       </Suspense>
