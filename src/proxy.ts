@@ -16,13 +16,6 @@ function browserLocale(request: NextRequest): Locale {
   return defaultLocale;
 }
 
-const YEAR = 60 * 60 * 24 * 365;
-
-function withLocale(res: NextResponse, locale: Locale) {
-  res.cookies.set(LOCALE_COOKIE, locale, { path: "/", maxAge: YEAR, sameSite: "lax" });
-  return res;
-}
-
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const { locale, internal } = parsePath(pathname);
@@ -32,7 +25,7 @@ export function proxy(request: NextRequest) {
   if (locale === defaultLocale) {
     const url = request.nextUrl.clone();
     url.pathname = localizePath(defaultLocale, internal);
-    return withLocale(NextResponse.redirect(url, 308), defaultLocale);
+    return NextResponse.redirect(url, 308);
   }
 
   // Pages that can't read params (not-found) get the language from this header.
@@ -40,10 +33,11 @@ export function proxy(request: NextRequest) {
 
   if (locale) {
     headers.set("x-locale", locale);
-    return withLocale(NextResponse.next({ request: { headers } }), locale);
+    // Opening an /en link is not a choice: only the language switch saves the cookie.
+    return NextResponse.next({ request: { headers } });
   }
 
-  // No prefix: Spanish, unless this visitor prefers English and hasn't chosen Spanish.
+  // No prefix: Spanish, unless this visitor chose English or has an English browser.
   const preferred = isLocale(saved) ? saved : browserLocale(request);
   if (preferred !== defaultLocale) {
     const url = request.nextUrl.clone();

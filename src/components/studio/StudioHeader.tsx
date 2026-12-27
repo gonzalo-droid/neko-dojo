@@ -32,7 +32,6 @@ export default function StudioHeader({ locale, t }: { locale: Locale; t: Diction
             locale={locale}
             label={t.languageSwitch.short}
             hint={t.languageSwitch.hint}
-            className="rounded-md border border-line px-1 py-0.5 text-xs font-semibold tracking-wide text-muted transition-colors hover:border-accent"
           />
         </div>
       </div>
