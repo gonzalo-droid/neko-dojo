@@ -4,7 +4,7 @@ import type { LegalDoc } from "./types";
 
 /*
  * Rendi documents (Nekodojo). The privacy policy is the text of the app repo (docs/privacidad/politica-es.md
- * and policy-en.md, as of 2026-12-21): change it there and here together.
+ * and policy-en.md, as of 2026-12-23): change it there and here together.
  * The app opens both pages in a WebView without JavaScript. If the app changes its data, Firebase, RevenueCat
  * or Premium, update this file and the dates in src/content/apps.ts.
  */
@@ -13,6 +13,8 @@ const GOOGLE_API_POLICY = "https://developers.google.com/terms/api-services-user
 const GOOGLE_PERMISSIONS = "https://myaccount.google.com/permissions";
 const REVENUECAT_PRIVACY = "https://www.revenuecat.com/privacy";
 const GOOGLE_PARTNER_SITES = "https://policies.google.com/technologies/partner-sites";
+const GOOGLE_RETENTION = "https://policies.google.com/technologies/retention";
+const VERCEL_PRIVACY = "https://vercel.com/legal/privacy-notice";
 
 const contactEs = { list: [`Correo electrónico: ${CONTACT_EMAIL}`, "Responsable: Nekodojo", "Aplicación: Rendi (Android e iOS)"] };
 const contactEn = { list: [`Email: ${CONTACT_EMAIL}`, "Controller: Nekodojo", "App: Rendi (Android and iOS)"] };
@@ -41,6 +43,7 @@ const privacyEs: LegalDoc = {
         {
           list: [
             "Las pantallas que abres y algunas acciones, como conectar tu cuenta o ver tu reporte, y cuánto dura cada sesión.",
+            "Si compras Premium, el plan y el precio.",
             "Los errores de la app.",
             "El modelo del teléfono, la versión del sistema y el idioma.",
             "Tu ubicación aproximada, como el país o la ciudad, que Google deduce de la conexión. Rendi no pide permiso de ubicación.",
@@ -62,13 +65,13 @@ const privacyEs: LegalDoc = {
     {
       heading: "4. Anuncios en el plan gratis",
       blocks: [
-        "Durante la prueba de 7 días y con Premium no hay anuncios. En el plan gratis, Rendi muestra un banner de Google AdMob al pie del Inicio, de Tus apps y del detalle de cada app. Para elegir y medir ese anuncio, Google recibe:",
+        "Durante la prueba de 7 días y con Premium no hay anuncios. En el plan gratis, Rendi muestra un banner de Google AdMob al pie del Inicio, de Tus apps y del detalle de cada app. Google usa lo que recibe para mostrar y medir anuncios, hacer análisis y prevenir fraudes, también para sus propios fines. Recibe:",
         {
           list: [
             "El identificador de publicidad del teléfono (en iPhone, solo si lo permites cuando la app lo pide).",
             "El modelo del teléfono, la versión del sistema y de la app, el idioma y tu ubicación aproximada, que deduce de la conexión.",
             "Cómo interactúas con el anuncio, por ejemplo si lo tocas.",
-            "Los errores y el rendimiento del anuncio, y otros identificadores del dispositivo o de la instalación.",
+            "Los errores y el rendimiento del anuncio, y otros identificadores del dispositivo, de la instalación o, en algunos casos, de las cuentas abiertas en el teléfono.",
           ],
         },
         `No recibe tus reportes, tus ganancias, los nombres de tus apps ni tus identificadores de AdMob. Si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, antes del primer anuncio Google te pregunta qué datos acepta usar, y puedes cambiarlo en Ajustes → Privacidad de los anuncios. Más detalles en cómo usa Google la información de las apps que usan sus servicios: ${GOOGLE_PARTNER_SITES}`,
@@ -105,9 +108,11 @@ const privacyEs: LegalDoc = {
         {
           list: [
             "En tu teléfono: los reportes y la sesión se guardan hasta que cierres sesión, borres tus datos o desinstales la app, como se explica arriba.",
-            "Firebase Analytics: Google guarda los datos ligados al identificador de la instalación durante 2 meses. Después solo quedan resúmenes sin ese identificador.",
+            "Firebase Analytics: Google guarda los datos ligados al identificador de la instalación durante 2 meses desde la última vez que usas la app. Después solo quedan resúmenes sin ese identificador.",
             "Firebase Crashlytics: Google guarda cada error durante 90 días.",
             "RevenueCat: guarda tu historial de compras mientras Rendi use el servicio, o hasta que nos pidas borrarlo. Google Play y el App Store guardan sus propios registros de compra según sus políticas.",
+            `Google AdMob: Google guarda lo que recibe por los anuncios según sus propios plazos: ${GOOGLE_RETENTION}`,
+            `Nuestro sitio: Vercel, que lo aloja, guarda la dirección IP según su política: ${VERCEL_PRIVACY}`,
           ],
         },
       ],
@@ -121,7 +126,7 @@ const privacyEs: LegalDoc = {
     },
     {
       heading: "9. Menores de edad",
-      blocks: ["Rendi es una herramienta para desarrolladores y no está dirigida a menores de 13 años."],
+      blocks: ["Rendi es una herramienta para desarrolladores y no está dirigida a menores de 18 años."],
     },
     {
       heading: "10. Cambios y contacto",
@@ -158,6 +163,7 @@ const privacyEn: LegalDoc = {
         {
           list: [
             "The screens you open and some actions, such as connecting your account or seeing your report, and how long each session lasts.",
+            "If you buy Premium, the plan and the price.",
             "App errors.",
             "The phone model, system version and language.",
             "Your approximate location, such as country or city, which Google derives from the connection. Rendi doesn't ask for location permission.",
@@ -179,13 +185,13 @@ const privacyEn: LegalDoc = {
     {
       heading: "4. Ads in the free plan",
       blocks: [
-        "There are no ads during the 7-day trial or with Premium. In the free plan, Rendi shows a Google AdMob banner at the bottom of Home, Your apps and each app's details. To choose and measure that ad, Google receives:",
+        "There are no ads during the 7-day trial or with Premium. In the free plan, Rendi shows a Google AdMob banner at the bottom of Home, Your apps and each app's details. Google uses what it receives to show and measure ads, for analytics and to prevent fraud, also for its own purposes. It receives:",
         {
           list: [
             "The phone's advertising identifier (on iPhone, only if you allow it when the app asks).",
             "The phone model, system and app version, language and your approximate location, which it derives from the connection.",
             "How you interact with the ad, for example whether you tap it.",
-            "The ad's errors and performance, and other identifiers of the device or the installation.",
+            "The ad's errors and performance, and other identifiers of the device, the installation or, in some cases, the accounts signed in on the phone.",
           ],
         },
         `It doesn't receive your reports, earnings, app names or AdMob identifiers. If you're in the European Economic Area, the United Kingdom or Switzerland, Google asks which data you accept before the first ad, and you can change it in Settings → Ad privacy choices. More details in how Google uses information from apps that use its services: ${GOOGLE_PARTNER_SITES}`,
@@ -222,9 +228,11 @@ const privacyEn: LegalDoc = {
         {
           list: [
             "On your phone: the reports and the session are kept until you sign out, delete your data or uninstall the app, as explained above.",
-            "Firebase Analytics: Google keeps the data tied to the installation identifier for 2 months. After that, only summaries without that identifier remain.",
+            "Firebase Analytics: Google keeps the data tied to the installation identifier for 2 months after you last use the app. After that, only summaries without that identifier remain.",
             "Firebase Crashlytics: Google keeps each error for 90 days.",
             "RevenueCat: keeps your purchase history while Rendi uses the service, or until you ask us to delete it. Google Play and the App Store keep their own purchase records under their policies.",
+            `Google AdMob: Google keeps what it receives from the ads for the periods it sets: ${GOOGLE_RETENTION}`,
+            `Our site: Vercel, which hosts it, keeps the IP address as its policy explains: ${VERCEL_PRIVACY}`,
           ],
         },
       ],
@@ -238,7 +246,7 @@ const privacyEn: LegalDoc = {
     },
     {
       heading: "9. Children",
-      blocks: ["Rendi is a tool for developers and isn't directed at children under 13."],
+      blocks: ["Rendi is a tool for developers and isn't directed at anyone under 18."],
     },
     {
       heading: "10. Changes and contact",
@@ -281,7 +289,7 @@ const termsEs: LegalDoc = {
       heading: "4. Rendi Premium",
       blocks: [
         "Rendi tiene funciones gratis y otras que requieren Premium, que se compra dentro de la app como suscripción o como pago único. El precio y el periodo se muestran antes de pagar.",
-        "Las cuentas nuevas tienen Premium completo durante 7 días, sin dar una tarjeta: la prueba no se cobra ni se renueva. Al terminar, la app sigue en el plan gratis, que muestra un banner de Google AdMob. Premium no tiene anuncios.",
+        "La primera vez que entras tienes Premium completo durante 7 días, sin dar una tarjeta: la prueba no se cobra ni se renueva. Al terminar, la app sigue en el plan gratis, que muestra un banner de Google AdMob. Premium no tiene anuncios.",
         {
           list: [
             "Cobro: lo hace Google Play o el App Store con el medio de pago de tu cuenta en esa tienda. Nekodojo no recibe los datos de tu tarjeta.",
@@ -351,7 +359,7 @@ const termsEn: LegalDoc = {
       heading: "4. Rendi Premium",
       blocks: [
         "Rendi has free features and others that require Premium, which is bought in the app as a subscription or a one-time purchase. The price and the period are shown before you pay.",
-        "New accounts get all of Premium for 7 days, without giving a card: the trial isn't charged and doesn't renew. When it ends, the app continues on the free plan, which shows a Google AdMob banner. Premium has no ads.",
+        "The first time you sign in, you get all of Premium for 7 days, without giving a card: the trial isn't charged and doesn't renew. When it ends, the app continues on the free plan, which shows a Google AdMob banner. Premium has no ads.",
         {
           list: [
             "Payment: charged by Google Play or the App Store to the payment method of your account in that store. Nekodojo doesn't receive your card details.",
