@@ -39,13 +39,13 @@ Las rutas están siempre en inglés. El español (idioma principal) no lleva pre
 /apps/[app]/privacy      /en/apps/[app]/privacy
 /apps/[app]/terms        /en/apps/[app]/terms
 /apps/[app]/support      /en/apps/[app]/support
-/apps/[app]/download     /en/apps/[app]/download   (peruxhunter, mtcquiz, subtrack, bestid; redirige a la tienda)
+/apps/[app]/download     /en/apps/[app]/download   (peruxhunter, mtcquiz, cozygiftdrop, animequote, apruebasucamec, subtrack, bestid; redirige a la tienda)
 ```
 
 - Internamente el español vive en `src/app/[locale]` con `locale = es`; `src/proxy.ts` lo sirve sin prefijo. Una URL con `/es/...` redirige a la versión sin prefijo.
 - Sin elección guardada, manda el idioma del navegador (`Accept-Language`): si prefiere inglés, se redirige a `/en/...`; si prefiere español u otro idioma, ve español. Solo el selector guarda la elección, en la cookie `locale-choice`; abrir un enlace `/en/...` no la cambia.
 - El selector de idioma muestra siempre `ES EN`, con el idioma actual relleno, y conserva la página.
-- Enlace para compartir una app: `/apps/[app]/download` manda el iPhone al App Store y Android a Google Play; en computadora, o si esa tienda aún no tiene enlace en `stores`, abre la página de la app (`src/lib/store-redirect.ts`). Existe para peruxhunter, mtcquiz, subtrack y bestid. El de mtcquiz marca sus instalaciones de Google Play con la campaña `compartir`.
+- Enlace para compartir una app: `/apps/[app]/download` manda el iPhone al App Store y Android a Google Play; en computadora, o si esa tienda aún no tiene enlace en `stores`, abre la página de la app (`src/lib/store-redirect.ts`). Existe para peruxhunter, mtcquiz, cozygiftdrop, animequote, apruebasucamec, subtrack y bestid. El de mtcquiz marca sus instalaciones de Google Play con la campaña `compartir`.
 - Instrucciones de borrado de datos con URL estable para las tiendas: `/apps/[app]/support#delete-data`.
 - El modo oscuro de AnimeQuote se guarda en la cookie `aq-theme`; el servidor lo aplica desde el primer pintado.
 
