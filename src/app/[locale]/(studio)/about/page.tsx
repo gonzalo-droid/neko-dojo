@@ -50,7 +50,7 @@ export default async function About({ params }: LocaleParams) {
               <p className="mt-2 text-muted">{about.experienceLead[locale]}</p>
             </div>
             <a
-              href={about.cvUrl}
+              href={about.cvUrl[locale]}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-md border border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent"
@@ -66,7 +66,11 @@ export default async function About({ params }: LocaleParams) {
                 <h3 className="mt-1 font-display text-xl font-bold">
                   {job.role[locale]} · <span className="text-accent">{job.company[locale]}</span>
                 </h3>
-                <p className="mt-2 max-w-3xl leading-relaxed text-muted">{job.desc[locale]}</p>
+                <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
+                  {job.points.map((point) => (
+                    <li key={point.es}>{point[locale]}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>

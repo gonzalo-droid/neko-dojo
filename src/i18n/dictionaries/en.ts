@@ -75,7 +75,7 @@ const en: Dictionary = {
     role: "Web and mobile developer",
     photoAlt: "Photo of Gonzalo López",
     experienceTitle: "Experience",
-    cv: "Download CV (PDF)",
+    cv: "View CV (PDF) | English",
     projectsTitle: "Client projects",
     projectsLead: "Apps and sites in production. Open each one to see the context, the problem and what I built.",
     client: "Client",

@@ -73,7 +73,7 @@ const es = {
     role: "Desarrollador web y móvil",
     photoAlt: "Foto de Gonzalo López",
     experienceTitle: "Experiencia",
-    cv: "Descargar CV (PDF)",
+    cv: "Ver CV (PDF) | Español",
     projectsTitle: "Proyectos para clientes",
     projectsLead: "Apps y sitios en producción. Abre cada uno para ver el contexto, el problema y lo que hice.",
     client: "Cliente",

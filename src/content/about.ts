@@ -4,6 +4,7 @@ import { getApp, liveStores, type AppSlug } from "@/content/apps";
 /**
  * "Sobre mí": contenido migrado tal cual del portafolio gonzalo-lozg.me
  * (repo gonzalo-droid/gonzalo-droid.github.io, content/i18n y content/projects.json, 2026-11-17).
+ * Experiencia: resumida de los CV en public/cv (2026-12-27); actualizar ambos a la vez.
  * No editar cifras ni fechas sin revisar la fuente.
  */
 type L = Record<Locale, string>;
@@ -13,8 +14,8 @@ export type AboutProject = {
   summary: L; case: Record<Locale, AboutCase>; links: { label: string; url: string }[];
 };
 export type AboutData = {
-  bio: L[]; personal: L; experienceLead: L; cvUrl: string;
-  experience: { company: L; role: L; period: L; desc: L }[];
+  bio: L[]; personal: L; experienceLead: L; cvUrl: L;
+  experience: { company: L; role: L; period: L; points: L[] }[];
   projects: AboutProject[];
   services: { title: L; desc: L; items: L[] }[];
 };
@@ -31,10 +32,13 @@ export const about: AboutData = {
     "en": "Away from code I'm a sci-fi, anime and manga geek. Cat person (Lilith and Garu), and I run my own side project Neko Manga Cix, a shop and community for manga lovers."
   },
   "experienceLead": {
-    "es": "Seis años construyendo apps Android en producción, de startups peruanas a banca en Chile.",
-    "en": "Six years building Android apps in production, from Peruvian startups to banking in Chile."
+    "es": "Más de 5 años construyendo apps nativas en Android e iOS, de startups peruanas a banca en Chile.",
+    "en": "5+ years building native Android and iOS apps, from Peruvian startups to banking in Chile."
   },
-  "cvUrl": "https://drive.google.com/file/d/1aNYpEk3DXCDbyXXamSAKisFue7hUL8C6/view?usp=sharing",
+  "cvUrl": {
+    "es": "/cv/gonzalo_lopez_cv_es.pdf",
+    "en": "/cv/gonzalo_lopez_cv_en.pdf"
+  },
   "experience": [
     {
       "company": {
@@ -42,17 +46,39 @@ export const about: AboutData = {
         "en": "Banco Falabella - Chile"
       },
       "role": {
-        "es": "Android Developer",
-        "en": "Android Developer"
+        "es": "Mobile Developer",
+        "en": "Mobile Developer"
       },
       "period": {
         "es": "Ago 2025 - Presente",
         "en": "Aug 2025 - Present"
       },
-      "desc": {
-        "es": "Mantenimiento y evolución de ecosistema multi-módulo para múltiples países. Implementé el nuevo flujo de Tarjeta Digital con Jetpack Compose. Refactorización bajo arquitectura modular (MVP/MVVM + Clean Architecture). Gestión de releases y CI/CD en Bitrise.",
-        "en": "Maintenance and evolution of a multi-module ecosystem serving several countries. I built the new Digital Card flow with Jetpack Compose, refactored towards a modular architecture (MVP/MVVM + Clean Architecture), and handled releases and CI/CD on Bitrise."
-      }
+      "points": [
+        {
+          "es": "Mantengo y evoluciono un ecosistema multi-módulo para Chile, Perú y Colombia, refactorizando módulos hacia MVP/MVVM + Clean Architecture.",
+          "en": "I maintain and evolve a multi-module ecosystem for Chile, Peru and Colombia, refactoring modules towards MVP/MVVM + Clean Architecture."
+        },
+        {
+          "es": "Construí el nuevo flujo de Tarjeta Digital con Jetpack Compose, con reglas y variantes por país.",
+          "en": "I built the new Digital Card flow with Jetpack Compose, with country-specific rules and variants."
+        },
+        {
+          "es": "Implemento las mismas funcionalidades en Android e iOS y corrijo bugs del lado iOS.",
+          "en": "I implement the same features on Android and iOS, and fix bugs on the iOS side."
+        },
+        {
+          "es": "Construí web components y flujos en Angular, incluida la integración del lado cliente de un asistente de chat con IA.",
+          "en": "I built web components and Angular flows, including the client-side integration of an AI chat assistant."
+        },
+        {
+          "es": "Gestiono versiones y releases cada 2–3 semanas con CI/CD en Bitrise, y entrego cada funcionalidad con tests unitarios o de integración.",
+          "en": "I own versioning and releases every 2–3 weeks with CI/CD on Bitrise, and ship every feature with unit or integration tests."
+        },
+        {
+          "es": "Publico flujos alternativos como A/B tests y hago code reviews para estandarizar prácticas entre equipos.",
+          "en": "I ship alternative flows as A/B tests and do code reviews to standardise practices across teams."
+        }
+      ]
     },
     {
       "company": {
@@ -60,17 +86,35 @@ export const about: AboutData = {
         "en": "Talana - Chile"
       },
       "role": {
-        "es": "Android Developer",
-        "en": "Android Developer"
+        "es": "Mobile Developer",
+        "en": "Mobile Developer"
       },
       "period": {
         "es": "Oct 2022 - Ago 2025",
         "en": "Oct 2022 - Aug 2025"
       },
-      "desc": {
-        "es": "Implementé Módulo de Beneficios y Login Biométrico. Desarrollé componentes UI personalizados para rebranding. Instrumentación de producto con Analytics, Firebase Performance y mapas de calor. Migración de funcionalidades hacia Kotlin y Jetpack Compose.",
-        "en": "I built the Benefits module and biometric login, and developed custom UI components for a rebrand. Product instrumentation with Analytics, Firebase Performance and heatmaps. Migration of features to Kotlin and Jetpack Compose."
-      }
+      "points": [
+        {
+          "es": "Construí el Módulo de Beneficios y publiqué el Login Biométrico.",
+          "en": "I built the Benefits module and shipped biometric login."
+        },
+        {
+          "es": "Desarrollé componentes UI personalizados (XML y Compose) para el rebranding.",
+          "en": "I developed custom UI components (XML and Compose) for the rebrand."
+        },
+        {
+          "es": "Instrumenté el producto con Analytics, Firebase Performance y mapas de calor, y publiqué variantes de flujo en A/B test.",
+          "en": "I instrumented the product with Analytics, Firebase Performance and heatmaps, and shipped A/B-tested flow variants."
+        },
+        {
+          "es": "Migré funcionalidades y componentes a Kotlin y Jetpack Compose.",
+          "en": "I migrated features and components to Kotlin and Jetpack Compose."
+        },
+        {
+          "es": "Me hice cargo de la app de marcación de asistencia para tablet: nuevas funcionalidades y soporte en producción.",
+          "en": "I owned the tablet attendance app: new features and production support."
+        }
+      ]
     },
     {
       "company": {
@@ -85,10 +129,12 @@ export const about: AboutData = {
         "es": "Jul 2022 - Sep 2022",
         "en": "Jul 2022 - Sep 2022"
       },
-      "desc": {
-        "es": "Lideré el desarrollo de PEX, app para gestión de pagos de peajes y consulta de establecimientos cercanos, integrando Google Maps y Firebase.",
-        "en": "I led development of PEX, an app for toll payments and nearby-merchant lookup, integrating Google Maps and Firebase."
-      }
+      "points": [
+        {
+          "es": "Lideré el desarrollo de PEX, app para gestión de pagos de peajes y consulta de establecimientos cercanos, integrando Google Maps y Firebase.",
+          "en": "I led development of PEX, an app for toll payments and nearby-merchant lookup, integrating Google Maps and Firebase."
+        }
+      ]
     },
     {
       "company": {
@@ -103,28 +149,72 @@ export const about: AboutData = {
         "es": "Sep 2021 - Jun 2022",
         "en": "Sep 2021 - Jun 2022"
       },
-      "desc": {
-        "es": "Implementé validación de QR de vacunación en Ripley Pago. Adaptación multi-pantalla con View Binding y layouts optimizados. Desarrollo con Coroutines, MVVM y Clean Architecture en proyecto Tawa.",
-        "en": "I implemented vaccination QR validation in Ripley Pago, plus multi-screen support with View Binding and adaptive layouts."
-      }
+      "points": [
+        {
+          "es": "Implementé la validación de QR de vacunación y las restricciones por tipo de usuario en Ripley Pago.",
+          "en": "I implemented vaccination QR validation and user-type restrictions in Ripley Pago."
+        },
+        {
+          "es": "Implementé la adaptación multi-pantalla con View Binding y layouts optimizados para distintas densidades.",
+          "en": "I implemented multi-screen support with View Binding and layouts optimised for different densities."
+        }
+      ]
     },
     {
       "company": {
-        "es": "Proyectos Independientes - Perú",
-        "en": "Independent projects - Peru"
+        "es": "Nekodojo",
+        "en": "Nekodojo"
       },
       "role": {
-        "es": "Android Developer Freelance",
-        "en": "Freelance Android Developer"
+        "es": "Estudio independiente de apps",
+        "en": "Independent app studio"
+      },
+      "period": {
+        "es": "2026 - Presente",
+        "en": "2026 - Present"
+      },
+      "points": [
+        {
+          "es": "Diseño, construyo, publico y mantengo apps propias en Google Play y la App Store, con Kotlin/Jetpack Compose en Android y Swift/SwiftUI en iOS.",
+          "en": "I design, build, ship and maintain my own apps on Google Play and the App Store, with Kotlin/Jetpack Compose on Android and Swift/SwiftUI on iOS."
+        },
+        {
+          "es": "Me encargo de todo el ciclo: arquitectura, fichas de tienda, monetización con AdMob, páginas legales, releases y métricas.",
+          "en": "I own the full lifecycle: architecture, store listings, AdMob monetisation, legal pages, releases and metrics."
+        },
+        {
+          "es": "Diseño mis propios A/B tests y leo la analítica para decidir qué construir después.",
+          "en": "I design my own A/B tests and read the analytics to decide what to build next."
+        }
+      ]
+    },
+    {
+      "company": {
+        "es": "Trabajo con clientes",
+        "en": "Client work"
+      },
+      "role": {
+        "es": "Desarrollador freelance",
+        "en": "Freelance developer"
       },
       "period": {
         "es": "Oct 2019 - Presente",
         "en": "Oct 2019 - Present"
       },
-      "desc": {
-        "es": "Desarrollo de aplicaciones comerciales: U-Learning (Android/iOS para estudiantes), Gestión de Proyectos Inmobiliarios (consulta de lotes y pagos), y Gestión de Clientes (monitoreo de ventas con GPS). Despliegues en AWS, Cpanel y Play Store.",
-        "en": "Commercial app development: U-Learning (Android/iOS for students), real-estate management and Solti-CRM."
-      }
+      "points": [
+        {
+          "es": "U-Learning (Android/iOS): cursos, temarios, chat de soporte, pagos y certificados para estudiantes.",
+          "en": "U-Learning (Android/iOS): courses, syllabi, support chat, payments and certificates for students."
+        },
+        {
+          "es": "Gestión de proyectos inmobiliarios (Android): lotes con estados, etapas y pagos asociados.",
+          "en": "Real-estate project management (Android): lots with statuses, stages and associated payments."
+        },
+        {
+          "es": "Gestión de clientes (Android): monitoreo de ventas con registro de llamadas, mensajes y ubicación GPS.",
+          "en": "Client management (Android): sales monitoring with call, message and GPS location tracking."
+        }
+      ]
     }
   ],
   "projects": [
