@@ -430,8 +430,8 @@ export const apps: AppEntry[] = [
   {
     slug: "cozygiftdrop",
     name: "Cozy Gift Drop",
-    // Not published yet: both store links stay null until the listings are live.
-    status: "in-development",
+    // Published on Google Play and the App Store (links confirmed 2026-12-27).
+    status: "available",
     provisional: false,
     icon: { src: "/apps/cozygiftdrop/logo.png" },
     preview: { canvas: "#1D2246", ink: "#FFF8EE", muted: "#C3C1E0", accent: "#FFD56B", fontVar: "--font-nunito" },
@@ -441,8 +441,8 @@ export const apps: AppEntry[] = [
       en: "A holiday physics game: drop treats into the jar, merge matching ones and reach the Starlight Tree.",
     },
     stores: [
-      { store: "google-play", url: null },
-      { store: "app-store", url: null },
+      { store: "google-play", url: "https://play.google.com/store/apps/details?id=com.nekodojo.cozygiftdrop" },
+      { store: "app-store", url: "https://apps.apple.com/pe/app/cozy-gift-drop-fusiona-dulces/id6841086317" },
     ],
     screenshot: {
       src: "/apps/cozygiftdrop/play-es.webp",

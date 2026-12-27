@@ -3,15 +3,14 @@ import Image from "next/image";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
-import { getApp, readyFaq } from "@/content/apps";
-import { INSTAGRAM_URL } from "@/content/site";
+import { downloadCopy, getApp, readyFaq } from "@/content/apps";
+import { mobileApplication } from "@/lib/structured-data";
 import { cozyContent } from "@/apps/cozygiftdrop/content";
-import { isFormsConnected } from "@/lib/forms/provider";
 import AppChrome from "@/components/app/AppChrome";
 import StoreButtons from "@/components/app/StoreButtons";
+import JsonLd from "@/components/shared/JsonLd";
 import FaqList from "@/components/shared/FaqList";
 import StatusBadge from "@/components/shared/StatusBadge";
-import WaitlistForm from "@/components/forms/WaitlistForm";
 
 const app = getApp("cozygiftdrop");
 const IMG = "/apps/cozygiftdrop";
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     locale,
     path: "/apps/cozygiftdrop",
     title: `${app.name} — ${app.tagline[locale]}`,
-    description: `${app.summary[locale]} ${cozyContent[locale].soon}`,
+    description: `${app.summary[locale]} ${downloadCopy(app, locale).body}`,
     siteName: app.name,
   });
 }
@@ -39,18 +38,18 @@ export default async function CozyGiftDropPage({ params }: LocaleParams) {
   const locale = await getLocale(params);
   const t = getDictionary(locale);
   const c = cozyContent[locale];
+  const download = downloadCopy(app, locale);
+  const appLd = mobileApplication(app, locale);
   return (
     <AppChrome app={app} locale={locale} nav={c.nav}>
+      {appLd && <JsonLd data={appLd} />}
       <section className="bg-gradient-to-b from-canvas to-[var(--cg-dusk)]">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:grid-cols-[1.3fr_1fr] md:pb-20 md:pt-16">
           <div>
             <StatusBadge status={app.status} label={t.status[app.status]} className="text-ink" />
             <h1 className="mt-5 text-balance font-display text-5xl font-extrabold leading-none tracking-tight text-ink lg:text-7xl">{app.tagline[locale]}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/90">{app.summary[locale]}</p>
-            <a href="#lista" className="mt-8 inline-flex min-h-12 items-center rounded-2xl border-b-4 border-[var(--cg-plum)] bg-[var(--cg-pink)] px-7 py-3 text-lg font-bold text-[var(--cg-plum)] hover:opacity-90">
-              {t.forms.joinWaitlist}
-            </a>
-            <div className="mt-6"><StoreButtons stores={app.stores} t={t.common} size="sm" showPending /></div>
+            <div className="mt-8"><StoreButtons stores={app.stores} t={t.common} /></div>
           </div>
           <Phone src={`${IMG}/play-${locale}.webp`} alt={c.playAlt} priority />
         </div>
@@ -107,10 +106,10 @@ export default async function CozyGiftDropPage({ params }: LocaleParams) {
 
       <section>
         <div className="mx-auto grid max-w-3xl gap-16 px-4 py-20 sm:px-6">
-          <div id="lista" className="scroll-mt-20">
-            <h2 className="font-display text-4xl font-extrabold text-ink">{c.waitTitle}</h2>
-            <p className="mt-3 text-muted">{c.waitBody}</p>
-            <div className="mt-8"><WaitlistForm t={t.forms} locale={locale} connected={isFormsConnected()} app={app.slug} fallbackUrl={INSTAGRAM_URL} compact /></div>
+          <div id="descarga" className="scroll-mt-20">
+            <h2 className="font-display text-4xl font-extrabold text-ink">{download.title}</h2>
+            <p className="mt-3 text-muted">{download.body}</p>
+            <div className="mt-8"><StoreButtons stores={app.stores} t={t.common} /></div>
           </div>
           <div id="faq" className="scroll-mt-20">
             <h2 className="font-display text-4xl font-extrabold text-ink">{t.common.faq}</h2>
