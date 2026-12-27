@@ -6,7 +6,7 @@ import { MTC_BASE } from "@/lib/mtc";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
-import { getApp, isIndexable, readyFaq } from "@/content/apps";
+import { campaignStores, getApp, isIndexable, readyFaq } from "@/content/apps";
 import { mobileApplication } from "@/lib/structured-data";
 import JsonLd from "@/components/shared/JsonLd";
 import { categories, mtcContent } from "@/apps/mtcquiz/content";
@@ -66,14 +66,17 @@ export default async function MtcQuizPage({ params }: LocaleParams) {
   const faq = readyFaq(app.support.faq[locale]);
   const appLd = mobileApplication(app, locale);
 
-  const download = <StoreButtons stores={app.stores} t={t.common} showPending />;
+  const stores = campaignStores(app, "landing_mtcquiz");
+  const download = <StoreButtons stores={stores} t={t.common} showPending />;
+  const nav = [...(faq.length ? c.nav : c.nav.filter((n) => n.href !== "#faq")), { href: localizePath(locale, MTC_BASE), label: c.simulator.nav }];
 
   return (
     <AppChrome
       app={app}
       locale={locale}
       screen="bg-canvas"
-      nav={[...(faq.length ? c.nav : c.nav.filter((n) => n.href !== "#faq")), { href: localizePath(locale, MTC_BASE), label: c.simulator.nav }]}
+      nav={nav}
+      footer={{ links: nav, stores }}
     >
       {appLd && <JsonLd data={appLd} />}
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { formatDate, getApp } from "@/content/apps";
+import { campaignStores, formatDate, getApp } from "@/content/apps";
 import { MTC_BASE, MTC_EXAM } from "@/lib/mtc";
 import type { FooterLinks } from "@/components/app/AppFooter";
 import StoreButtons from "@/components/app/StoreButtons";
@@ -13,10 +13,7 @@ import { guideContent } from "../guide-content";
 import { searchContent } from "../search-content";
 
 const app = getApp("mtcquiz");
-
-// Google Play passes this referrer to the install, so Play Console counts the installs that came from the simulator.
-const PLAY_REFERRER = encodeURIComponent("utm_source=nekodojo&utm_medium=web&utm_campaign=simulador_mtc");
-const stores = app.stores.map((s) => (s.store === "google-play" && s.url ? { ...s, url: `${s.url}&referrer=${PLAY_REFERRER}` } : s));
+const stores = campaignStores(app, "simulador_mtc");
 
 /** Store buttons for the exam result; iosFirst puts the App Store ahead for iPhone visitors. */
 export function AppStores({ locale, iosFirst = false }: { locale: Locale; iosFirst?: boolean }) {

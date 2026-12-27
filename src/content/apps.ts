@@ -617,6 +617,12 @@ export function liveStores(app: AppEntry): (StoreLink & { url: string })[] {
   return app.stores.filter((s): s is StoreLink & { url: string } => !!s.url);
 }
 
+/** The store links with a campaign on the Google Play one, which passes it to the install: Play Console then counts where installs came from. */
+export function campaignStores(app: AppEntry, campaign: string): StoreLink[] {
+  const referrer = encodeURIComponent(`utm_source=nekodojo&utm_medium=web&utm_campaign=${campaign}`);
+  return app.stores.map((s) => (s.store === "google-play" && s.url ? { ...s, url: `${s.url}&referrer=${referrer}` } : s));
+}
+
 /**
  * A published app whose page is still full of placeholders stays out of search
  * until the real content is in (same idea as the draft legal documents).

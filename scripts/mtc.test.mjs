@@ -17,6 +17,7 @@ registerHooks({
 });
 const { MTC_CATEGORIES, challengeQuery, parseChallenge } = await import("../src/lib/mtc.ts");
 const { loadQuestions, topicsOf } = await import("../src/lib/mtc-server.ts");
+const { campaignStores, getApp } = await import("../src/content/apps.ts");
 const { pageMetadata } = await import("../src/lib/metadata.ts");
 const { default: sitemap } = await import("../src/app/sitemap.ts");
 
@@ -55,4 +56,12 @@ test("the sitemap lists each bank once, in Spanish, and the list of banks in bot
   const paths = sitemap().map((entry) => new URL(entry.url).pathname).filter((path) => path.includes(BANKS));
   assert.deepEqual(paths.filter((path) => path.startsWith("/en/")), [`/en${BANKS}`]);
   assert.equal(paths.filter((path) => !path.startsWith("/en/")).length, 10);
+});
+
+test("only the Google Play link carries the campaign", () => {
+  const [play, ios] = campaignStores(getApp("mtcquiz"), "landing_mtcquiz").map((store) => new URL(store.url));
+  assert.equal(play.searchParams.get("id"), "com.gondroid.mtcquiz");
+  assert.equal(play.searchParams.get("referrer"), "utm_source=nekodojo&utm_medium=web&utm_campaign=landing_mtcquiz");
+  assert.equal(ios.hostname, "apps.apple.com");
+  assert.equal(ios.search, "");
 });
