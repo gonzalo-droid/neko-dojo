@@ -142,7 +142,7 @@ export const apps: AppEntry[] = [
       { store: "google-play", url: "https://play.google.com/store/apps/details?id=com.gondroid.mtcquiz" },
       { store: "app-store", url: "https://apps.apple.com/pe/app/mtcquiz-examen-brevete-per%C3%BA/id6800840447" },
     ],
-    webTool: { path: "/apps/mtcquiz/simulador", label: { es: "Simulador examen MTC gratis", en: "Free MTC test simulator" } },
+    webTool: { path: "/apps/mtcquiz/simulador", label: { es: "Simulacro MTC gratis", en: "Free MTC test simulator" } },
     screenshot: {
       src: "/apps/mtcquiz/home.webp",
       width: 920,
@@ -642,6 +642,12 @@ export function readyFaq(items: Faq[]): Faq[] {
 /** Store links that actually go somewhere. */
 export function liveStores(app: AppEntry): (StoreLink & { url: string })[] {
   return app.stores.filter((s): s is StoreLink & { url: string } => !!s.url);
+}
+
+/** The store links with a campaign on the Google Play one, which passes it to the install: Play Console then counts where installs came from. */
+export function campaignStores(app: AppEntry, campaign: string): StoreLink[] {
+  const referrer = encodeURIComponent(`utm_source=nekodojo&utm_medium=web&utm_campaign=${campaign}`);
+  return app.stores.map((s) => (s.store === "google-play" && s.url ? { ...s, url: `${s.url}&referrer=${referrer}` } : s));
 }
 
 /**

@@ -7,7 +7,7 @@ import { getLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { getApp } from "@/content/apps";
 import Image from "next/image";
-import { CAT_IMAGE, IMG_BASE, MTC_BASE, MTC_CATEGORIES, SIGNS_PATH, catImage, pdfPath, practicePath, splitOption } from "@/lib/mtc";
+import { CAT_IMAGE, IMG_BASE, MTC_BASE, MTC_CATEGORIES, SIGNS_PATH, catImage, pdfPath, practicePath, shortCode, splitOption } from "@/lib/mtc";
 import { loadQuestions } from "@/lib/mtc-server";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
 import { searchContent } from "@/apps/mtcquiz/search-content";
@@ -236,7 +236,7 @@ export default async function SimulatorPage({ params }: LocaleParams) {
                     {k.code}
                   </span>
                   <span className="block text-sm text-muted">
-                    {c.bank.count(k.count)} · {c.bank.open}
+                    {shortCode(k.code)} · {c.bank.count(k.count)} · {c.bank.open}
                   </span>
                   </span>
                 </Link>

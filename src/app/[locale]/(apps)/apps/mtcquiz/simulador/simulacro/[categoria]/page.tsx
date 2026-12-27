@@ -10,7 +10,7 @@ import { CAT_IMAGE, IMG_BASE, MTC_BASE, SIGNS_PATH, catImage, practicePath, spli
 import { loadQuestions, topicsOf } from "@/lib/mtc-server";
 import { MOTO_SOURCE, PRACTICE_PAGES, isPracticeSlug, searchContent } from "@/apps/mtcquiz/search-content";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
-import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, OldBankNotice, SimulatorNotice, WholeCodes, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FaqList from "@/components/shared/FaqList";
@@ -67,10 +67,15 @@ export default async function PracticePage({ params }: Params) {
           ]}
         />
         <div className="mt-8 grid items-center gap-6 sm:grid-cols-[1fr_16rem]">
-          <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl">{page.h1}</h1>
+          <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl"><WholeCodes text={page.h1} /></h1>
           <Image src={catImage(slug)} alt="" {...CAT_IMAGE} sizes="(min-width: 640px) 16rem, 50vw" priority className="order-first h-auto w-1/2 sm:order-none sm:w-full" />
         </div>
         <p className="mt-4 text-lg leading-relaxed text-muted">{page.lead}</p>
+        {slug === "b-iib" && (
+          <div className="mt-6">
+            <OldBankNotice locale={locale} />
+          </div>
+        )}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Link href={`${exam}&modo=exam`} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 text-lg font-bold text-on-accent hover:opacity-90">
             {c.start}

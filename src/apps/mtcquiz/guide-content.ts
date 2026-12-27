@@ -22,7 +22,7 @@ type Item = { title: string; body: string };
 
 const es = {
   meta: {
-    title: "Examen de reglas de tránsito MTC 2026: cómo es, costo y cómo aprobar",
+    title: "Examen de reglas de tránsito del MTC: cómo es, costo y cómo aprobar",
     description: `Guía del examen teórico del brevete: ${N} preguntas, ${M} minutos, ${P} correctas para aprobar, ${ATTEMPTS} intentos, dónde se rinde y cuánto cuesta en Lima. Con simulador gratis.`,
   },
   breadcrumb: "Guía del examen",
@@ -73,8 +73,8 @@ const es = {
     title: "Cómo prepararte",
     lead: "Esto ya no es del trámite oficial: es el orden que te recomendamos para llegar seguro.",
     items: [
-      { title: "Lee el balotario de tu categoría", body: "Cada pregunta con su respuesta y su fundamento. Usa el buscador para repasar un tema, como semáforos o alcohol." },
-      { title: "Practica sin reloj", body: "En el modo práctica ves al instante si acertaste y por qué." },
+      { title: "Lee el balotario de tu categoría", body: "Cada pregunta trae marcada su respuesta correcta. Usa el buscador para repasar un tema, como semáforos o alcohol." },
+      { title: "Practica sin reloj", body: "En el modo práctica ves al instante si acertaste y cuál era la respuesta correcta." },
       { title: "Haz simulacros como el real", body: `${N} preguntas y ${M} minutos, viendo tus respuestas solo al final. Sigue hasta pasar de ${P} varias veces.` },
       { title: "Repasa tus errores", body: "El simulador guarda las preguntas que fallas para que las practiques aparte." },
     ] as Item[],
@@ -101,7 +101,7 @@ export type GuideContent = typeof es;
 
 const en: GuideContent = {
   meta: {
-    title: "Peru MTC traffic rules test 2026: format, fee and how to pass",
+    title: "Peru's MTC traffic rules test: format, fee and how to pass",
     description: `Guide to Peru's written driving test: ${N} questions, ${M} minutes, ${P} right answers to pass, ${ATTEMPTS} attempts, where to take it and what it costs in Lima. With a free simulator.`,
   },
   breadcrumb: "Test guide",
@@ -152,8 +152,8 @@ const en: GuideContent = {
     title: "How to prepare",
     lead: "This part isn't from the official procedure: it's the order we suggest to get there with confidence.",
     items: [
-      { title: "Read your category's question bank", body: "Every question with its answer and legal basis. Use the search to review a topic, like traffic lights or alcohol." },
-      { title: "Practice without a clock", body: "In practice mode you see right away whether you got it and why." },
+      { title: "Read your category's question bank", body: "Every question has its right answer marked. Use the search to review a topic, like traffic lights or alcohol." },
+      { title: "Practice without a clock", body: "In practice mode you see right away whether you got it and which answer was right." },
       { title: "Take exams like the real one", body: `${N} questions and ${M} minutes, seeing your answers only at the end. Keep going until you score over ${P} several times.` },
       { title: "Review your mistakes", body: "The simulator keeps the questions you miss so you can practice them on their own." },
     ],

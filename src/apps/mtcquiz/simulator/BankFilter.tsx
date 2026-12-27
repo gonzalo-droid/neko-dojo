@@ -29,6 +29,8 @@ export default function BankFilter({ topics, total, listId, labels }: Props) {
       el.hidden = !ok;
       if (ok) n++;
     });
+    // The app invitation between questions would look like a match.
+    document.querySelector<HTMLElement>(`#${listId} > :not([data-topic])`)?.toggleAttribute("hidden", !!q || !!nextTopic);
     setShown(n);
     // GA4's standard search event, once the visitor stops typing: shows what people look for.
     const term = nextQuery.trim();
@@ -39,7 +41,7 @@ export default function BankFilter({ topics, total, listId, labels }: Props) {
 
   return (
     <div style={{ top }} className="sticky z-20 -mx-4 border-b border-line bg-canvas/95 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6">
-      <div className="grid gap-3 sm:grid-cols-[1.4fr_1fr]">
+      <div className={topics.length > 1 ? "grid gap-3 sm:grid-cols-[1.4fr_1fr]" : undefined}>
         <label className="block">
           <span className="sr-only">{labels.search}</span>
           <input
@@ -50,17 +52,19 @@ export default function BankFilter({ topics, total, listId, labels }: Props) {
             className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-ink placeholder:text-muted focus:border-accent focus:outline-none"
           />
         </label>
-        <label className="block">
-          <span className="sr-only">{labels.topic}</span>
-          <select value={topic} onChange={(e) => apply(query, e.target.value)} className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink focus:border-accent focus:outline-none">
-            <option value="">{labels.allTopics}</option>
-            {topics.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-        </label>
+        {topics.length > 1 && (
+          <label className="block">
+            <span className="sr-only">{labels.topic}</span>
+            <select value={topic} onChange={(e) => apply(query, e.target.value)} className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-ink focus:border-accent focus:outline-none">
+              <option value="">{labels.allTopics}</option>
+              {topics.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
       <p role="status" className="mt-2 text-sm text-muted">
         {shown === 0 ? labels.noResults : labels.showing.replace("{shown}", String(shown)).replace("{total}", String(total))}

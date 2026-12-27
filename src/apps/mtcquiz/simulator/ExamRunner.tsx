@@ -338,7 +338,7 @@ function Runner({
               {chosen === q.answer ? c.exam.correct : `${c.exam.wrong} ${correctLetter})`}
             </p>
             {q.basis && (
-              <p className="mt-1 text-sm text-ink">
+              <p className="mt-1 text-sm text-ink [overflow-wrap:anywhere]">
                 <span className="font-semibold">{c.exam.basis}:</span> {q.basis}
               </p>
             )}
@@ -540,7 +540,7 @@ function Result({ locale, c, s, questions, stores }: { locale: Locale; c: C; s: 
                   {q.basis && (
                     <div>
                       <dt className="inline font-semibold text-muted">{c.exam.basis}: </dt>
-                      <dd className="inline text-muted">{q.basis}</dd>
+                      <dd className="inline text-muted [overflow-wrap:anywhere]">{q.basis}</dd>
                     </div>
                   )}
                 </dl>
