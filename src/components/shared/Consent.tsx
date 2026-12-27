@@ -81,7 +81,7 @@ export default function Consent() {
       if (!a || !gtag) return;
       const host = a.hostname;
       if (host === "play.google.com" || host === "apps.apple.com") {
-        gtag("event", "store_click", { store: host === "play.google.com" ? "google_play" : "app_store", link_url: a.href });
+        gtag("event", "store_click", { store: host === "play.google.com" ? "google_play" : "app_store", link_url: a.href, placement: a.closest("footer") ? "footer" : "content" });
       } else if (a.href.startsWith(SUCAMEC_WEB_QUIZ_URL)) {
         gtag("event", "web_quiz_click", { link_url: a.href });
       }
