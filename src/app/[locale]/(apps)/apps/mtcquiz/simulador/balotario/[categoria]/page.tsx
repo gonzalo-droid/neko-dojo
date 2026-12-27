@@ -139,7 +139,7 @@ export default async function BankPage({ params }: Params) {
                   })}
                 </ul>
                 {q.basis && (
-                  <p className="mt-3 text-sm text-muted">
+                  <p className="mt-3 text-sm text-muted [overflow-wrap:anywhere]">
                     <span className="font-semibold text-ink">{c.exam.basis}:</span> {q.basis}
                   </p>
                 )}
