@@ -33,7 +33,7 @@ export default function FeaturedAppCard({ app, locale, t }: { app: AppEntry; loc
 
   return (
     <article
-      className="relative grid h-full overflow-hidden rounded-3xl ring-1 ring-white/5 sm:grid-cols-[minmax(0,1fr)_auto]"
+      className="relative grid h-full overflow-clip rounded-3xl ring-1 ring-white/5 sm:grid-cols-[minmax(0,1fr)_auto]"
       style={{ background: p.canvas, color: p.ink, ...(luminance(p.canvas) > 0.4 ? statusOnLight : statusOnDark) }}
     >
       <div className="flex min-w-0 flex-col p-6 sm:p-8">
@@ -88,29 +88,31 @@ export default function FeaturedAppCard({ app, locale, t }: { app: AppEntry; loc
       </div>
 
       {app.screenshot && (
-        <div className="relative hidden w-[230px] self-end px-6 pt-8 sm:block" aria-hidden="false">
-          {app.screenshot.framed ? (
-            <Image
-              src={app.screenshot.src}
-              alt={app.screenshot.alt[locale]}
-              width={app.screenshot.width}
-              height={app.screenshot.height}
-              sizes="200px"
-              className="-mb-16 h-auto w-full drop-shadow-2xl"
-            />
-          ) : (
-            // Bare screen: a phone body in the app's ink, cut by the card's bottom edge.
-            <div className="-mb-16 overflow-hidden rounded-[2.1rem] p-[7px] shadow-2xl" style={{ background: p.ink }}>
+        <div className="mx-auto w-[230px] px-6 sm:mx-0 sm:self-end sm:pt-8">
+          {/* A phone body in the app's ink, unless the image brings its own; cut by the card's bottom edge. */}
+          <div className="phone-well">
+            {app.screenshot.framed ? (
               <Image
                 src={app.screenshot.src}
                 alt={app.screenshot.alt[locale]}
                 width={app.screenshot.width}
                 height={app.screenshot.height}
-                sizes="190px"
-                className="h-auto w-full rounded-[1.6rem]"
+                sizes="200px"
+                className="-mb-40 h-auto w-full drop-shadow-2xl sm:-mb-16"
               />
-            </div>
-          )}
+            ) : (
+              <div className="-mb-40 overflow-hidden rounded-[2.1rem] p-[7px] shadow-2xl sm:-mb-16" style={{ background: p.ink }}>
+                <Image
+                  src={app.screenshot.src}
+                  alt={app.screenshot.alt[locale]}
+                  width={app.screenshot.width}
+                  height={app.screenshot.height}
+                  sizes="190px"
+                  className="h-auto w-full rounded-[1.6rem]"
+                />
+              </div>
+            )}
+          </div>
         </div>
       )}
     </article>

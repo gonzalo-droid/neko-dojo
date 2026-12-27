@@ -325,6 +325,29 @@ body {
 }
 .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
+/*
+ * Studio: a published app's phone rises into its card as the card scrolls in.
+ * Tied to the scroll, not to the clock, and off the main thread. Browsers without
+ * scroll-driven animations show the phone already in place.
+ */
+.phone-well {
+  display: flow-root;
+  clip-path: inset(-4rem -4rem 0); /* cuts at the card's edge only, so the shadow stays on the sides */
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .phone-well { view-timeline: --phone; }
+    .phone-well > * {
+      animation: phone-rise linear both;
+      animation-timeline: --phone;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes phone-rise {
+  from { transform: translateY(60%) rotate(5deg); }
+}
+
 /* Studio: tatami grid, very faint */
 .tatami {
   background-image:
