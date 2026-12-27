@@ -10,7 +10,7 @@ import AppIcon from "@/components/shared/AppIcon";
 import TrackView from "@/components/shared/TrackView";
 import { simulatorContent } from "../simulator-content";
 import { guideContent } from "../guide-content";
-import { searchContent } from "../search-content";
+import { MOTO_BANK_2020, searchContent } from "../search-content";
 
 const app = getApp("mtcquiz");
 const stores = campaignStores(app, "simulador_mtc");
@@ -61,6 +61,25 @@ export function AppCta({ locale }: { locale: Locale }) {
         </div>
       </aside>
     </TrackView>
+  );
+}
+
+/** On the class B pages: their bank is the 2017 one, and most of the questions the MTC approved in 2020 are in the A-I bank. */
+export function OldBankNotice({ locale }: { locale: Locale }) {
+  const c = simulatorContent[locale].oldBank;
+  const [before, approved, after] = c.body;
+  return (
+    <div role="note" className="rounded-2xl border border-accent2 bg-accent2/10 px-4 pb-1 pt-4 text-ink sm:px-5">
+      <p className="font-semibold">{c.title}</p>
+      <p className="mt-1 text-sm leading-relaxed">
+        {before}
+        <a href={MOTO_BANK_2020} target="_blank" rel="noopener" className="text-accent underline underline-offset-2">{approved}</a>
+        {after}
+      </p>
+      <Link href={`${localizePath(locale, `${MTC_BASE}/examen`)}?cat=a-i&modo=exam`} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
+        {c.cta}
+      </Link>
+    </div>
   );
 }
 

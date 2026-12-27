@@ -140,6 +140,12 @@ const es = {
     bullets: ["Funciona sin internet", "Historial y estadísticas", "Racha de estudio diaria"],
     link: "Conoce la app",
   },
+  oldBank: {
+    title: "Practica también con el A1 (A-I)",
+    /** Before, inside and after the link to the resolution. */
+    body: ["Estas preguntas son las del PDF de 2017. En 2020 el MTC ", "aprobó otro balotario", " para motos y mototaxis, y la mayoría de sus preguntas están en el A1. Confirma en tu municipalidad cuál usan en tu examen."],
+    cta: "Hacer el simulacro A1",
+  },
   bank: {
     title: "Balotario completo",
     lead: "Todas las preguntas oficiales por categoría, con la respuesta correcta marcada.",
@@ -179,7 +185,7 @@ const es = {
   faq: [
     { q: "¿Cuántas preguntas tiene el examen de reglas de tránsito del MTC?", a: `${N} preguntas de opción múltiple, y tienes ${M} minutos para responderlas, según el simulador oficial del MTC.` },
     { q: "¿Con cuántas respuestas correctas se aprueba?", a: `Con ${P} correctas de ${N}. En este simulador, el modo examen usa la misma regla; en el modo personalizado se aplica la misma proporción.` },
-    { q: "¿Las preguntas son las del examen real?", a: "Son las del balotario oficial que publica el MTC para cada categoría de licencia, sin cambios. El examen se arma con preguntas de ese balotario." },
+    { q: "¿Las preguntas son las del examen real?", a: "Son las del balotario oficial que publica el MTC para cada categoría de licencia, sin cambios. En motos y mototaxis hay una diferencia: en 2020 el MTC aprobó otro balotario, y la mayoría de sus preguntas están en el A1. Si vas a sacar una de esas licencias, practica también con ese." },
     { q: "¿Qué categoría de licencia necesito?", a: "La A1 (A-I) es para autos y camionetas particulares. Las A2 y A3 (A-II y A-III) son para conductores profesionales: taxis, buses y camiones. Las B2 (B-II) son para bicimotos, motos (B2B) y mototaxis (B2C). Cada una tiene su propio balotario." },
     { q: "¿Este simulador es oficial?", a: "No. Es un simulador independiente de Nekodojo y no está afiliado al MTC. Te ayuda a practicar con las mismas preguntas." },
     { q: "¿Se guarda mi progreso?", a: "Sí, pero solo en tu navegador: tus intentos y los errores que debes repasar. No necesitas cuenta y no se envía a ningún servidor." },
@@ -315,6 +321,11 @@ const en: SimulatorContent = {
     bullets: ["Works offline", "History and stats", "Daily study streak"],
     link: "See the app",
   },
+  oldBank: {
+    title: "Practice with the A1 (A-I) too",
+    body: ["These questions come from the 2017 PDF. In 2020 the MTC ", "approved another bank", " for motorcycles and motorcycle taxis, and most of its questions are in the A1 one. Check with your municipality which one your test uses."],
+    cta: "Take the A1 practice exam",
+  },
   bank: {
     title: "Full question bank",
     lead: "Every official question by category, with the right answer marked.",
@@ -353,7 +364,7 @@ const en: SimulatorContent = {
   faq: [
     { q: "How many questions does the MTC traffic rules test have?", a: `${N} multiple-choice questions, with ${M} minutes to answer them, according to the MTC's official simulator.` },
     { q: "How many right answers do I need to pass?", a: `${P} out of ${N}. This simulator's exam mode uses the same rule; custom mode applies the same ratio.` },
-    { q: "Are these the questions from the real test?", a: "They are the official question bank the MTC publishes for each license category, unchanged. The test is built from that bank." },
+    { q: "Are these the questions from the real test?", a: "They are the official question bank the MTC publishes for each license category, unchanged. Motorcycles and motorcycle taxis are different: in 2020 the MTC approved another bank, and most of its questions are in the A1 one. If you're getting one of those licenses, practice with that one too." },
     { q: "Which license category do I need?", a: "A1 (A-I) is for private cars and pickups. A2 and A3 (A-II and A-III) are for professional drivers: taxis, buses and trucks. B2 (B-II) is for mopeds, motorcycles (B2B) and motorcycle taxis (B2C). Each has its own question bank." },
     { q: "Is this simulator official?", a: "No. It's an independent Nekodojo simulator, not affiliated with the MTC. It helps you practice with the same questions." },
     { q: "Is my progress saved?", a: "Yes, but only in your browser: your attempts and the mistakes to review. No account needed, and nothing is sent to a server." },
