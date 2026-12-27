@@ -112,7 +112,9 @@ Rendi es la app en la que estamos trabajando ahora, para ver en el teléfono lo 
 
 Aquí empecé por el otro lado. Claude usó la skill `integrate-revenuecat` del plugin para armar la integración, y la app ya sabe qué hacer sin clave: avisa que todavía no hay compras y sigue funcionando. También cambié una decisión. En AnimeQuote el paywall lo diseñamos nosotros; en Rendi **lo dibuja RevenueCat**, y así puedo cambiar precios y textos sin publicar otra versión.
 
-Me falta crear el catálogo. Como el plugin está instalado en mi usuario, la misma conexión sirve para los dos proyectos.
+El catálogo de prueba ya está: un plan mensual, uno anual y uno de por vida, y en los builds de debug **ya se puede comprar sin pagar**. Me falta crear los productos reales en las dos tiendas. Como el plugin está instalado en mi usuario, la misma conexión sirve para los dos proyectos.
+
+Aquí encontré una diferencia con AnimeQuote. En iPhone, el SDK de Kotlin Multiplatform [trae apagado el control](https://github.com/RevenueCat/purchases-kmp/blob/4.6.0/kn-core/build.gradle.kts) que cierra la app si lleva la clave `test_`. *Si esa clave se cuela en la versión publicada, cualquiera podría activar Premium sin pagar.* Por eso, en Rendi, archivar la app para iPhone falla si la encuentra.
 
 ## Lo que hay que cuidar
 
