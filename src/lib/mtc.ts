@@ -46,6 +46,15 @@ export const MTC_CATEGORIES: MtcCategory[] = [
   { slug: "b-iic", code: "B-IIc", officialCode: "BII-C", licenseClass: "B", vehicles: { es: "Mototaxis y vehículos de tres ruedas.", en: "Motorcycle taxis and three-wheelers." } },
 ];
 
+/** "A-IIb" → "A2B", the way people type it (and search for it). */
+export const shortCode = (code: string) => code.replace(/-(I+)/, (_, n: string) => String(n.length)).toUpperCase();
+
+/**
+ * Year in the titles of the car banks: the MTC's current ones, checked on MTC_EXAM.verified. Check them again before
+ * raising it. The class B banks carry no year: they are the 2017 PDFs, and the MTC approved others in 2020 (MOTO_BANK_2020).
+ */
+export const BANK_YEAR = 2027;
+
 /**
  * The real test, as the official simulator states it (checked on VERIFIED).
  * One source says 36 to pass; the official simulator says 35, so 35 it is.
@@ -54,7 +63,7 @@ export const MTC_EXAM = {
   questions: 40,
   minutes: 40,
   pass: 35,
-  verified: "2026-11-25",
+  verified: "2026-12-27",
   source: "https://sierdgtt.mtc.gob.pe/",
 } as const;
 

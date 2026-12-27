@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import { MTC_EXAM, type CategorySlug } from "@/lib/mtc";
+import { BANK_YEAR, MTC_EXAM, type CategorySlug } from "@/lib/mtc";
 import type { SignKind } from "@/lib/mtc-server";
 
 /**
@@ -32,7 +32,7 @@ const es = {
     train: "Practicar sin reloj",
     insideTitle: "Qué entra en el examen",
     inside: (total: number, images: number) =>
-      `El examen toma ${N} preguntas al azar de un balotario de ${total}. ${images} de ellas traen imagen.`,
+      `El simulacro toma ${N} preguntas al azar de un balotario de ${total}. ${images} de ellas traen imagen.`,
     topicsLabel: "Preguntas del balotario por tema",
     samplesTitle: "Preguntas de muestra",
     samplesLead: "Salen del balotario oficial. Responde primero y luego mira la solución.",
@@ -44,10 +44,10 @@ const es = {
     faqTitle: "Preguntas frecuentes",
     pages: {
       "a-i": {
-        title: "Simulacro de examen A-I del MTC: 40 preguntas gratis",
-        description: `Haz el simulacro del examen de reglas para el brevete A-I: ${N} preguntas del balotario oficial, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
+        title: `Simulacro MTC A1 ${BANK_YEAR} gratis: ${N} preguntas del examen A-I`,
+        description: `Haz el simulacro del examen de reglas para el brevete A1 (A-I): ${N} preguntas del balotario oficial, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
         crumb: "Simulacro A-I",
-        h1: "Simulacro de examen A-I para autos",
+        h1: "Simulacro MTC A1 (A-I) para autos",
         lead: `Practica el examen de reglas del brevete A-I como el real: ${N} preguntas, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
         about: "La licencia A-I es para autos y camionetas de uso particular. Buena parte de su balotario son señales: qué significa cada una y qué debes hacer al verla.",
         faq: [
@@ -59,10 +59,10 @@ const es = {
       },
       "b-iib": {
         title: "Simulacro de examen de moto B-IIb del MTC gratis",
-        description: `Haz el simulacro del examen de reglas para la licencia de moto B-IIb: ${N} preguntas del balotario oficial, ${M} minutos y ${P} correctas para aprobar. Sin registro.`,
+        description: `Haz el simulacro del examen de reglas para la licencia de moto B-IIb (B2B): ${N} preguntas, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
         crumb: "Simulacro de moto B-IIb",
         h1: "Simulacro de examen de moto B-IIb",
-        lead: `Practica el examen de reglas para tu licencia de moto: ${N} preguntas del balotario B-IIb, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
+        lead: `Practica el examen de reglas para tu licencia de moto B-IIb (B2B): ${N} preguntas, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
         about: "La licencia B-IIb es para motocicletas, también con sidecar. Su balotario es distinto del A-I: además de reglas de tránsito, pregunta por licencias, mecánica básica, placas y seguros.",
         faq: [
           { q: "¿El examen de moto es igual al de auto?", a: "El formato es el mismo, pero las preguntas salen de otro balotario. Si practicas con el A-I, casi ninguna de las preguntas que estudies será de tu licencia." },
@@ -108,7 +108,7 @@ const en: SearchContent = {
     start: "Start the practice exam",
     train: "Practice without a clock",
     insideTitle: "What's on the test",
-    inside: (total, images) => `The test draws ${N} random questions from a bank of ${total}. ${images} of them have a picture.`,
+    inside: (total, images) => `The practice exam draws ${N} random questions from a bank of ${total}. ${images} of them have a picture.`,
     topicsLabel: "Question bank by topic",
     samplesTitle: "Sample questions",
     samplesLead: "Taken from the official bank, in Spanish like the real test. Answer first, then check the solution.",
@@ -120,10 +120,10 @@ const en: SearchContent = {
     faqTitle: "Frequently asked questions",
     pages: {
       "a-i": {
-        title: "Peru A-I license practice exam: 40 free MTC questions",
+        title: `Peru A1 (A-I) license practice exam ${BANK_YEAR}: ${N} free MTC questions`,
         description: `Take a practice exam for Peru's A-I car license: ${N} questions from the official MTC bank, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
         crumb: "A-I practice exam",
-        h1: "Practice exam for Peru's A-I car license",
+        h1: "Practice exam for Peru's A1 (A-I) car license",
         lead: `Practice the A-I rules test like the real one: ${N} questions, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
         about: "The A-I license is for private cars and pickups. A good part of its question bank is road signs: what each one means and what to do when you see it.",
         faq: [
@@ -135,10 +135,10 @@ const en: SearchContent = {
       },
       "b-iib": {
         title: "Peru B-IIb motorcycle license practice exam, free",
-        description: `Take a practice exam for Peru's B-IIb motorcycle license: ${N} questions from the official MTC bank, ${M} minutes and ${P} right answers to pass. No sign-up.`,
+        description: `Take a practice exam for Peru's B-IIb (B2B) motorcycle license: ${N} questions, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
         crumb: "B-IIb motorcycle practice exam",
         h1: "Practice exam for Peru's B-IIb motorcycle license",
-        lead: `Practice the rules test for your motorcycle license: ${N} questions from the B-IIb bank, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
+        lead: `Practice the rules test for your B-IIb (B2B) motorcycle license: ${N} questions, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
         about: "The B-IIb license is for motorcycles, including with a sidecar. Its question bank is different from the A-I one: besides traffic rules, it asks about licenses, basic mechanics, plates and insurance.",
         faq: [
           { q: "Is the motorcycle test the same as the car test?", a: "The format is the same, but the questions come from another bank. If you practice with the A-I, almost none of the questions you study will be for your license." },

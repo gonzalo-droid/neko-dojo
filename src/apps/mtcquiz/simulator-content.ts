@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import { MTC_EXAM } from "@/lib/mtc";
+import { BANK_YEAR, MTC_EXAM, shortCode, type MtcCategory } from "@/lib/mtc";
 
 /**
  * Copy for the MTC simulator (/apps/mtcquiz/simulador). Facts about the real test come from
@@ -9,13 +9,18 @@ import { MTC_EXAM } from "@/lib/mtc";
 
 const { questions: N, minutes: M, pass: P } = MTC_EXAM;
 
+/** "A1 (A-I)": both spellings, because people search for the first and the license says the second. */
+const both = (code: string) => `${shortCode(code)} (${code})`;
+const year = (cat: MtcCategory) => (cat.licenseClass === "A" ? ` ${BANK_YEAR}` : "");
+
 const es = {
   meta: {
-    title: "Simulador examen MTC 2026 gratis: balotario y simulacro de brevete",
-    description: `Simulacro del examen de reglas de tránsito del MTC: ${N} preguntas en ${M} minutos, todas las categorías, balotario completo y PDFs. Gratis y sin registro.`,
-    bankTitle: (code: string, count: number) => `Balotario MTC ${code} 2026: ${count} preguntas con respuestas`,
-    bankDescription: (code: string, count: number) =>
-      `Las ${count} preguntas del balotario oficial del MTC para la licencia ${code}, con la respuesta correcta y su fundamento. Practica gratis con el simulador.`,
+    title: "Simulacro MTC gratis: examen de brevete A1, A2B, A3C y B2B",
+    description: `Simulador del examen de reglas de tránsito del MTC: ${N} preguntas en ${M} minutos, todas las categorías, balotario completo y PDF. Gratis y sin registro.`,
+    bankTitle: (cat: MtcCategory, count: number) => `Balotario MTC ${both(cat.code)}${year(cat)}: ${count} preguntas con respuestas`,
+    // Only the class B questions carry their legal basis; most car ones don't.
+    bankDescription: (cat: MtcCategory, count: number) =>
+      `Las ${count} preguntas del balotario oficial del MTC para la licencia ${both(cat.code)}, con la respuesta correcta ${cat.licenseClass === "B" ? "y su fundamento" : "marcada"}. Practica gratis con el simulacro.`,
     pdfTitle: "Balotario MTC en PDF: todas las categorías",
     pdfDescription: "Descarga o mira los PDF del balotario oficial del MTC para las licencias A-I, A-II, A-III y B-II. Gratis, sin registro.",
     examTitle: "Simulacro en curso — Simulador MTC",
@@ -25,10 +30,10 @@ const es = {
   hero: {
     eyebrow: "Simulador del examen de brevete",
     sampleLabel: "Pregunta de ejemplo",
-    startA1: "Empezar examen A-I",
+    startA1: "Empezar simulacro A1",
     otherCategory: "Elegir otra licencia",
     bankLink: "Ver balotario y PDF",
-    title: "Simulador del examen MTC, gratis y sin registro",
+    title: "Simulacro del examen MTC, gratis y sin registro",
     body: `Practica el examen de reglas de tránsito como el real: ${N} preguntas al azar del balotario oficial, ${M} minutos y ${P} correctas para aprobar. Desde tu celular, cuantas veces quieras.`,
     facts: [
       { value: String(N), label: "preguntas" },
@@ -46,7 +51,7 @@ const es = {
     mode: "2. Elige cómo practicar",
     modes: {
       exam: { title: "Examen tipo MTC", body: `${N} preguntas, ${M} minutos. Ves tus respuestas al final, como en el real.` },
-      practice: { title: "Práctica", body: "Sin reloj. Ves si acertaste en cada pregunta, con la respuesta correcta y su fundamento." },
+      practice: { title: "Práctica", body: "Sin reloj. En cada pregunta ves si acertaste y cuál era la respuesta correcta." },
       custom: { title: "Personalizado", body: "Tú eliges cuántas preguntas y cuánto tiempo." },
       mistakes: { title: "Mis errores", body: "Solo las preguntas que fallaste antes en esta categoría." },
     },
@@ -137,11 +142,11 @@ const es = {
   },
   bank: {
     title: "Balotario completo",
-    lead: "Todas las preguntas oficiales por categoría, con su respuesta correcta y su fundamento.",
+    lead: "Todas las preguntas oficiales por categoría, con la respuesta correcta marcada.",
     open: "Ver preguntas",
     pdf: "PDF",
     count: (n: number) => `${n} preguntas`,
-    h1: (code: string) => `Balotario ${code}: preguntas y respuestas del examen MTC`,
+    h1: (code: string) => `Balotario ${both(code)}: preguntas y respuestas del examen MTC`,
     intro: (count: number, code: string) =>
       `Estas son las ${count} preguntas del balotario oficial del MTC para la licencia ${code}, tal como las publica el Ministerio, con la respuesta correcta marcada.`,
     search: "Buscar en el balotario",
@@ -154,7 +159,7 @@ const es = {
     practiceCta: (code: string) => `Haz el simulacro ${code}`,
     downloadPdf: "Descargar el PDF oficial",
     otherCategories: "Otras categorías",
-    asPublished: "Copiamos las preguntas tal cual, incluso sus erratas, porque el examen real se califica contra este balotario.",
+    asPublished: "Copiamos las preguntas tal cual, incluso sus erratas, para que coincidan con el PDF del MTC.",
   },
   pdfs: {
     title: "Balotario MTC en PDF",
@@ -175,7 +180,7 @@ const es = {
     { q: "¿Cuántas preguntas tiene el examen de reglas de tránsito del MTC?", a: `${N} preguntas de opción múltiple, y tienes ${M} minutos para responderlas, según el simulador oficial del MTC.` },
     { q: "¿Con cuántas respuestas correctas se aprueba?", a: `Con ${P} correctas de ${N}. En este simulador, el modo examen usa la misma regla; en el modo personalizado se aplica la misma proporción.` },
     { q: "¿Las preguntas son las del examen real?", a: "Son las del balotario oficial que publica el MTC para cada categoría de licencia, sin cambios. El examen se arma con preguntas de ese balotario." },
-    { q: "¿Qué categoría de licencia necesito?", a: "La A-I es para autos y camionetas particulares. Las A-II y A-III son para conductores profesionales (taxis, buses, camiones) y las B-II para bicimotos, motos y mototaxis. Cada una tiene su propio balotario." },
+    { q: "¿Qué categoría de licencia necesito?", a: "La A1 (A-I) es para autos y camionetas particulares. Las A2 y A3 (A-II y A-III) son para conductores profesionales: taxis, buses y camiones. Las B2 (B-II) son para bicimotos, motos (B2B) y mototaxis (B2C). Cada una tiene su propio balotario." },
     { q: "¿Este simulador es oficial?", a: "No. Es un simulador independiente de Nekodojo y no está afiliado al MTC. Te ayuda a practicar con las mismas preguntas." },
     { q: "¿Se guarda mi progreso?", a: "Sí, pero solo en tu navegador: tus intentos y los errores que debes repasar. No necesitas cuenta y no se envía a ningún servidor." },
     { q: "¿Puedo practicar sin internet?", a: "En la web necesitas conexión. Con la app MTCQuiz (Android e iPhone) practicas sin internet." },
@@ -188,9 +193,9 @@ const en: SimulatorContent = {
   meta: {
     title: "Free Peru MTC driving test simulator: question bank and practice exam",
     description: `Practice Peru's MTC traffic rules test: ${N} questions in ${M} minutes, every license category, the full question bank and PDFs. Free, no sign-up.`,
-    bankTitle: (code: string, count: number) => `MTC ${code} question bank: ${count} questions with answers`,
-    bankDescription: (code: string, count: number) =>
-      `All ${count} questions in the official MTC question bank for the ${code} license, with the right answer and its legal basis. Practice free with the simulator.`,
+    bankTitle: (cat: MtcCategory, count: number) => `MTC ${both(cat.code)} question bank${year(cat)}: ${count} questions with answers`,
+    bankDescription: (cat: MtcCategory, count: number) =>
+      `All ${count} questions in the official MTC question bank for the ${both(cat.code)} license, with the right answer ${cat.licenseClass === "B" ? "and its legal basis" : "marked"}. Practice free with the simulator.`,
     pdfTitle: "MTC question bank PDFs: every category",
     pdfDescription: "View or download the official MTC question bank PDFs for the A-I, A-II, A-III and B-II licenses. Free, no sign-up.",
     examTitle: "Practice exam in progress — MTC simulator",
@@ -221,7 +226,7 @@ const en: SimulatorContent = {
     mode: "2. Pick how to practice",
     modes: {
       exam: { title: "MTC-style exam", body: `${N} questions, ${M} minutes. You see your answers at the end, like the real one.` },
-      practice: { title: "Practice", body: "No clock. See right away whether you got each question, with the right answer and its basis." },
+      practice: { title: "Practice", body: "No clock. On each question you see whether you got it and which answer was right." },
       custom: { title: "Custom", body: "You choose how many questions and how much time." },
       mistakes: { title: "My mistakes", body: "Only the questions you got wrong before in this category." },
     },
@@ -312,11 +317,11 @@ const en: SimulatorContent = {
   },
   bank: {
     title: "Full question bank",
-    lead: "Every official question by category, with the right answer and its legal basis.",
+    lead: "Every official question by category, with the right answer marked.",
     open: "See questions",
     pdf: "PDF",
     count: (n: number) => `${n} questions`,
-    h1: (code: string) => `${code} question bank: MTC test questions and answers`,
+    h1: (code: string) => `${both(code)} question bank: MTC test questions and answers`,
     intro: (count: number, code: string) =>
       `These are the ${count} questions in the official MTC question bank for the ${code} license, as the Ministry publishes them, with the right answer marked. Questions are in Spanish, like the real test.`,
     search: "Search the question bank",
@@ -328,7 +333,7 @@ const en: SimulatorContent = {
     practiceCta: (code: string) => `Take the ${code} practice exam`,
     downloadPdf: "Download the official PDF",
     otherCategories: "Other categories",
-    asPublished: "We copy the questions as published, typos included, because the real test is graded against this bank.",
+    asPublished: "We copy the questions as published, typos included, so they match the MTC's PDF.",
   },
   pdfs: {
     title: "MTC question bank PDFs",
@@ -349,7 +354,7 @@ const en: SimulatorContent = {
     { q: "How many questions does the MTC traffic rules test have?", a: `${N} multiple-choice questions, with ${M} minutes to answer them, according to the MTC's official simulator.` },
     { q: "How many right answers do I need to pass?", a: `${P} out of ${N}. This simulator's exam mode uses the same rule; custom mode applies the same ratio.` },
     { q: "Are these the questions from the real test?", a: "They are the official question bank the MTC publishes for each license category, unchanged. The test is built from that bank." },
-    { q: "Which license category do I need?", a: "A-I is for private cars and pickups. A-II and A-III are for professional drivers (taxis, buses, trucks), and B-II is for mopeds, motorcycles and motorcycle taxis. Each has its own question bank." },
+    { q: "Which license category do I need?", a: "A1 (A-I) is for private cars and pickups. A2 and A3 (A-II and A-III) are for professional drivers: taxis, buses and trucks. B2 (B-II) is for mopeds, motorcycles (B2B) and motorcycle taxis (B2C). Each has its own question bank." },
     { q: "Is this simulator official?", a: "No. It's an independent Nekodojo simulator, not affiliated with the MTC. It helps you practice with the same questions." },
     { q: "Is my progress saved?", a: "Yes, but only in your browser: your attempts and the mistakes to review. No account needed, and nothing is sent to a server." },
     { q: "Can I practice offline?", a: "The website needs a connection. With the MTCQuiz app (Android and iPhone) you can practice offline." },

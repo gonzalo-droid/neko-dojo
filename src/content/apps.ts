@@ -142,7 +142,7 @@ export const apps: AppEntry[] = [
       { store: "google-play", url: "https://play.google.com/store/apps/details?id=com.gondroid.mtcquiz" },
       { store: "app-store", url: "https://apps.apple.com/pe/app/mtcquiz-examen-brevete-per%C3%BA/id6800840447" },
     ],
-    webTool: { path: "/apps/mtcquiz/simulador", label: { es: "Simulador examen MTC gratis", en: "Free MTC test simulator" } },
+    webTool: { path: "/apps/mtcquiz/simulador", label: { es: "Simulacro MTC gratis", en: "Free MTC test simulator" } },
     screenshot: {
       src: "/apps/mtcquiz/home.webp",
       width: 920,

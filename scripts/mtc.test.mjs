@@ -1,4 +1,4 @@
-// npm run test:mtc: a shared result opens as the same challenge, and a tampered link opens as none.
+// npm run test:mtc: shared results open as the same challenge, and the simulator pages say only what their question banks hold.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -15,8 +15,9 @@ registerHooks({
     return next(file ?? name, context);
   },
 });
-const { MTC_CATEGORIES, challengeQuery, parseChallenge } = await import("../src/lib/mtc.ts");
+const { MTC_CATEGORIES, challengeQuery, parseChallenge, shortCode } = await import("../src/lib/mtc.ts");
 const { loadQuestions, topicsOf } = await import("../src/lib/mtc-server.ts");
+const { simulatorContent } = await import("../src/apps/mtcquiz/simulator-content.ts");
 const { campaignStores, getApp } = await import("../src/content/apps.ts");
 const { pageMetadata } = await import("../src/lib/metadata.ts");
 const { default: sitemap } = await import("../src/app/sitemap.ts");
@@ -33,10 +34,30 @@ test("invalid challenges are ignored", () => {
   }
 });
 
+test("license codes also read the way people type them", () => {
+  assert.deepEqual(MTC_CATEGORIES.map((k) => shortCode(k.code)), ["A1", "A2A", "A2B", "A3A", "A3B", "A3C", "B2A", "B2B", "B2C"]);
+});
+
 test("no bank offers the same topic twice in its filter", () => {
   for (const { slug } of MTC_CATEGORIES) {
     const topics = topicsOf(loadQuestions(slug)).map((name) => name.replace(/\s+/g, " "));
     assert.equal(new Set(topics).size, topics.length, slug);
+  }
+});
+
+test("a bank promises the legal basis only if its questions carry it", () => {
+  for (const cat of MTC_CATEGORIES) {
+    const questions = loadQuestions(cat.slug);
+    const carried = questions.filter((q) => q.basis).length / questions.length > 0.9;
+    const { es, en } = simulatorContent;
+    assert.equal(/fundamento/.test(es.meta.bankDescription(cat, questions.length)), carried, `es ${cat.slug}`);
+    assert.equal(/legal basis/.test(en.meta.bankDescription(cat, questions.length)), carried, `en ${cat.slug}`);
+  }
+});
+
+test("the motorcycle banks, replaced by the MTC in 2020, never claim to be this year's", () => {
+  for (const cat of MTC_CATEGORIES) {
+    assert.equal(/20\d\d/.test(simulatorContent.es.meta.bankTitle(cat, 200)), cat.licenseClass === "A", cat.slug);
   }
 });
 

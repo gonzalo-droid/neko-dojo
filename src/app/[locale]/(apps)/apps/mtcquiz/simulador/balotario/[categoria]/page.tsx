@@ -10,7 +10,7 @@ import { CAT_IMAGE, IMG_BASE, MTC_BASE, MTC_CATEGORIES, catImage, getCategory, p
 import { loadQuestions, topicsOf } from "@/lib/mtc-server";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
 import BankFilter from "@/apps/mtcquiz/simulator/BankFilter";
-import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, SimulatorNotice, WholeCodes, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: `${MTC_BASE}/balotario/${cat.slug}`,
-    title: c.bankTitle(cat.code, questions.length),
-    description: c.bankDescription(cat.code, questions.length),
+    title: c.bankTitle(cat, questions.length),
+    description: c.bankDescription(cat, questions.length),
     siteName: "MTCQuiz",
   });
 }
@@ -61,7 +61,7 @@ export default async function BankPage({ params }: Params) {
           ]}
         />
         <div className="mt-8 grid items-center gap-6 sm:grid-cols-[1fr_14rem]">
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">{c.bank.h1(cat.code)}</h1>
+          <h1 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl"><WholeCodes text={c.bank.h1(cat.code)} /></h1>
           <Image src={catImage(cat.slug)} alt="" {...CAT_IMAGE} sizes="(min-width: 640px) 14rem, 60vw" priority className="order-first h-auto w-3/5 sm:order-none sm:w-full" />
         </div>
         <p className="mt-4 text-lg leading-relaxed text-muted">{c.bank.intro(questions.length, cat.code)}</p>

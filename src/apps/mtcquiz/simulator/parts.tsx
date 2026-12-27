@@ -20,6 +20,11 @@ export function AppStores({ locale, iosFirst = false }: { locale: Locale; iosFir
   return <StoreButtons stores={iosFirst ? stores.toReversed() : stores} t={getDictionary(locale).common} size="sm" />;
 }
 
+/** Keeps a license code in one piece: browsers may break a line after the hyphen of "B-IIb". */
+export function WholeCodes({ text }: { text: string }) {
+  return text.split(/(\(?[AB]-I+[abc]?\)?)/).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
+}
+
 /** The pitch for the app, shown on every simulator page (the exam result has its own, in ExamRunner). */
 export function AppCta({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
