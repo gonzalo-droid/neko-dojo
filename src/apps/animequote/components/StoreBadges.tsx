@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import type { AqContent } from "../content";
-import { RATINGS } from "../content";
 
 type Props = {
   c: AqContent["badges"];
@@ -14,17 +13,6 @@ type Props = {
   showQr?: boolean;
   align?: "center" | "start";
 };
-
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <span className="inline-flex items-center gap-1 text-xs text-muted">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-accent" aria-hidden="true">
-        <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8L6 21l1.6-7L2.2 9.2l7.1-.6z" />
-      </svg>
-      {rating.toFixed(1)}
-    </span>
-  );
-}
 
 const badge =
   "flex items-center gap-4 rounded-2xl border border-accent/20 bg-surface px-6 py-4 shadow-[0_4px_14px_color-mix(in_srgb,var(--app-accent)_12%,transparent)] transition-colors duration-200 hover:border-accent/50";
@@ -56,12 +44,7 @@ export default function StoreBadges({ c, playUrl, appStoreUrl, showDivider = tru
             </div>
           )}
         </div>
-        {showCaptions && (
-          <span className="flex items-center gap-2 text-sm text-muted">
-            {c.gpCaption}
-            <StarRating rating={RATINGS.googlePlay} />
-          </span>
-        )}
+        {showCaptions && <span className="text-sm text-muted">{c.gpCaption}</span>}
       </div>
 
       {showDivider && <div className="hidden h-20 w-px bg-accent/10 sm:block" />}
@@ -86,12 +69,7 @@ export default function StoreBadges({ c, playUrl, appStoreUrl, showDivider = tru
             </div>
           )}
         </div>
-        {showCaptions && (
-          <span className="flex items-center gap-2 text-sm text-muted">
-            {c.asCaption}
-            <StarRating rating={RATINGS.appStore} />
-          </span>
-        )}
+        {showCaptions && <span className="text-sm text-muted">{c.asCaption}</span>}
       </div>
     </div>
   );
