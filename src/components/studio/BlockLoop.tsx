@@ -66,13 +66,13 @@ const PAUSE = "M4 3h3v10H4zM9 3h3v10H9z", PLAY = "M5 3l8 5-8 5z";
 export default function BlockLoop({ label, pauseLabel, playLabel }: { label: string; pauseLabel: string; playLabel: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const blocksRef = useRef<HTMLDivElement>(null);
-  const linksRef = useRef<SVGSVGElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const syncRef = useRef<() => void>(() => {});
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const stage = stageRef.current!, layer = blocksRef.current!, linksSvg = linksRef.current!;
+    const stage = stageRef.current!, layer = blocksRef.current!, links = linksRef.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let anims: Animation[] = [], offscreen = false;
 
@@ -80,11 +80,12 @@ export default function BlockLoop({ label, pauseLabel, playLabel }: { label: str
     syncRef.current = sync;
 
     function build() {
+      if (!stage.clientWidth) return; // off the page: observers can still fire while the visitor leaves
       const keep = anims[0]?.currentTime ?? 0;
       anims.forEach((a) => a.cancel());
       anims = [];
       layer.replaceChildren();
-      linksSvg.replaceChildren();
+      links.replaceChildren();
       // Colours come from the theme, so the art follows light and dark.
       const css = getComputedStyle(stage);
       const accent = css.getPropertyValue("--app-accent").trim(), canvas = css.getPropertyValue("--app-canvas").trim();
@@ -140,26 +141,24 @@ export default function BlockLoop({ label, pauseLabel, playLabel }: { label: str
         anims.push(el.animate(frames, { duration: TOTAL, iterations: Infinity }));
       }
       // The links draw in while the apps sit in their clusters, then fade as the blocks leave.
+      // Boxes stretched from one end, not SVG strokes: those kept the main thread busy on every frame of the loop.
       const pairs = centres.map((p, i) => [p, centres[(i + 1) % centres.length]]).concat(centres.map((p) => [p, [cx, cy]]));
       pairs.forEach(([a, b], i) => {
-        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        l.setAttribute("x1", String(a[0]));
-        l.setAttribute("y1", String(a[1]));
-        l.setAttribute("x2", String(b[0]));
-        l.setAttribute("y2", String(b[1]));
-        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        l.style.strokeDasharray = String(len);
-        linksSvg.appendChild(l);
+        const l = document.createElement("span");
+        l.className = "absolute left-0 top-0 h-[1.5px] origin-left rounded-full bg-accent/35";
+        l.style.width = `${Math.hypot(b[0] - a[0], b[1] - a[1])}px`;
+        links.appendChild(l);
+        const drawn = (s: number) => `translate(${a[0]}px,${a[1]}px) rotate(${Math.atan2(b[1] - a[1], b[0] - a[0])}rad) scaleX(${s})`;
         const d0 = (150 + i * 40) / TOTAL, d1 = (650 + i * 40) / TOTAL, f0 = HOLD / TOTAL, f1 = (HOLD + 500) / TOTAL;
         anims.push(
           l.animate(
             [
-              { offset: 0, strokeDashoffset: len, opacity: 1 },
-              { offset: d0, strokeDashoffset: len, opacity: 1 },
-              { offset: d1, strokeDashoffset: 0, opacity: 1 },
-              { offset: f0, strokeDashoffset: 0, opacity: 1 },
-              { offset: f1, strokeDashoffset: 0, opacity: 0 },
-              { offset: 1, strokeDashoffset: 0, opacity: 0 },
+              { offset: 0, transform: drawn(0), opacity: 1 },
+              { offset: d0, transform: drawn(0), opacity: 1 },
+              { offset: d1, transform: drawn(1), opacity: 1 },
+              { offset: f0, transform: drawn(1), opacity: 1 },
+              { offset: f1, transform: drawn(1), opacity: 0 },
+              { offset: 1, transform: drawn(1), opacity: 0 },
             ],
             { duration: TOTAL, iterations: Infinity, easing: "ease-out" },
           ),
@@ -207,7 +206,7 @@ export default function BlockLoop({ label, pauseLabel, playLabel }: { label: str
     <div className="relative">
       {/* The button stays outside role="img", whose children screen readers skip. */}
       <div ref={stageRef} role="img" aria-label={label} className="relative aspect-[1/0.9] w-full">
-        <svg ref={linksRef} aria-hidden="true" className="absolute inset-0 h-full w-full overflow-visible stroke-accent/35 [stroke-linecap:round] [stroke-width:1.5]" />
+        <div ref={linksRef} className="absolute inset-0" />
         <div ref={blocksRef} className="absolute inset-0" />
       </div>
       {/* Reduced motion rests on the still cat, so there is nothing to pause. */}
