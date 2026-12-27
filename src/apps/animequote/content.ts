@@ -3,11 +3,10 @@ import type { Locale } from "@/i18n/config";
 /*
  * Landing content, ported from /Volumes/Neko/webs/quote-anime/src/lib/constants.ts
  * and its components. Spanish is the original; English is a translation.
+ * The original's 4.5 store ratings are left out: the public store pages don't show them.
  */
 
 const IMG = "/apps/animequote";
-
-export const RATINGS = { googlePlay: 4.5, appStore: 4.5 };
 
 const es = {
   meta: {
