@@ -64,7 +64,8 @@ for (const [prefix, slug, pdf] of categories) {
     return {
       id: q.id,
       section: q.section ?? null,
-      topic: q.topic ?? null,
+      // The app keeps the PDF's line breaks: without this, the filter lists one topic several times.
+      topic: q.topic?.replace(/\s+/g, " ").trim() || null,
       q: q.title.trim(),
       options: q.options.map((o) => o.trim()),
       answer,

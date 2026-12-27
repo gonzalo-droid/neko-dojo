@@ -1,7 +1,22 @@
 // npm run test:mtc: a shared result opens as the same challenge, and a tampered link opens as none.
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { registerHooks } from "node:module";
 import { test } from "node:test";
-import { challengeQuery, parseChallenge } from "../src/lib/mtc.ts";
+
+// The site's modules import each other as "@/lib/x" or "./x", without extension; Node alone can't resolve those.
+const SRC = new URL("../src/", import.meta.url).href;
+registerHooks({
+  resolve(name, context, next) {
+    const alias = name.startsWith("@/");
+    if (!alias && !(name.startsWith(".") && context.parentURL?.startsWith(SRC))) return next(name, context);
+    const base = alias ? new URL(name.slice(2), SRC) : new URL(name, context.parentURL);
+    const file = ["", ".ts", "/index.ts"].map((end) => `${base}${end}`).find((url) => /\.\w+$/.test(url) && existsSync(new URL(url)));
+    return next(file ?? name, context);
+  },
+});
+const { MTC_CATEGORIES, challengeQuery, parseChallenge } = await import("../src/lib/mtc.ts");
+const { loadQuestions, topicsOf } = await import("../src/lib/mtc-server.ts");
 
 const parse = (query) => parseChallenge(new URLSearchParams(query));
 
@@ -12,5 +27,12 @@ test("a shared result round-trips", () => {
 test("invalid challenges are ignored", () => {
   for (const q of ["", "cat=a-i", "cat=zzz&reto=36-40", "cat=a-i&reto=41-40", "cat=a-i&reto=1-4", "cat=a-i&reto=1-101", "cat=a-i&reto=<b>-40"]) {
     assert.equal(parse(q), null, q);
+  }
+});
+
+test("no bank offers the same topic twice in its filter", () => {
+  for (const { slug } of MTC_CATEGORIES) {
+    const topics = topicsOf(loadQuestions(slug)).map((name) => name.replace(/\s+/g, " "));
+    assert.equal(new Set(topics).size, topics.length, slug);
   }
 });
