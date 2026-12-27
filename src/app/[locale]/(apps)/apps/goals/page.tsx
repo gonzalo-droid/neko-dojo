@@ -29,7 +29,7 @@ export default async function GoalsPage({ params }: LocaleParams) {
   const C = 2 * Math.PI * R;
 
   return (
-    <AppChrome app={app} locale={locale} nav={c.nav}>
+    <AppChrome app={app} locale={locale} screen="bg-canvas" nav={c.nav}>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 md:grid-cols-[1.15fr_1fr] md:pt-20">
           {/* Title, promise and action in one block; the mockup sits beside it, not below a gap. */}
           <div>

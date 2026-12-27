@@ -28,7 +28,7 @@ export default async function SubTrackPage({ params }: LocaleParams) {
   const t = getDictionary(locale);
   const es = locale === "es";
   return (
-    <AppChrome app={app} locale={locale} nav={[{ href: "#lista", label: es ? "Lista de espera" : "Waitlist" }]}>
+    <AppChrome app={app} locale={locale} screen="bg-canvas" nav={[{ href: "#lista", label: es ? "Lista de espera" : "Waitlist" }]}>
       <section className="mx-auto max-w-3xl px-4 pb-16 pt-14 sm:px-6 md:pt-20">
         <StatusBadge status={app.status} label={t.status[app.status]} className="text-ink" />
         <h1 className="mt-6 font-display text-5xl font-bold leading-[0.95] tracking-tight text-ink md:text-7xl">{app.tagline[locale]}</h1>

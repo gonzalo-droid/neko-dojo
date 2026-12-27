@@ -32,7 +32,9 @@ export default async function RootLayout({
   // its own theme cookie in its layout, so only its pages are rendered per request.
   return (
     // suppressHydrationWarning: StudioThemeScript sets data-theme on <html> before React hydrates.
-    <html lang={htmlLang[locale]} className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    // viewTransitionName, written out: otherwise React drops the page you leave from the app
+    // transitions, and the new one shows around the card before it has grown (see AppMorph).
+    <html lang={htmlLang[locale]} className={inter.variable} style={{ viewTransitionName: "root" }} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <StudioThemeScript />
         {children}

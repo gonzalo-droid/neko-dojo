@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { getApp } from "@/content/apps";
 import { ANIMEQUOTE_INSTAGRAM_URL, CONTACT_EMAIL, SITE_URL } from "@/content/site";
 import { localizePath } from "@/i18n/config";
+import { AppScreen } from "@/components/shared/AppMorph";
 import { aqContent } from "@/apps/animequote/content";
 import Header from "@/apps/animequote/components/Header";
 import Hero from "@/apps/animequote/components/Hero";
@@ -53,6 +54,7 @@ export default async function AnimeQuotePage({ params }: LocaleParams) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <AppScreen slug={app.slug} bg="bg-canvas" />
       <Header c={c} locale={locale} studioLabel={t.common.backToStudio} allAppsLabel={t.common.allApps} mainNavLabel={t.a11y.mainNav} lang={t.languageSwitch} />
       <main id="main">
         <Hero c={c} playUrl={playUrl} appStoreUrl={appStoreUrl} />

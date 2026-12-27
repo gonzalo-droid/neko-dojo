@@ -11,6 +11,7 @@ import { mobileApplication } from "@/lib/structured-data";
 import JsonLd from "@/components/shared/JsonLd";
 import { categories, mtcContent } from "@/apps/mtcquiz/content";
 import AppChrome from "@/components/app/AppChrome";
+import AppMorph from "@/components/shared/AppMorph";
 import StoreButtons from "@/components/app/StoreButtons";
 import FaqList from "@/components/shared/FaqList";
 import StatusBadge from "@/components/shared/StatusBadge";
@@ -71,6 +72,7 @@ export default async function MtcQuizPage({ params }: LocaleParams) {
     <AppChrome
       app={app}
       locale={locale}
+      screen="bg-canvas"
       nav={[...(faq.length ? c.nav : c.nav.filter((n) => n.href !== "#faq")), { href: localizePath(locale, MTC_BASE), label: c.simulator.nav }]}
     >
       {appLd && <JsonLd data={appLd} />}
@@ -97,7 +99,9 @@ export default async function MtcQuizPage({ params }: LocaleParams) {
           <p className="mt-8 max-w-lg border-l-4 border-accent2 pl-4 text-sm leading-relaxed text-ink">{c.disclaimer}</p>
         </div>
         <div className="mx-auto w-full max-w-[17rem] md:max-w-[19rem]">
-          <Phone src={c.heroShot.src} alt={c.heroShot.alt} sizes="(min-width: 768px) 19rem, 17rem" priority />
+          <AppMorph slug={app.slug} part="phone">
+            <Phone src={c.heroShot.src} alt={c.heroShot.alt} sizes="(min-width: 768px) 19rem, 17rem" priority />
+          </AppMorph>
         </div>
       </section>
 

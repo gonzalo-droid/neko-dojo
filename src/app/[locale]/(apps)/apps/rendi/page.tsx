@@ -80,7 +80,7 @@ export default async function RendiPage({ params }: LocaleParams) {
   const img = (name: string) => `/apps/rendi/${name}-${locale}.webp`;
   const waitlist = isFormsConnected();
   return (
-    <AppChrome app={app} locale={locale} nav={c.nav} actions={<ThemeToggle toLight={t.theme.toLight} toDark={t.theme.toDark} />}>
+    <AppChrome app={app} locale={locale} screen="bg-canvas" nav={c.nav} actions={<ThemeToggle toLight={t.theme.toLight} toDark={t.theme.toDark} />}>
       <section className={`${wrap} grid items-end gap-10 pt-8 md:grid-cols-[1.3fr_1fr] md:gap-12 md:pt-14`}>
         <div className="md:self-center md:pb-14">
           <StatusBadge status={app.status} label={t.status[app.status]} className="text-ink" />

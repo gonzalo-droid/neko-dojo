@@ -3,6 +3,7 @@ import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import type { AppEntry } from "@/content/apps";
 import AppIcon from "@/components/shared/AppIcon";
+import AppMorph, { AppScreen } from "@/components/shared/AppMorph";
 import LanguageSwitch from "@/components/shared/LanguageSwitch";
 import BackToStudio from "@/components/shared/BackToStudio";
 import AppFooter, { type FooterLinks } from "./AppFooter";
@@ -17,19 +18,23 @@ type Props = {
   actions?: React.ReactNode;
   /** Footer links when they differ from nav, or "short" to leave out the download and page links. */
   footer?: FooterLinks | "short";
+  /** Landing only: background class of its opening section, the colour its studio card opens into. */
+  screen?: string;
 };
 
 /** Minimal bar and footer in the app's own identity, with a quiet link back to the studio. */
-export default function AppChrome({ app, locale, children, nav = [], actions, footer }: Props) {
+export default function AppChrome({ app, locale, children, nav = [], actions, footer, screen }: Props) {
   const t = getDictionary(locale);
   const base = `/apps/${app.slug}`;
+  const icon = <AppIcon app={app} size={32} />;
   return (
     <>
+      {screen && <AppScreen slug={app.slug} bg={screen} />}
       <header className="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6">
-          <BackToStudio href={localizePath(locale)} label={t.common.backToStudio} hint={t.common.allApps} />
+          <BackToStudio href={`${localizePath(locale)}#${app.slug}`} label={t.common.backToStudio} hint={t.common.allApps} />
           <Link href={localizePath(locale, base)} className="flex min-w-0 items-center gap-2.5 font-display text-lg font-bold text-ink">
-            <AppIcon app={app} size={32} />
+            {screen ? <AppMorph slug={app.slug} part="icon">{icon}</AppMorph> : icon}
             {app.name}
           </Link>
           {nav.length > 0 && (
