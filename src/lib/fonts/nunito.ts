@@ -1,8 +1,7 @@
 import localFont from "next/font/local";
 
 export const nunito = localFont({
-  // shortcut: full TTF (132 KB), replace it with a Latin woff2 subset when fonttools is available.
-  src: "./files/nunito-800-normal.ttf",
+  src: "./files/nunito-latin-800-normal.woff2",
   weight: "800",
   style: "normal",
   variable: "--font-nunito",
