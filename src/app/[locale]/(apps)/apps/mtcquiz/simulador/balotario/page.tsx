@@ -11,7 +11,7 @@ import Image from "next/image";
 import { CAT_IMAGE, MTC_BASE, MTC_CATEGORIES, catImage, pdfPath } from "@/lib/mtc";
 import { loadQuestions } from "@/lib/mtc-server";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
-import { AppCta, SimulatorNotice, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
@@ -32,7 +32,7 @@ export default async function BankIndexPage({ params }: LocaleParams) {
   const c = simulatorContent[locale];
 
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer={simulatorFooter(locale)}>
       <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6">
         <Breadcrumbs
           locale={locale}

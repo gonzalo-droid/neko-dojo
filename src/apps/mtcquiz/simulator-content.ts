@@ -21,6 +21,7 @@ const es = {
     examTitle: "Simulacro en curso — Simulador MTC",
   },
   breadcrumb: { simulator: "Simulador MTC", bank: "Balotario", pdfs: "PDF" },
+  footerTitle: "Practica",
   hero: {
     eyebrow: "Simulador del examen de brevete",
     sampleLabel: "Pregunta de ejemplo",
@@ -195,6 +196,7 @@ const en: SimulatorContent = {
     examTitle: "Practice exam in progress — MTC simulator",
   },
   breadcrumb: { simulator: "MTC simulator", bank: "Question bank", pdfs: "PDFs" },
+  footerTitle: "Practice",
   hero: {
     eyebrow: "Peru driver's license test simulator",
     sampleLabel: "Sample question",

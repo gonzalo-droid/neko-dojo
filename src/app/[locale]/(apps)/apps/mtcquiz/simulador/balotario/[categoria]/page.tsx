@@ -10,7 +10,7 @@ import { CAT_IMAGE, IMG_BASE, MTC_BASE, MTC_CATEGORIES, catImage, getCategory, p
 import { loadQuestions, topicsOf } from "@/lib/mtc-server";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
 import BankFilter from "@/apps/mtcquiz/simulator/BankFilter";
-import { AppCta, SimulatorNotice, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
@@ -48,7 +48,7 @@ export default async function BankPage({ params }: Params) {
   const examHref = `${localizePath(locale, `${MTC_BASE}/examen`)}?cat=${cat.slug}&modo=exam`;
 
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer={simulatorFooter(locale)}>
       <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
         <Breadcrumbs
           locale={locale}

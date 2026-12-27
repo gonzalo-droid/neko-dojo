@@ -10,7 +10,7 @@ import { SITE_URL } from "@/content/site";
 import { MTC_BASE, SIGNS_PATH } from "@/lib/mtc";
 import { searchContent } from "@/apps/mtcquiz/search-content";
 import { GUIDE_CHECKED, GUIDE_SOURCES, guideContent } from "@/apps/mtcquiz/guide-content";
-import { AppCta, SimulatorNotice, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, SimulatorNotice, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FaqList from "@/components/shared/FaqList";
@@ -56,7 +56,7 @@ export default async function GuidePage({ params }: LocaleParams) {
   const h2 = "font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl";
 
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer={simulatorFooter(locale)}>
       <JsonLd
         data={{
           "@context": "https://schema.org",

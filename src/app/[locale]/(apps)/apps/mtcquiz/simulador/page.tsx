@@ -18,7 +18,7 @@ import ProgressPanel from "@/apps/mtcquiz/simulator/ProgressPanel";
 import {
   AppCta,
   SimulatorNotice,
-  simulatorNav,
+  simulatorFooter, simulatorNav,
 } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
@@ -59,7 +59,7 @@ export default async function SimulatorPage({ params }: LocaleParams) {
     loadQuestions("a-i").find((q) => q.id === 100) ?? loadQuestions("a-i")[0];
 
   return (
-    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)}>
+    <AppChrome app={app} locale={locale} nav={simulatorNav(locale)} footer={simulatorFooter(locale)}>
       <JsonLd
         data={{
           "@context": "https://schema.org",

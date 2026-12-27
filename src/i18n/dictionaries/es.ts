@@ -234,6 +234,12 @@ const es = {
   footer: {
     rights: "Todos los derechos reservados.",
     builtBy: "Sitio desarrollado por",
+    explore: "Explora",
+    help: "Ayuda",
+    freeTool: "Herramienta gratis",
+    theStudio: "El estudio",
+    email: "Correo",
+    cookies: "Preferencias de cookies",
   },
 };
 
