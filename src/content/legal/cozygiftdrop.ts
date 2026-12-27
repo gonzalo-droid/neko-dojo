@@ -4,7 +4,8 @@ import type { LegalDoc } from "./types";
 
 /*
  * Cozy Gift Drop documents, taken from public/privacy.html and public/terms.html of the game repo.
- * Only the contact email, the studio name and the document URLs were adapted to this site.
+ * The contact email, the studio name and the document URLs were adapted to this site. The combo ranking and
+ * when records are uploaded were added here from the game code (1.0.4): privacy.html does not have them yet.
  */
 
 const privacyEs: LegalDoc = {
@@ -23,8 +24,8 @@ const privacyEs: LegalDoc = {
         {
           list: [
             "Firebase Authentication (Google Sign-In y Sign in with Apple): Si eliges iniciar sesión con Google o Apple, procesamos tu identificador único de usuario (UID), el nombre visible y el correo electrónico asociado a tu cuenta (incluido el correo privado reenviado si utilizas Ocultar mi correo de Apple) únicamente para autenticar tu sesión y proteger tus registros.",
-            "Cloud Firestore (Perfil y Ranking Global): Cuando juegas con una sesión iniciada, almacenamos tu perfil de jugador en la colección profiles (UID, apodo público elegido de 1 a 16 caracteres y fecha de actualización) y tu mejor puntuación en la colección leaderboard (UID, apodo, mejor puntuación, nivel máximo de dulce alcanzado y fecha) únicamente al finalizar una partida.",
-            "Almacenamiento local en el dispositivo: Sin necesidad de cuenta, la app guarda localmente en tu dispositivo preferencias y progreso de juego (récord local, estado de la partida en curso, monedas, racha diaria, reto diario, temas, stickers, historial de últimas 5 partidas y ajustes de sonido/vibración/brillo).",
+            "Cloud Firestore (Perfil y Ranking Global): Cuando juegas con una sesión iniciada, almacenamos tu perfil de jugador en la colección profiles (UID, apodo público elegido de 1 a 16 caracteres y fecha de actualización), tu mejor puntuación en la colección leaderboard (UID, apodo, mejor puntuación, nivel máximo de dulce alcanzado y fecha) y tu mejor combo en la colección combo_leaderboard (UID, apodo, mejor combo, nivel máximo de dulce alcanzado y fecha). El perfil se guarda al iniciar sesión o al cambiar tu apodo. Tus récords se suben al finalizar una partida, al iniciar sesión (incluidos los que hiciste como invitado), al abrir el juego con la sesión iniciada si tus récords locales superan a los guardados, y al pulsar Actualizar ranking. Tu apodo y tus récords son visibles para otras personas en los rankings de Puntos y Combos.",
+            "Almacenamiento local en el dispositivo: Sin necesidad de cuenta, la app guarda localmente en tu dispositivo preferencias y progreso de juego (récord local, mejor combo, estado de la partida en curso, monedas, racha diaria, reto diario, temas, stickers, historial de últimas 5 partidas y ajustes de sonido/vibración/brillo).",
           ],
         },
       ],
@@ -54,7 +55,7 @@ const privacyEs: LegalDoc = {
             "Confirma la advertencia y, si es necesario por seguridad, completa la breve reautenticación con Google o Apple.",
           ],
         },
-        `Esta acción borra inmediatamente tu perfil en Firestore (profiles), tu entrada en el ranking global (leaderboard), tu usuario en Firebase Authentication y todo el progreso almacenado localmente en el dispositivo. Si necesitas asistencia adicional para eliminar datos, escríbenos a ${CONTACT_EMAIL}.`,
+        `Esta acción borra inmediatamente tu perfil en Firestore (profiles), tus entradas en los rankings globales de puntos (leaderboard) y de combos (combo_leaderboard), tu usuario en Firebase Authentication y todo el progreso almacenado localmente en el dispositivo. Si necesitas asistencia adicional para eliminar datos, escríbenos a ${CONTACT_EMAIL}.`,
       ],
     },
     {
@@ -95,8 +96,8 @@ const privacyEn: LegalDoc = {
         {
           list: [
             "Firebase Authentication (Google Sign-In & Sign in with Apple): If you choose to sign in with Google or Apple, we process your unique user ID (UID), display name, and account email address (including Apple's private relay email when using Hide My Email) strictly to authenticate your session and protect your records.",
-            "Cloud Firestore (Profile & Global Leaderboard): While signed in, we store your player profile in the profiles collection (UID, public nickname of 1–16 characters, and update timestamp) and your highest score in the leaderboard collection (UID, nickname, best score, highest item tier reached, and timestamp) only when a match ends.",
-            "Local Device Storage: Whether signed in or playing as a guest, the app stores game progress and preferences locally on your device (local high score, active session state, coins, daily streak, daily challenge progress, themes, stickers, last 5 completed matches, and sound/haptics/glitter settings).",
+            "Cloud Firestore (Profile & Global Leaderboard): While signed in, we store your player profile in the profiles collection (UID, public nickname of 1–16 characters, and update timestamp), your highest score in the leaderboard collection (UID, nickname, best score, highest item tier reached, and timestamp), and your best combo in the combo_leaderboard collection (UID, nickname, best combo, highest item tier reached, and timestamp). Your profile is saved when you sign in or change your nickname. Your records are uploaded when a match ends, when you sign in (including records you set as a guest), when you open the game while signed in if your local records beat the saved ones, and when you tap Refresh ranking. Your nickname and records are visible to other people in the Score and Combos rankings.",
+            "Local Device Storage: Whether signed in or playing as a guest, the app stores game progress and preferences locally on your device (local high score, best combo, active session state, coins, daily streak, daily challenge progress, themes, stickers, last 5 completed matches, and sound/haptics/glitter settings).",
           ],
         },
       ],
@@ -126,7 +127,7 @@ const privacyEn: LegalDoc = {
             "Confirm the prompt and, when required for security, complete the quick Google or Apple re-authentication step.",
           ],
         },
-        `Confirming deletion permanently removes your Firestore profile (profiles), your global leaderboard entry (leaderboard), your Firebase Authentication user, and all local progress on the device. For any assistance with data deletion, contact ${CONTACT_EMAIL}.`,
+        `Confirming deletion permanently removes your Firestore profile (profiles), your entries in the global score (leaderboard) and combo (combo_leaderboard) rankings, your Firebase Authentication user, and all local progress on the device. For any assistance with data deletion, contact ${CONTACT_EMAIL}.`,
       ],
     },
     {

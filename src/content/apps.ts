@@ -453,7 +453,7 @@ export const apps: AppEntry[] = [
         en: "A Cozy Gift Drop match with treats in the jar during Fever Mode",
       },
     },
-    legal: { mode: "live", privacy: "2026-11-17", terms: "2026-11-17" },
+    legal: { mode: "live", privacy: "2026-12-27", terms: "2026-11-17" },
     support: {
       faq: {
         es: [
