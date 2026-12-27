@@ -4,11 +4,11 @@ import { apps, isIndexable } from "@/content/apps";
 import { about } from "@/content/about";
 import { SITE_URL } from "@/content/site";
 import { getPosts } from "@/lib/blog";
-import { externalOriginal } from "@/lib/metadata";
+import { externalOriginal, isSpanishOnly } from "@/lib/metadata";
 import { PRACTICE_PAGES, isPracticeSlug } from "@/apps/mtcquiz/search-content";
 import { MTC_BASE, MTC_CATEGORIES, SIGNS_PATH, practicePath } from "@/lib/mtc";
 
-/** Every public page in both languages, with hreflang alternates (x-default = Spanish). Drafts and placeholder pages are left out, and so are Spanish pages whose original lives elsewhere. */
+/** Every public page in both languages, with hreflang alternates (x-default = Spanish). Drafts and placeholder pages are left out, and so are Spanish pages whose original lives elsewhere and English copies of Spanish-only content. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = ["/", "/studio", "/about", "/blog", "/support", "/legal"];
   for (const app of apps) {
@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) => {
     // The Spanish original lives on another site: list only the English copy, without alternates.
     if (externalOriginal(path)) return [{ url: url("en", path), ...(modified[path] ? { lastModified: modified[path] } : {}) }];
+    if (isSpanishOnly(path)) return [{ url: url("es", path) }];
     return locales.map((locale) => ({
       url: url(locale, path),
       ...(modified[path] ? { lastModified: modified[path] } : {}),

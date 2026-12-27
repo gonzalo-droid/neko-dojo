@@ -17,6 +17,8 @@ registerHooks({
 });
 const { MTC_CATEGORIES, challengeQuery, parseChallenge } = await import("../src/lib/mtc.ts");
 const { loadQuestions, topicsOf } = await import("../src/lib/mtc-server.ts");
+const { pageMetadata } = await import("../src/lib/metadata.ts");
+const { default: sitemap } = await import("../src/app/sitemap.ts");
 
 const parse = (query) => parseChallenge(new URLSearchParams(query));
 
@@ -35,4 +37,22 @@ test("no bank offers the same topic twice in its filter", () => {
     const topics = topicsOf(loadQuestions(slug)).map((name) => name.replace(/\s+/g, " "));
     assert.equal(new Set(topics).size, topics.length, slug);
   }
+});
+
+const BANKS = "/apps/mtcquiz/simulador/balotario";
+
+test("an English bank names the Spanish page as its original", () => {
+  const alternates = (locale, path) => pageMetadata({ locale, path, title: "t", description: "d" }).alternates;
+  for (const locale of ["es", "en"]) {
+    assert.deepEqual(alternates(locale, `${BANKS}/b-iib`), { canonical: `${BANKS}/b-iib`, languages: undefined }, locale);
+  }
+  // The list of banks is translated: each language keeps its own page.
+  assert.equal(alternates("en", BANKS).canonical, `/en${BANKS}`);
+  assert.equal(alternates("en", BANKS).languages.es, BANKS);
+});
+
+test("the sitemap lists each bank once, in Spanish, and the list of banks in both languages", () => {
+  const paths = sitemap().map((entry) => new URL(entry.url).pathname).filter((path) => path.includes(BANKS));
+  assert.deepEqual(paths.filter((path) => path.startsWith("/en/")), [`/en${BANKS}`]);
+  assert.equal(paths.filter((path) => !path.startsWith("/en/")).length, 10);
 });

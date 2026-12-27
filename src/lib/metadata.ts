@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { defaultLocale, locales, localizePath, ogLocale, type Locale } from "@/i18n/config";
 import { apps } from "@/content/apps";
 import { tagline } from "@/content/site";
+import { MTC_BASE } from "@/lib/mtc";
 
 /**
  * Spanish pages whose original lives on another site (copied legal documents, e.g. MTCQuiz).
@@ -12,6 +13,12 @@ export function externalOriginal(path: string): string | undefined {
   const app = m ? apps.find((a) => a.slug === m[1]) : undefined;
   return m && app?.legal.mode === "live" ? app.legal.publishedAt?.[m[2] as "privacy" | "terms"] : undefined;
 }
+
+/**
+ * The MTC question banks are in Spanish on the English pages too, so Google takes those for copies.
+ * They stay open for visitors, but their canonical is the Spanish page, and only that one is in the sitemap.
+ */
+export const isSpanishOnly = (path: string) => path.startsWith(`${MTC_BASE}/balotario/`);
 
 /** Static share image (scripts/og-images.mjs) of the app the page belongs to, or the studio's. */
 function shareImage(locale: Locale, path: string) {
@@ -37,15 +44,16 @@ type Options = {
 export function pageMetadata({ locale, path, title, description, siteName, noindex, image }: Options): Metadata {
   const share = image ?? shareImage(locale, path);
   const original = externalOriginal(path);
-  // No hreflang when the Spanish version is not canonical here: it would point at a non-canonical page.
-  const languages: Record<string, string> | undefined = original
+  const spanishOnly = isSpanishOnly(path);
+  // No hreflang when one of the two versions is not canonical here: it would point at a non-canonical page.
+  const languages: Record<string, string> | undefined = original || spanishOnly
     ? undefined
     : { ...Object.fromEntries(locales.map((l) => [l, localizePath(l, path)])), "x-default": localizePath(defaultLocale, path) };
 
   return {
     title,
     description,
-    alternates: { canonical: (locale === "es" && original) || localizePath(locale, path), languages },
+    alternates: { canonical: (locale === "es" && original) || localizePath(spanishOnly ? "es" : locale, path), languages },
     openGraph: {
       title,
       description,
