@@ -403,6 +403,14 @@ html:has(.theme-studio)::view-transition-group(.app-phone) { animation-duration:
 ::view-transition-old(.app-card) { animation: app-out 120ms 280ms both; }
 ::view-transition-new(.app-card) { animation: app-in 150ms 130ms both; }
 
+/* Light/dark: the new theme opens in a circle from the button (ThemeToggle). After the rules above, to win over them. */
+@keyframes theme-wipe {
+  from { clip-path: circle(0 at var(--wipe-at)); }
+  to { clip-path: circle(var(--wipe-radius) at var(--wipe-at)); }
+}
+html[data-wipe]::view-transition-old(root) { animation: none; }
+html[data-wipe]::view-transition-new(root) { animation: theme-wipe 500ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
 /* No motion for whoever asks for less, nor where the browser cannot tell the pieces apart (before Chrome 125 and Safari 18.2). */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }

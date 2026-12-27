@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { STUDIO_THEME_KEY } from "./StudioThemeScript";
 
 type Theme = "light" | "dark";
@@ -27,20 +27,36 @@ const getServerSnapshot = (): Theme => "light";
 /** Sun/moon button for the studio. The icon is chosen by CSS, so it is right from the first paint. */
 export default function ThemeToggle({ toLight, toDark, className = "" }: { toLight: string; toDark: string; className?: string }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const wipe = useRef<ViewTransition>(null);
 
   // Entering the studio by client navigation from a page that did not run the script.
   useEffect(() => {
     document.documentElement.dataset.theme = saved() ?? "light";
   }, []);
 
-  const toggle = () => {
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next: Theme = theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem(STUDIO_THEME_KEY, next);
     } catch {
       /* private mode: the choice lasts for this page only */
     }
+    const root = document.documentElement;
+    const apply = () => {
+      root.dataset.theme = next;
+    };
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+    // The new theme opens in a circle from the button (theme-wipe in globals.css).
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    const x = left + width / 2, y = top + height / 2;
+    root.style.setProperty("--wipe-at", `${x}px ${y}px`);
+    root.style.setProperty("--wipe-radius", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+    root.dataset.wipe = "";
+    const current = (wipe.current = document.startViewTransition(apply));
+    current.finished.finally(() => {
+      // A second click ends the first one early: only the latest cleans up.
+      if (wipe.current === current) delete root.dataset.wipe;
+    });
   };
 
   return (
