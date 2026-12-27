@@ -3,8 +3,7 @@ import type { Locale } from "@/i18n/config";
 /** Names, order and rules come from the game code (items.ts, christmas.ts, dailyChallenges.ts, translations.ts). */
 export const cozyContent = {
   es: {
-    nav: [{ href: "#dulces", label: "Los dulces" }, { href: "#como-se-juega", label: "Cómo se juega" }, { href: "#lista", label: "Lista de espera" }],
-    soon: "Próximamente.",
+    nav: [{ href: "#dulces", label: "Los dulces" }, { href: "#como-se-juega", label: "Cómo se juega" }, { href: "#descarga", label: "Descargar" }],
     playAlt: "Partida en Modo Fiebre con dulces apilados en el frasco",
     comboAlt: "Aviso de combo 8x durante una partida",
     chainTitle: "Once dulces hasta el Árbol Estelar",
@@ -23,12 +22,9 @@ export const cozyContent = {
       { title: "Ranking Global", body: "Juega como invitado o inicia sesión con Google o Apple para publicar tu mejor puntuación." },
       { title: "Comparte tu partida", body: "Guarda o comparte la repetición y la tarjeta con tu puntuación." },
     ],
-    waitTitle: "Avísame cuando salga",
-    waitBody: "Cozy Gift Drop todavía no está en las tiendas. Deja tu correo y te escribimos en el lanzamiento.",
   },
   en: {
-    nav: [{ href: "#dulces", label: "The treats" }, { href: "#como-se-juega", label: "How to play" }, { href: "#lista", label: "Waitlist" }],
-    soon: "Coming soon.",
+    nav: [{ href: "#dulces", label: "The treats" }, { href: "#como-se-juega", label: "How to play" }, { href: "#descarga", label: "Download" }],
     playAlt: "A match in Fever Mode with treats piled up in the jar",
     comboAlt: "A 5x combo alert during a match",
     chainTitle: "Eleven treats to the Starlight Tree",
@@ -47,7 +43,5 @@ export const cozyContent = {
       { title: "Global Leaderboard", body: "Play as a guest, or sign in with Google or Apple to post your best score." },
       { title: "Share your match", body: "Save or share the replay and a card with your score." },
     ],
-    waitTitle: "Tell me when it's out",
-    waitBody: "Cozy Gift Drop isn't in the stores yet. Leave your email and we'll write when it launches.",
   },
 } satisfies Record<Locale, unknown>;
