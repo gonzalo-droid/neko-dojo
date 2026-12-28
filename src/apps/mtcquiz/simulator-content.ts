@@ -143,6 +143,12 @@ const es = {
   },
   /** On the class B pages: before, inside and after the link to the resolution. */
   motoBank: ["El MTC ", "aprobó estas preguntas en 2020", " para motos y mototaxis. Confirma en tu municipalidad que usan este balotario y no el de 2017."],
+  /** At the end of the B-IIb bank. */
+  bank2017: {
+    title: "Preguntas del balotario de 2017",
+    lead: "Son las que tenía la B-IIb antes del balotario de 2020. Las dejamos por si buscabas una de ellas: el simulacro ya no las usa.",
+    open: (count: number) => `Ver las ${count} preguntas de 2017`,
+  },
   bank: {
     title: "Balotario completo",
     lead: "Todas las preguntas oficiales por categoría, con la respuesta correcta marcada.",
@@ -321,6 +327,11 @@ const en: SimulatorContent = {
     stripNote: "Free, with your mistakes to review.",
   },
   motoBank: ["The MTC ", "approved these questions in 2020", " for motorcycles and motorcycle taxis. Check with your municipality that it uses this bank and not the 2017 one."],
+  bank2017: {
+    title: "Questions from the 2017 bank",
+    lead: "The ones the B-IIb had before the 2020 bank. We keep them in case you were looking for one: the practice exam no longer uses them.",
+    open: (count: number) => `See the ${count} questions from 2017`,
+  },
   bank: {
     title: "Full question bank",
     lead: "Every official question by category, with the right answer marked.",
