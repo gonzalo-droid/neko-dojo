@@ -86,22 +86,15 @@ export function AppStrip({ locale }: { locale: Locale }) {
   );
 }
 
-/** On the class B pages: their bank is the 2017 one, and most of the questions the MTC approved in 2020 are in the A-I bank. */
-export function OldBankNotice({ locale }: { locale: Locale }) {
-  const c = simulatorContent[locale].oldBank;
-  const [before, approved, after] = c.body;
+/** On the class B pages: which bank this is, because the 2017 PDFs are still around. */
+export function MotoBankNote({ locale }: { locale: Locale }) {
+  const [before, approved, after] = simulatorContent[locale].motoBank;
   return (
-    <div role="note" className="rounded-2xl border border-accent2 bg-accent2/10 px-4 pb-1 pt-4 text-ink sm:px-5">
-      <p className="font-semibold">{c.title}</p>
-      <p className="mt-1 text-sm leading-relaxed">
-        {before}
-        <a href={MOTO_BANK_2020} target="_blank" rel="noopener" className="text-accent underline underline-offset-2">{approved}</a>
-        {after}
-      </p>
-      <Link href={`${localizePath(locale, `${MTC_BASE}/examen`)}?cat=a-i&modo=exam`} className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
-        {c.cta}
-      </Link>
-    </div>
+    <p className="mt-2 text-sm text-muted">
+      {before}
+      <a href={MOTO_BANK_2020} target="_blank" rel="noopener" className="font-semibold text-accent underline underline-offset-4">{approved}</a>
+      {after}
+    </p>
   );
 }
 

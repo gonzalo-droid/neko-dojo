@@ -18,9 +18,8 @@ const es = {
     title: "Simulacro MTC gratis: examen de brevete A1, A2B, A3C y B2B",
     description: `Simulador del examen de reglas de tránsito del MTC: ${N} preguntas en ${M} minutos, todas las categorías, balotario completo y PDF. Gratis y sin registro.`,
     bankTitle: (cat: MtcCategory, count: number) => `Balotario MTC ${both(cat.code)}${year(cat)}: ${count} preguntas con respuestas`,
-    // Only the class B questions carry their legal basis; most car ones don't.
     bankDescription: (cat: MtcCategory, count: number) =>
-      `Las ${count} preguntas del balotario oficial del MTC para la licencia ${both(cat.code)}, con la respuesta correcta ${cat.licenseClass === "B" ? "y su fundamento" : "marcada"}. Practica gratis con el simulacro.`,
+      `Las ${count} preguntas del balotario oficial del MTC para la licencia ${both(cat.code)}, con la respuesta correcta marcada. Practica gratis con el simulacro.`,
     pdfTitle: "Balotario MTC en PDF: todas las categorías",
     pdfDescription: "Descarga o mira los PDF del balotario oficial del MTC para las licencias A-I, A-II, A-III y B-II. Gratis, sin registro.",
     examTitle: "Simulacro en curso — Simulador MTC",
@@ -142,12 +141,8 @@ const es = {
     strip: "Estudia sin internet con MTCQuiz",
     stripNote: "Gratis, con repaso de tus errores.",
   },
-  oldBank: {
-    title: "Practica también con el A1 (A-I)",
-    /** Before, inside and after the link to the resolution. */
-    body: ["Estas preguntas son las del PDF de 2017. En 2020 el MTC ", "aprobó otro balotario", " para motos y mototaxis, y la mayoría de sus preguntas están en el A1. Confirma en tu municipalidad cuál usan en tu examen."],
-    cta: "Hacer el simulacro A1",
-  },
+  /** On the class B pages: before, inside and after the link to the resolution. */
+  motoBank: ["El MTC ", "aprobó estas preguntas en 2020", " para motos y mototaxis. Confirma en tu municipalidad que usan este balotario y no el de 2017."],
   bank: {
     title: "Balotario completo",
     lead: "Todas las preguntas oficiales por categoría, con la respuesta correcta marcada.",
@@ -175,7 +170,7 @@ const es = {
     view: "Ver",
     download: "Descargar",
     size: (mb: string) => `PDF · ${mb} MB`,
-    source: "Documentos publicados por el Ministerio de Transportes y Comunicaciones.",
+    source: "Documentos publicados por el Ministerio de Transportes y Comunicaciones. Los de motos y mototaxis salieron en El Peruano el 3 de marzo de 2020.",
   },
   categoriesNote: "Resumen referencial. Revisa los requisitos de cada licencia en gob.pe antes de tu trámite.",
   disclaimer:
@@ -187,7 +182,7 @@ const es = {
   faq: [
     { q: "¿Cuántas preguntas tiene el examen de reglas de tránsito del MTC?", a: `${N} preguntas de opción múltiple, y tienes ${M} minutos para responderlas, según el simulador oficial del MTC.` },
     { q: "¿Con cuántas respuestas correctas se aprueba?", a: `Con ${P} correctas de ${N}. En este simulador, el modo examen usa la misma regla; en el modo personalizado se aplica la misma proporción.` },
-    { q: "¿Las preguntas son las del examen real?", a: "Son las del balotario oficial que publica el MTC para cada categoría de licencia, sin cambios. En motos y mototaxis hay una diferencia: en 2020 el MTC aprobó otro balotario, y la mayoría de sus preguntas están en el A1. Si vas a sacar una de esas licencias, practica también con ese." },
+    { q: "¿Las preguntas son las del examen real?", a: "Son las del balotario oficial del MTC para cada categoría de licencia, sin cambios. Las de motos y mototaxis son las que aprobó en 2020: confirma en tu municipalidad que usan ese balotario." },
     { q: "¿Qué categoría de licencia necesito?", a: "La A1 (A-I) es para autos y camionetas particulares. Las A2 y A3 (A-II y A-III) son para conductores profesionales: taxis, buses y camiones. Las B2 (B-II) son para bicimotos, motos (B2B) y mototaxis (B2C). Cada una tiene su propio balotario." },
     { q: "¿Este simulador es oficial?", a: "No. Es un simulador independiente de Nekodojo y no está afiliado al MTC. Te ayuda a practicar con las mismas preguntas." },
     { q: "¿Se guarda mi progreso?", a: "Sí, pero solo en tu navegador: tus intentos y los errores que debes repasar. No necesitas cuenta y no se envía a ningún servidor." },
@@ -203,7 +198,7 @@ const en: SimulatorContent = {
     description: `Practice Peru's MTC traffic rules test: ${N} questions in ${M} minutes, every license category, the full question bank and PDFs. Free, no sign-up.`,
     bankTitle: (cat: MtcCategory, count: number) => `MTC ${both(cat.code)} question bank${year(cat)}: ${count} questions with answers`,
     bankDescription: (cat: MtcCategory, count: number) =>
-      `All ${count} questions in the official MTC question bank for the ${both(cat.code)} license, with the right answer ${cat.licenseClass === "B" ? "and its legal basis" : "marked"}. Practice free with the simulator.`,
+      `All ${count} questions in the official MTC question bank for the ${both(cat.code)} license, with the right answer marked. Practice free with the simulator.`,
     pdfTitle: "MTC question bank PDFs: every category",
     pdfDescription: "View or download the official MTC question bank PDFs for the A-I, A-II, A-III and B-II licenses. Free, no sign-up.",
     examTitle: "Practice exam in progress — MTC simulator",
@@ -325,11 +320,7 @@ const en: SimulatorContent = {
     strip: "Study offline with MTCQuiz",
     stripNote: "Free, with your mistakes to review.",
   },
-  oldBank: {
-    title: "Practice with the A1 (A-I) too",
-    body: ["These questions come from the 2017 PDF. In 2020 the MTC ", "approved another bank", " for motorcycles and motorcycle taxis, and most of its questions are in the A1 one. Check with your municipality which one your test uses."],
-    cta: "Take the A1 practice exam",
-  },
+  motoBank: ["The MTC ", "approved these questions in 2020", " for motorcycles and motorcycle taxis. Check with your municipality that it uses this bank and not the 2017 one."],
   bank: {
     title: "Full question bank",
     lead: "Every official question by category, with the right answer marked.",
@@ -356,7 +347,7 @@ const en: SimulatorContent = {
     view: "View",
     download: "Download",
     size: (mb: string) => `PDF · ${mb} MB`,
-    source: "Documents published by Peru's Ministry of Transport and Communications.",
+    source: "Documents published by Peru's Ministry of Transport and Communications. The motorcycle and motorcycle taxi ones came out in the official gazette, El Peruano, on March 3, 2020.",
   },
   categoriesNote: "Reference summary. Check each license's requirements on gob.pe before you apply.",
   disclaimer:
@@ -368,7 +359,7 @@ const en: SimulatorContent = {
   faq: [
     { q: "How many questions does the MTC traffic rules test have?", a: `${N} multiple-choice questions, with ${M} minutes to answer them, according to the MTC's official simulator.` },
     { q: "How many right answers do I need to pass?", a: `${P} out of ${N}. This simulator's exam mode uses the same rule; custom mode applies the same ratio.` },
-    { q: "Are these the questions from the real test?", a: "They are the official question bank the MTC publishes for each license category, unchanged. Motorcycles and motorcycle taxis are different: in 2020 the MTC approved another bank, and most of its questions are in the A1 one. If you're getting one of those licenses, practice with that one too." },
+    { q: "Are these the questions from the real test?", a: "They are the MTC's official question bank for each license category, unchanged. The motorcycle and motorcycle taxi ones are those it approved in 2020: check with your municipality that it uses that bank." },
     { q: "Which license category do I need?", a: "A1 (A-I) is for private cars and pickups. A2 and A3 (A-II and A-III) are for professional drivers: taxis, buses and trucks. B2 (B-II) is for mopeds, motorcycles (B2B) and motorcycle taxis (B2C). Each has its own question bank." },
     { q: "Is this simulator official?", a: "No. It's an independent Nekodojo simulator, not affiliated with the MTC. It helps you practice with the same questions." },
     { q: "Is my progress saved?", a: "Yes, but only in your browser: your attempts and the mistakes to review. No account needed, and nothing is sent to a server." },

@@ -55,7 +55,7 @@ test("a bank promises the legal basis only if its questions carry it", () => {
   }
 });
 
-test("the motorcycle banks, replaced by the MTC in 2020, never claim to be this year's", () => {
+test("the motorcycle banks date from 2020, so their titles never claim to be this year's", () => {
   for (const cat of MTC_CATEGORIES) {
     assert.equal(/20\d\d/.test(simulatorContent.es.meta.bankTitle(cat, 200)), cat.licenseClass === "A", cat.slug);
   }

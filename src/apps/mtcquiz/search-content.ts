@@ -4,8 +4,8 @@ import type { SignKind } from "@/lib/mtc-server";
 
 /**
  * Copy for the pages that answer a specific search: practice exam per license (simulacro/[categoria])
- * and road signs (senales-de-transito). Facts about licenses come from the official question bank
- * and say so; the fees and steps are left to gob.pe.
+ * and road signs (senales-de-transito). Facts about licenses come from the official question bank,
+ * gob.pe or the license regulation (DS 007-2016-MTC, changed by DS 012-2022-MTC for the B-IIb) and say so; the fees and steps are left to gob.pe.
  */
 const { questions: N, minutes: M, pass: P } = MTC_EXAM;
 
@@ -15,7 +15,7 @@ const { questions: N, minutes: M, pass: P } = MTC_EXAM;
  */
 export const PRACTICE_PAGES = {
   "a-i": [31, 35, 72, 100, 199],
-  "b-iib": [71, 40, 200, 203, 204],
+  "b-iib": [76, 39, 80, 198, 59],
 } as const satisfies Partial<Record<CategorySlug, readonly number[]>>;
 export type PracticeSlug = keyof typeof PRACTICE_PAGES;
 export const isPracticeSlug = (slug: string): slug is PracticeSlug => slug in PRACTICE_PAGES;
@@ -36,7 +36,6 @@ const es = {
     insideTitle: "Qué entra en el examen",
     inside: (total: number, images: number) =>
       `El simulacro toma ${N} preguntas al azar de un balotario de ${total}. ${images} de ellas traen imagen.`,
-    topicsLabel: "Preguntas del balotario por tema",
     samplesTitle: "Preguntas de muestra",
     samplesLead: "Salen del balotario oficial. Responde primero y luego mira la solución.",
     show: "Ver respuesta",
@@ -66,13 +65,13 @@ const es = {
         crumb: "Simulacro de moto B-IIb",
         h1: "Simulacro de examen de moto B-IIb",
         lead: `Practica el examen de reglas para tu licencia de moto B-IIb (B2B): ${N} preguntas, ${M} minutos y ${P} correctas para aprobar. Gratis y sin registro.`,
-        about: "La licencia B-IIb es para motocicletas, también con sidecar. Además de reglas de tránsito, su balotario pregunta por licencias, mecánica básica, placas y seguros.",
+        about: "La licencia B-IIb es para motocicletas, también con sidecar. Buena parte de su balotario son señales y reglas de tránsito. También pregunta por el casco, la postura y el frenado en moto, el SOAT y la licencia por puntos.",
         faq: [
-          { q: "¿El examen de moto es igual al de auto?", a: "El formato es el mismo. En 2020 el MTC aprobó otro balotario para motos y mototaxis, y la mayoría de sus preguntas están también en el A1, el de autos. Por eso conviene practicar con los dos." },
+          { q: "¿El examen de moto es igual al de auto?", a: "El formato es el mismo y la mayoría de las preguntas están también en el A1, el de autos. El balotario de moto suma otras, como el uso del casco, cuántas personas puedes llevar y cómo frenar." },
           { q: "¿Con cuántas correctas apruebo?", a: `Con ${P} de ${N}, en ${M} minutos como máximo.` },
-          { q: "¿Qué puedo manejar con la B-IIb?", a: "Según el balotario de 2017, vehículos de las categorías L3 y L4: motocicletas y motocicletas con sidecar. Para mototaxi la licencia es la B-IIc." },
-          { q: "¿Qué edad y estudios piden?", a: "Según el balotario de 2017, 18 años como mínimo y primaria completa. Confirma los requisitos y el costo en gob.pe y en tu municipalidad antes de tu trámite." },
-          { q: "¿Cuánto dura la licencia de moto?", a: "Según el balotario de 2017, las licencias de clase B tienen una vigencia de 5 años." },
+          { q: "¿Qué puedo manejar con la B-IIb?", a: "Según el reglamento de licencias, motos, motos con sidecar y cuatriciclos (categorías L3, L4 y L7), para uso particular o para llevar mercancías. También lo que permite la B-IIa, como las bicimotos. Para mototaxi la licencia es la B-IIc." },
+          { q: "¿Qué edad y estudios piden?", a: "18 años como mínimo. El reglamento de licencias de 2016 pedía también primaria completa, y hay municipalidades que no la mencionan en su lista. Confirma los requisitos y el costo en la tuya antes de tu trámite." },
+          { q: "¿Cuánto dura la licencia de moto?", a: "5 años, según gob.pe. Después tienes que revalidarla." },
         ],
       },
     } as Record<PracticeSlug, Practice>,
@@ -112,7 +111,6 @@ const en: SearchContent = {
     train: "Practice without a clock",
     insideTitle: "What's on the test",
     inside: (total, images) => `The practice exam draws ${N} random questions from a bank of ${total}. ${images} of them have a picture.`,
-    topicsLabel: "Question bank by topic",
     samplesTitle: "Sample questions",
     samplesLead: "Taken from the official bank, in Spanish like the real test. Answer first, then check the solution.",
     show: "Show answer",
@@ -142,13 +140,13 @@ const en: SearchContent = {
         crumb: "B-IIb motorcycle practice exam",
         h1: "Practice exam for Peru's B-IIb motorcycle license",
         lead: `Practice the rules test for your B-IIb (B2B) motorcycle license: ${N} questions, ${M} minutes and ${P} right answers to pass. Free, no sign-up.`,
-        about: "The B-IIb license is for motorcycles, including with a sidecar. Besides traffic rules, its question bank asks about licenses, basic mechanics, plates and insurance.",
+        about: "The B-IIb license is for motorcycles, including with a sidecar. A good part of its question bank is road signs and traffic rules. It also asks about helmets, riding position and braking, SOAT insurance and the license points system.",
         faq: [
-          { q: "Is the motorcycle test the same as the car test?", a: "The format is the same. In 2020 the MTC approved another bank for motorcycles and motorcycle taxis, and most of its questions are also in the A1 one, for cars. That's why it helps to practice with both." },
+          { q: "Is the motorcycle test the same as the car test?", a: "The format is the same, and most of the questions are also in the A1 bank, for cars. The motorcycle bank adds others, such as wearing a helmet, how many people you can carry and how to brake." },
           { q: "How many do I need to pass?", a: `${P} out of ${N}, in at most ${M} minutes.` },
-          { q: "What can I ride with the B-IIb?", a: "According to the 2017 bank, vehicles in categories L3 and L4: motorcycles and motorcycles with a sidecar. For a motorcycle taxi, the license is the B-IIc." },
-          { q: "What age and schooling do they ask for?", a: "According to the 2017 bank, at least 18 years old and completed primary school. Confirm the requirements and the fee on gob.pe and with your municipality before you apply." },
-          { q: "How long does the motorcycle license last?", a: "According to the 2017 bank, class B licenses are valid for 5 years." },
+          { q: "What can I ride with the B-IIb?", a: "According to the license regulation, motorcycles, motorcycles with a sidecar and quadricycles (categories L3, L4 and L7), for private use or to carry goods. It also covers what the B-IIa allows, such as mopeds. For a motorcycle taxi, the license is the B-IIc." },
+          { q: "What age and schooling do they ask for?", a: "At least 18 years old. The 2016 license regulation also asked for completed primary school, and some municipalities don't mention it in their list. Confirm the requirements and the fee with yours before you apply." },
+          { q: "How long does the motorcycle license last?", a: "5 years, according to gob.pe. After that you have to renew it." },
         ],
       },
     },

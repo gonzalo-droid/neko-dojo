@@ -50,7 +50,7 @@ function build(): string {
     "",
     `Simulador gratuito y no oficial del examen de reglas de tránsito del MTC para el brevete en Perú. El examen tipo MTC tiene ${n} preguntas al azar del balotario oficial, ${m} minutos y se aprueba con ${pass} correctas (según el simulador oficial ${MTC_EXAM.source}, revisado el ${MTC_EXAM.verified}). Sin registro; el progreso se guarda solo en el navegador. La app MTCQuiz permite practicar sin internet.`,
     "",
-    `Motos y mototaxis (B-IIa, B-IIb, B-IIc): los balotarios de este sitio son los PDF de 2017 que el MTC sigue publicando. En 2020 el MTC aprobó otro (Resolución Directoral 004-2020-MTC/18, ${MOTO_BANK_2020}) y la mayoría de sus preguntas están en el balotario A-I, así que conviene practicar también con ese.`,
+    `Motos y mototaxis (B-IIa, B-IIb, B-IIc): los balotarios de este sitio son los que el MTC aprobó en 2020 (Resolución Directoral 004-2020-MTC/18, ${MOTO_BANK_2020}): uno para la B-IIa y la B-IIb, y otro para la B-IIc. Conviene confirmar en la municipalidad que usan ese y no el de 2017.`,
     "",
     `- [Simulacro MTC](${url("es", MTC_BASE)}): simulacro tipo MTC, práctica con la respuesta correcta, modo personalizado y repaso de errores.`,
     `- [Guía del examen de reglas de tránsito MTC](${url("es", `${MTC_BASE}/guia`)}): cómo es el examen, pasos para sacar el brevete, dónde se rinde, costo en Lima, intentos y requisitos, con fuentes de gob.pe.`,
@@ -58,7 +58,7 @@ function build(): string {
     ...Object.keys(PRACTICE_PAGES).filter(isPracticeSlug).map((k) => `- [${searchContent.es.practice.pages[k].h1}](${url("es", practicePath(k))}): ${searchContent.es.practice.pages[k].description}`),
     `- [${searchContent.es.signs.h1}](${url("es", SIGNS_PATH)}): ${searchContent.es.signs.description(loadSigns().length)}`,
     ...MTC_CATEGORIES.map(
-      (k) => `- [Balotario MTC ${shortCode(k.code)} (${k.code})](${url("es", `${MTC_BASE}/balotario/${k.slug}`)}): ${loadQuestions(k.slug).length} preguntas con la respuesta correcta${k.licenseClass === "B" ? " y su fundamento (balotario de 2017)" : ""}. ${k.vehicles.es}`,
+      (k) => `- [Balotario MTC ${shortCode(k.code)} (${k.code})](${url("es", `${MTC_BASE}/balotario/${k.slug}`)}): ${loadQuestions(k.slug).length} preguntas con la respuesta correcta${k.licenseClass === "B" ? " (balotario de 2020)" : ""}. ${k.vehicles.es}`,
     ),
     "",
   );

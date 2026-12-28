@@ -51,7 +51,7 @@ export const shortCode = (code: string) => code.replace(/-(I+)/, (_, n: string) 
 
 /**
  * Year in the titles of the car banks: the MTC's current ones, checked on MTC_EXAM.verified. Check them again before
- * raising it. The class B banks carry no year: they are the 2017 PDFs, and the MTC approved others in 2020 (MOTO_BANK_2020).
+ * raising it. The class B banks carry no year: they are the ones the MTC approved in 2020 (MOTO_BANK_2020).
  */
 export const BANK_YEAR = 2027;
 

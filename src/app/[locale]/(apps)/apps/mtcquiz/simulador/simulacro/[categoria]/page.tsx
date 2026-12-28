@@ -7,10 +7,10 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
 import { getApp } from "@/content/apps";
 import { CAT_IMAGE, IMG_BASE, MTC_BASE, SIGNS_PATH, catImage, practicePath, splitOption } from "@/lib/mtc";
-import { loadQuestions, topicsOf } from "@/lib/mtc-server";
+import { loadQuestions } from "@/lib/mtc-server";
 import { MOTO_SOURCE, PRACTICE_PAGES, isPracticeSlug, searchContent } from "@/apps/mtcquiz/search-content";
 import { simulatorContent } from "@/apps/mtcquiz/simulator-content";
-import { AppCta, OldBankNotice, SimulatorNotice, WholeCodes, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
+import { AppCta, MotoBankNote, SimulatorNotice, WholeCodes, simulatorFooter, simulatorNav } from "@/apps/mtcquiz/simulator/parts";
 import AppChrome from "@/components/app/AppChrome";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FaqList from "@/components/shared/FaqList";
@@ -40,7 +40,6 @@ export default async function PracticePage({ params }: Params) {
   const c = searchContent[locale].practice;
   const sim = simulatorContent[locale];
   const questions = loadQuestions(slug);
-  const topics = topicsOf(questions).map((name) => ({ name, count: questions.filter((q) => q.topic === name).length })).sort((a, b) => b.count - a.count);
   // A sample missing after sync:mtc fails the build on purpose.
   const samples = PRACTICE_PAGES[slug].map((id) => questions.find((q) => q.id === id)!);
   const exam = `${localizePath(locale, `${MTC_BASE}/examen`)}?cat=${slug}`;
@@ -71,11 +70,7 @@ export default async function PracticePage({ params }: Params) {
           <Image src={catImage(slug)} alt="" {...CAT_IMAGE} sizes="(min-width: 640px) 16rem, 50vw" priority className="order-first h-auto w-1/2 sm:order-none sm:w-full" />
         </div>
         <p className="mt-4 text-lg leading-relaxed text-muted">{page.lead}</p>
-        {slug === "b-iib" && (
-          <div className="mt-6">
-            <OldBankNotice locale={locale} />
-          </div>
-        )}
+        {slug === "b-iib" && <MotoBankNote locale={locale} />}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Link href={`${exam}&modo=exam`} className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 text-lg font-bold text-on-accent hover:opacity-90">
             {c.start}
@@ -89,19 +84,6 @@ export default async function PracticePage({ params }: Params) {
           <h2 id="inside" className={h2}>{c.insideTitle}</h2>
           <p className="mt-4 leading-relaxed text-muted">{page.about}</p>
           <p className="mt-3 leading-relaxed text-muted">{c.inside(questions.length, questions.filter((q) => q.images.length > 0).length)}</p>
-          {slug === "b-iib" && (
-            <>
-              <h3 className="mt-6 font-semibold text-ink">{c.topicsLabel}</h3>
-              <dl className="mt-3 divide-y divide-line rounded-2xl bg-surface px-5 ring-1 ring-line">
-                {topics.map((k) => (
-                  <div key={k.name} className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="text-ink">{k.name}</dt>
-                    <dd className="font-display font-bold tabular-nums text-accent">{k.count}</dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          )}
         </section>
 
         <section aria-labelledby="samples" className="mt-14">
