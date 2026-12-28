@@ -32,6 +32,7 @@ export type Attempt = { cat: CategorySlug; mode: Mode; total: number; correct: n
 const SESSION = "mtc-sim-session";
 const HISTORY = "mtc-sim-history";
 const MISTAKES = "mtc-sim-mistakes";
+const MOTO_BANK = "mtc-sim-moto-bank";
 const CHANGE = "mtc-sim-change";
 
 function read<T>(key: string, fallback: T): T {
@@ -83,6 +84,16 @@ export function updateMistakes(cat: CategorySlug, wrong: number[], right: number
 export function clearProgress() {
   write(HISTORY, null);
   write(MISTAKES, null);
+}
+
+/**
+ * The class B banks went from the 2017 questions to the 2020 ones, which reuse their ids: mistakes and an exam in
+ * progress saved before that would open other questions. Drops them once per browser; past scores stay.
+ */
+if (typeof window !== "undefined" && read<number>(MOTO_BANK, 0) !== 2020) {
+  write(MISTAKES, Object.fromEntries(Object.entries(readMistakes()).filter(([cat]) => !cat.startsWith("b-"))));
+  if (readSession()?.cat.startsWith("b-")) saveSession(null);
+  write(MOTO_BANK, 2020);
 }
 
 /** For useSyncExternalStore: fires on changes from this tab and from other tabs. */

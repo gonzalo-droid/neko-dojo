@@ -61,6 +61,30 @@ test("the motorcycle banks date from 2020, so their titles never claim to be thi
   }
 });
 
+test("what a browser saved from the 2017 motorcycle questions is dropped once, and nothing else", async () => {
+  const saved = new Map([
+    ["mtc-sim-mistakes", JSON.stringify({ "a-i": [1, 2], "b-iib": [203] })],
+    ["mtc-sim-session", JSON.stringify({ v: 1, cat: "b-iib", ids: [203], answers: [null] })],
+    ["mtc-sim-history", JSON.stringify([{ cat: "b-iib", correct: 36, total: 40 }])],
+  ]);
+  const localStorage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: (key) => saved.delete(key) };
+  Object.defineProperty(globalThis, "localStorage", { value: localStorage, configurable: true });
+  globalThis.window = new EventTarget();
+  const visit = (n) => import(`../src/apps/mtcquiz/simulator-store.ts?visit=${n}`);
+
+  const first = await visit(1);
+  assert.deepEqual(first.readMistakes(), { "a-i": [1, 2] });
+  assert.equal(first.readSession(), null);
+  assert.equal(first.readHistory().length, 1);
+
+  // From now on these are 2020 questions: the next visit keeps them.
+  first.updateMistakes("b-iib", [7], []);
+  first.saveSession({ v: 1, cat: "b-iib", ids: [7], answers: [null] });
+  const second = await visit(2);
+  assert.deepEqual(second.readMistakes(), { "a-i": [1, 2], "b-iib": [7] });
+  assert.equal(second.readSession().cat, "b-iib");
+});
+
 const BANKS = "/apps/mtcquiz/simulador/balotario";
 
 test("an English bank names the Spanish page as its original", () => {
