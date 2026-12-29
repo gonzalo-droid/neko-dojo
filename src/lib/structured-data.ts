@@ -1,5 +1,5 @@
 import { localizePath, type Locale } from "@/i18n/config";
-import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, STUDIO_NAME, tagline } from "@/content/site";
+import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, STUDIO_NAME, TIKTOK_URL, tagline } from "@/content/site";
 import { liveStores, type AppEntry } from "@/content/apps";
 
 const abs = (locale: Locale, path: string) => `${SITE_URL}${localizePath(locale, path)}`;
@@ -17,7 +17,7 @@ export function studioGraph(locale: Locale) {
         url: SITE_URL,
         logo: `${SITE_URL}/icon.svg`,
         email: CONTACT_EMAIL,
-        sameAs: [INSTAGRAM_URL],
+        sameAs: [INSTAGRAM_URL, TIKTOK_URL],
       },
       {
         "@type": "WebSite",

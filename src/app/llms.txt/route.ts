@@ -4,7 +4,7 @@ import { MTC_BASE, MTC_CATEGORIES, MTC_EXAM, SIGNS_PATH, practicePath, shortCode
 import { MOTO_BANK_2020, PRACTICE_PAGES, isPracticeSlug, searchContent } from "@/apps/mtcquiz/search-content";
 import { loadQuestions, loadSigns } from "@/lib/mtc-server";
 import { apps, isIndexable, liveStores } from "@/content/apps";
-import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, STUDIO_NAME, tagline } from "@/content/site";
+import { CONTACT_EMAIL, INSTAGRAM_URL, SITE_URL, STUDIO_NAME, TIKTOK_URL, tagline } from "@/content/site";
 import { getPosts } from "@/lib/blog";
 
 /*
@@ -91,7 +91,7 @@ function build(): string {
     add("");
   }
 
-  add("## Contact", "", `- Email: ${CONTACT_EMAIL}`, `- Instagram: ${INSTAGRAM_URL}`, `- [${en.support.title}](${url("en", "/support")})`, "");
+  add("## Contact", "", `- Email: ${CONTACT_EMAIL}`, `- Instagram: ${INSTAGRAM_URL}`, `- TikTok: ${TIKTOK_URL}`, `- [${en.support.title}](${url("en", "/support")})`, "");
 
   add("## En español", "", `> ${tagline.es} ${es.home.lead}`, "");
   add(

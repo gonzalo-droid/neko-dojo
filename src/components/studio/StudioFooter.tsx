@@ -2,7 +2,7 @@ import Link from "next/link";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { apps } from "@/content/apps";
-import { COBAYATECH_URL, CONTACT_EMAIL, INSTAGRAM_URL } from "@/content/site";
+import { COBAYATECH_URL, CONTACT_EMAIL, INSTAGRAM_URL, TIKTOK_URL } from "@/content/site";
 import AppIcon from "@/components/shared/AppIcon";
 import LanguageSwitch from "@/components/shared/LanguageSwitch";
 
@@ -53,6 +53,7 @@ export default function StudioFooter({ locale, t }: { locale: Locale; t: Diction
               <li><Link href={to("/about")} className={link}>{t.nav.about}</Link></li>
               <li><Link href={to("/blog")} className={link}>{t.nav.blog}</Link></li>
               <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a></li>
+              <li><a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className={link}>TikTok</a></li>
             </ul>
           </div>
           <div>
