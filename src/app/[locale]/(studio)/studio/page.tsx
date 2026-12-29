@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { apps, liveStores } from "@/content/apps";
-import { CONTACT_EMAIL, INSTAGRAM_URL, tagline } from "@/content/site";
+import { CONTACT_EMAIL, INSTAGRAM_URL, TIKTOK_URL, tagline } from "@/content/site";
 import CatMark from "@/components/shared/CatMark";
 import AppIcon from "@/components/shared/AppIcon";
 import StatusBadge from "@/components/shared/StatusBadge";
@@ -101,6 +101,14 @@ export default async function Studio({ params }: LocaleParams) {
               className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 font-semibold text-ink hover:border-accent"
             >
               Instagram
+            </a>
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 font-semibold text-ink hover:border-accent"
+            >
+              TikTok
             </a>
           </div>
         </div>

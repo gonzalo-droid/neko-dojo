@@ -7,7 +7,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale, type LocaleParams } from "@/lib/locale";
 import { pageMetadata } from "@/lib/metadata";
 import { getApp, readyFaq } from "@/content/apps";
-import { INSTAGRAM_URL } from "@/content/site";
+import { INSTAGRAM_URL, TIKTOK_URL } from "@/content/site";
 import { rendiContent, type PlanRow } from "@/apps/rendi/content";
 import { isFormsConnected } from "@/lib/forms/provider";
 import AppChrome from "@/components/app/AppChrome";
@@ -22,6 +22,7 @@ const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
 const h2 = "text-balance font-display text-3xl font-semibold tracking-tight text-ink md:text-5xl";
 const h3 = "font-display text-xl font-semibold text-ink";
 const lead = "text-lg leading-relaxed text-muted";
+const secondary = "inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-surface px-6 py-3 font-semibold whitespace-nowrap text-ink transition hover:border-accent active:scale-[0.98] motion-reduce:transition-none";
 const primary = "inline-flex min-h-12 items-center justify-center rounded-xl bg-[var(--rd-primary)] px-6 py-3 font-semibold whitespace-nowrap text-[var(--rd-on-primary)] transition hover:opacity-90 active:scale-[0.98] motion-reduce:transition-none";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
@@ -91,7 +92,7 @@ export default async function RendiPage({ params }: LocaleParams) {
             <a href={waitlist ? "#lista" : INSTAGRAM_URL} {...(waitlist ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={primary}>
               {waitlist ? t.forms.joinWaitlist : c.follow}
             </a>
-            <a href="#planes" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-surface px-6 py-3 font-semibold whitespace-nowrap text-ink transition hover:border-accent active:scale-[0.98] motion-reduce:transition-none">{c.seePlans}</a>
+            <a href="#planes" className={secondary}>{c.seePlans}</a>
           </div>
           <div className="mt-7"><StoreButtons stores={app.stores} t={t.common} size="sm" showPending /></div>
           <p className="mt-5 text-sm text-muted">{c.sample}</p>
@@ -210,7 +211,12 @@ export default async function RendiPage({ params }: LocaleParams) {
             <div className="mt-8">
               {waitlist
                 ? <WaitlistForm t={t.forms} locale={locale} connected app={app.slug} compact />
-                : <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={primary}>{t.forms.instagram}</a>}
+                : (
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className={primary}>{t.forms.instagram}</a>
+                    <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className={secondary}>{t.forms.tiktok}</a>
+                  </div>
+                )}
             </div>
           </div>
           <div id="faq" className="scroll-mt-20">

@@ -65,7 +65,7 @@ src/
     shared/          logo, selector de idioma, FAQ, estado
   content/
     apps.ts          registro de apps: estado, enlaces, FAQ de soporte, legal, novedades
-    site.ts          URL, correo, Instagram, lema
+    site.ts          URL, correo, Instagram, TikTok, lema
     legal/           documentos legales (AnimeQuote vigente, borradores del resto)
   i18n/              rutas por idioma y traducciones de la interfaz
   lib/forms/         validación, acciones del servidor y proveedor de formularios
@@ -90,7 +90,7 @@ Al abrir una app desde el inicio, su tarjeta crece hasta convertirse en la landi
 | Novedades del inicio | `news` en `src/content/apps.ts` |
 | Logo de Nekodojo (provisional) | `src/components/shared/CatMark.tsx` y `src/app/icon.svg` |
 | Imágenes al compartir el estudio y las apps | `npm run og:images` (diseño en `scripts/og-images.mjs`, salida en `public/og/`) |
-| Correo, Instagram, URL | `src/content/site.ts` |
+| Correo, Instagram, TikTok, URL | `src/content/site.ts` |
 | Textos del estudio y de la interfaz | `src/i18n/dictionaries/es.ts` y `en.ts` |
 
 Lo provisional está marcado en pantalla ("Contenido provisional", "Mockup conceptual", "Funciones previstas", "Enlace pendiente", "Borrador no vigente") y en el código con `[Pendiente]` / `[Pending]`. Busca esas cadenas para encontrar todo.

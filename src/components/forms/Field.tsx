@@ -13,7 +13,7 @@ export function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /** Shown above a demo form: a way to reach the studio that works today. */
-export function Fallback({ text, href, linkLabel }: { text: string; href: string; linkLabel: string }) {
+export function Fallback({ text, href, linkLabel, children }: { text: string; href: string; linkLabel: string; children?: React.ReactNode }) {
   const external = href.startsWith("http");
   return (
     <p className="rounded-lg border border-line bg-surface px-3.5 py-3 text-sm text-ink">
@@ -25,6 +25,7 @@ export function Fallback({ text, href, linkLabel }: { text: string; href: string
       >
         {linkLabel}
       </a>
+      {children}
     </p>
   );
 }

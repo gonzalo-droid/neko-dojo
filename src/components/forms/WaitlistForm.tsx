@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { TIKTOK_URL } from "@/content/site";
 import { track } from "@/lib/analytics";
 import { submitWaitlist, type FormState } from "@/lib/forms/actions";
 import { validateWaitlist, type FieldErrors } from "@/lib/forms/validation";
@@ -15,7 +16,7 @@ type Props = {
   app?: string;
   options?: { value: string; label: string }[];
   idPrefix?: string;
-  /** Working alternative while forms are in demo mode (the studio's Instagram). */
+  /** Working alternative while forms are in demo mode (the studio's Instagram); TikTok is shown next to it. */
   fallbackUrl?: string;
   /** Email and button on one line, for app landings. */
   compact?: boolean;
@@ -49,7 +50,12 @@ export default function WaitlistForm({ t, locale, connected, app, options, idPre
 
   return (
     <form action={action} onSubmit={onSubmit} noValidate className="space-y-4">
-      {!connected && fallbackUrl && <Fallback text={t.fallbackWaitlist} href={fallbackUrl} linkLabel={t.instagram} />}
+      {!connected && fallbackUrl && (
+        <Fallback text={t.fallbackWaitlist} href={fallbackUrl} linkLabel={t.instagram}>
+          {" · "}
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">{t.tiktok}</a>
+        </Fallback>
+      )}
       {!connected && <DemoNotice text={t.demoNotice} />}
       <input type="hidden" name="locale" value={locale} />
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
